@@ -1,0 +1,15 @@
+# Local archives
+_archive/
+
+# Do not commit local Obsidian wiki copies
+project-wiki/
+domain-wiki/
+agent-knowledge-wiki/
+
+# Local environment/secrets
+.env
+.env.*
+!.env.example
+
+# Backup files
+*.bak-*
