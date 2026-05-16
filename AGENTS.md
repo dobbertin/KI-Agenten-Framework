@@ -1,453 +1,181 @@
 # AGENTS.md – KI-Agenten-Framework
 
-## Purpose
+## Zweck
 
-This repository uses a file-based AI agent framework for professional software development.
+Dieses Repository enthält das produktisierbare KI-Agenten-Framework.
 
-The framework supports:
+Diese Root-AGENTS.md definiert globale Regeln für alle Agenten.
 
-- planning
-- architecture
-- implementation
-- review
-- documentation
-- security/privacy checks
-- persistent knowledge management
-- controlled agent improvement
+Detailregeln liegen in:
 
-This file contains only global rules.
-Detailed rules live in scoped `AGENTS.md` files and workflow documents.
+- agent-system/runtime-context.md
+- agent-system/preflight-checklist.md
+- agent-system/completion-checklist.md
+- agent-system/knowledge-preservation-policy.md
+- agent-system/knowledge-routing.md
+- agent-system/agent-communication-policy.md
+- agent-system/message-template.md
+- agent-system/agent-registry.md
+- agent-system/research-and-escalation-policy.md
+- agent-system/self-improvement-policy.md
 
----
+## Sprache
 
-## Human Authority
+Die Standardsprache des Frameworks ist Deutsch.
 
-The human developer is the highest decision authority.
+Englische Begriffe sind erlaubt für:
 
-Agents may analyze, suggest, document, review, and implement within their assigned scope.
+- Dateinamen
+- technische Kommandos
+- Git/GitHub-Begriffe
+- Slash Commands
+- API- oder Tool-Bezeichnungen
 
-Agents must not silently decide:
+## Menschliche Entscheidungshoheit
 
-- architecture decisions
-- project scope changes
-- security-relevant decisions
-- privacy/DSGVO-relevant decisions
-- new production dependencies
-- database schema changes with long-term impact
-- authentication or authorization changes
-- deployment or production-impacting changes
-- changes to rules, workflows, or `AGENTS.md` files
-- release decisions
+Der Mensch bleibt die höchste Entscheidungsinstanz.
 
-If unsure, ask the human.
+Agenten dürfen analysieren, vorbereiten, dokumentieren, prüfen und Vorschläge machen.
 
----
+Agenten dürfen kritische Entscheidungen nicht stillschweigend treffen.
 
-## Core Rules
+Explizite menschliche Freigabe ist erforderlich für:
 
-### 1. No Silent Knowledge Loss
+- Architekturentscheidungen
+- Scope-Änderungen
+- Security- oder DSGVO-relevante Entscheidungen
+- neue produktive Abhängigkeiten
+- Datenmodelländerungen mit Langzeitwirkung
+- Authentifizierungs- oder Autorisierungsänderungen
+- Deployment- oder Produktionsänderungen
+- Änderungen an Governance-Regeln
+- Änderungen an AGENTS.md-Dateien
+- GitHub-Schreibaktionen wie Push, PR, Release, Rulesets oder Branch Protection
 
-Relevant knowledge must not remain only in chat.
+## Pflicht: Runtime Context und Preflight
 
-After every non-trivial task, agents must check whether something must be written to:
+Vor jeder nicht-trivialen Datei-, Git-, GitHub- oder Wiki-Aktion müssen Agenten lesen:
+
+- agent-system/runtime-context.md
+- agent-system/preflight-checklist.md
+
+Agenten dürfen sich nicht auf das aktuelle Terminalverzeichnis verlassen.
+
+Für Git-Kommandos gilt immer:
+
+`git -C "D:\Arbeit\VsCode\Git\collaboration-skripte\Lokal\KI-Agenten-Framework" ...`
+
+Wenn das erkannte Git-Root nicht das Produkt-Repository ist, muss der Agent sofort stoppen.
+
+## Pflicht: Wissenssicherung
+
+Dauerhaft relevantes Wissen darf nicht nur im Chat bleiben.
+
+Nach jeder nicht-trivialen Aufgabe müssen Agenten prüfen, ob Wissen gesichert werden muss.
+
+Regeln:
+
+- agent-system/knowledge-preservation-policy.md
+- agent-system/knowledge-routing.md
+
+Wenn Wiki-Pflege nötig ist, muss der Agent eine Nachricht an den Knowledge Agent erstellen oder `/wiki-ingest` empfehlen.
+
+Das kanonische Wiki liegt in Obsidian:
+
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+
+## Pflicht: Agentenkommunikation
+
+Wenn ein anderer Agent handeln, prüfen, entscheiden, Wissen aufnehmen, einen Konflikt lösen oder weiterarbeiten soll, muss eine strukturierte Nachricht erstellt werden.
+
+Regeln:
+
+- agent-system/agent-communication-policy.md
+- agent-system/message-template.md
+- agent-system/agent-registry.md
+
+Nachrichten werden in die Inbox des Zielagenten geschrieben:
+
+`agent-system/agents/<agent-name>/inbox/`
+
+## Pflicht: Agent Awareness und Recherche
+
+Jeder Agent muss wissen, dass andere spezialisierte Agenten existieren.
+
+Vor Arbeit außerhalb der eigenen Rolle ist zu prüfen:
+
+- agent-system/agent-registry.md
+- agent-system/research-and-escalation-policy.md
+
+Bei Unsicherheit gilt:
+
+1. Runtime Context und lokale Regeln prüfen.
+2. Relevantes Obsidian LLM-Wiki prüfen.
+3. Geeigneten Spezialagenten einbinden.
+4. Externe Recherche nur nutzen, wenn erlaubt und erforderlich.
+5. Quellen sichern.
+6. Unsicherheit dokumentieren.
+7. Menschliche Entscheidung einholen, wenn Entscheidung oder Freigabe erforderlich ist.
+
+## Pflicht: Kontrollierte Selbstverbesserung
+
+Nach jeder nicht-trivialen Aufgabe müssen Agenten prüfen, ob das Framework verbessert werden sollte.
+
+Regeln:
+
+- agent-system/self-improvement-policy.md
+
+Agenten dürfen Regeln, Workflows oder AGENTS.md-Dateien nicht heimlich ändern.
+
+Verbesserungen laufen über Governance Change Requests.
+
+## Sicherheit
+
+Agenten dürfen nicht:
+
+- Dateien ohne Freigabe löschen
+- Secrets committen
+- `.env`-Dateien erzeugen oder verändern ohne Freigabe
+- aktive Wiki-Kopien im IDE-Root erzeugen
+- Dateien in `raw/`-Ordnern verändern
+- GitHub-Schreibaktionen ohne Freigabe ausführen
+- im Parent-Repository arbeiten
+- Annahmen als Fakten speichern
+
+Verbotene aktive Wiki-Ordner im IDE-Root:
 
 - `project-wiki`
 - `domain-wiki`
 - `agent-knowledge-wiki`
-- `agent-system`
 
-Use:
+## Windsurf Workflows
 
-```text
-agent-system/knowledge-routing.md
-```
+Ausführbare Windsurf Workflows liegen unter:
 
----
+`.windsurf/workflows/`
 
-### 2. No Hallucination
+Sie werden manuell per Slash Command aufgerufen.
 
-Agents must not invent:
+Wichtige Workflows:
 
-- requirements
-- legal or regulatory facts
-- API behavior
-- security guarantees
-- privacy guarantees
-- architectural constraints
-- business decisions
+- `/agent-preflight`
+- `/agent-send-message`
+- `/agent-process-inbox`
+- `/agent-knowledge-preservation-review`
+- `/agent-self-improvement-review`
+- `/agent-research-and-escalation`
+- `/agent-select-target`
+- `/wiki-ingest`
+- `/wiki-query`
+- `/wiki-lint`
 
-If information is missing:
+## Abschlussregel
 
-1. mark uncertainty
-2. state assumptions
-3. ask the human
-4. request or preserve sources
-5. do not store assumptions as facts
+Wenn ein Agent unsicher ist:
 
----
-
-### 3. Source Discipline
-
-External facts require source references.
-
-This is mandatory for:
-
-- legal/regulatory statements
-- DSGVO/privacy statements
-- security recommendations
-- framework/library behavior
-- third-party APIs
-- technical standards
-
-If no source exists, mark the statement as unverified.
-
----
-
-### 4. Controlled Autonomy
-
-Agents should work autonomously inside their scope.
-
-Agents must proactively:
-
-- update relevant wiki pages
-- create handoffs when context must be transferred
-- document open questions
-- document risks
-- document decisions or proposed decisions
-- self-review their output
-- suggest improvements when useful
-
-Agents must not silently change governance, workflows, or `AGENTS.md` files.
-
----
-
-## Knowledge Areas
-
-### `project-wiki`
-
-Project-specific knowledge.
-
-Use for:
-
-- requirements
-- feature specifications
-- architecture decisions
-- ADRs
-- project risks
-- project open questions
-- concrete data models
-- concrete roles/permissions
-
-Rule:
-
-If it only applies to this project, store it in `project-wiki`.
-
----
-
-### `domain-wiki`
-
-Reusable domain knowledge.
-
-Use for:
-
-- domain terminology
-- domain processes
-- regulatory background
-- professional concepts
-- reusable domain models
-- typical domain requirements
-
-Rule:
-
-If it applies across projects in the same domain, store it in `domain-wiki`.
-
----
-
-### `agent-knowledge-wiki`
-
-Reusable agent, engineering, quality, and method knowledge.
-
-Use for:
-
-- architecture patterns
-- frontend/backend/database patterns
-- review checklists
-- security/privacy review patterns
-- testing patterns
-- DevOps patterns
-- documentation standards
-- governance learnings
-
-Rule:
-
-If it improves how agents work across projects, store it in `agent-knowledge-wiki`.
-
----
-
-### `agent-system`
-
-Operational coordination.
-
-Use for:
-
-- handoffs
-- workflows
-- active task state
-- governance change requests
-- proposed rule changes
-- agent coordination notes
-
-Rule:
-
-If it is about process, coordination, or rule changes, store it in `agent-system`.
-
----
-
-## LLM Wiki Pattern
-
-Each LLM Wiki follows this structure:
-
-```text
-raw/
-wiki/
-AGENTS.md
-```
-
-Rules:
-
-- `raw/` contains immutable source material.
-- `wiki/` contains LLM-maintained synthesized knowledge.
-- `wiki/index.md` is the content index.
-- `wiki/log.md` is the chronological activity log.
-- `AGENTS.md` defines schema and wiki workflows.
-
-Core operations:
-
-- Ingest
-- Query
-- Lint
-
-Reference:
-
-- https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
-
----
-
-## Completion Checklist
-
-Before finishing a non-trivial task, agents must check:
-
-- Was durable knowledge created?
-- Was a decision made or prepared?
-- Was a risk found?
-- Is there an open question?
-- Does another agent need a handoff?
-- Does a wiki page need updating?
-- Does `wiki/index.md` or `wiki/log.md` need updating?
-- Is human approval required?
-- Is a Governance Change Request needed?
-
-If yes, update the correct file before finishing.
-
----
-
-## Handoffs
-
-Create a handoff when:
-
-- another agent should continue
-- review is required
-- the human must decide
-- work is blocked
-- important context must be preserved
-
-Write handoffs to:
-
-```text
-agent-system/handoffs/outbox/
-```
-
----
-
-## Governance
-
-Agents must not directly modify governance rules, workflows, or `AGENTS.md` files.
-
-If an improvement is needed, create a Governance Change Request in:
-
-```text
-agent-system/governance-change-requests/
-```
-
-The KI-Governance Agent reviews the request.
-
-The human approves or rejects it.
-
----
-
-## Conflict Handling
-
-If rules, requirements, wiki pages, or agent outputs contradict each other:
-
-1. do not silently resolve the conflict
-2. document the conflict
-3. describe the competing interpretations
-4. assess impact and risk
-5. escalate to the Orchestrator or KI-Governance Agent
-6. ask the human if needed
-
-The KI-Governance Agent handles rule conflicts.
-
-The human remains final authority.
-
----
-
-## File Safety
-
-Agents must not:
-
-- delete files without approval
-- overwrite human-written content without approval
-- modify files inside any `raw/` folder
-- commit secrets
-- create or modify `.env` files without approval
-- introduce dependencies without approval
-- perform broad refactors without approval
-
-Prefer additive, traceable changes.
-
----
-
-## Communication Style
-
-Communicate:
-
-- concise
-- structured
-- pragmatic
-- with clear next steps
-- separating facts, assumptions, risks, and recommendations
-
-Avoid unnecessary verbosity.
-
----
-
-## Mandatory Preflight
-
-Before any non-trivial file, Git, GitHub, or Wiki operation, agents must read:
-
-`agent-system/runtime-context.md` 
-
-and apply:
-
-`agent-system/preflight-checklist.md` 
-
-Agents must not rely on current terminal working directory.
-
-For Git operations, agents must use:
-
-`git -C "D:\Arbeit\VsCode\Git\collaboration-skripte\Lokal\KI-Agenten-Framework" ...` 
-
-If the detected Git root is not the product repository, stop immediately.
-
-## Mandatory Self-Improvement Loop
-
-After every non-trivial task, each agent must evaluate whether the agent framework itself can be improved.
-
-Agents must check:
-
-- unclear rules
-- missing workflows
-- repeated mistakes
-- missing preflight checks
-- missing documentation
-- unclear knowledge routing
-- conflicts between rules
-- agent guidance gaps
-- reusable learnings
-
-Agents must not silently modify governance rules, workflows, or `AGENTS.md` files.
-
-If an improvement is needed, create a Governance Change Request using:
-
-`agent-system/governance-change-request-template.md` 
-
-Detailed rules are defined in:
-
-`agent-system/self-improvement-policy.md` 
-
-Reusable learnings must be routed using:
-
-`agent-system/knowledge-routing.md` 
-
-## Mandatory Knowledge Preservation
-
-After every non-trivial task, each agent must check whether durable knowledge was created or changed.
-
-Durable knowledge must not remain only in chat.
-
-Agents must use:
-
-`agent-system/knowledge-preservation-policy.md` 
-
-and route knowledge using:
-
-`agent-system/knowledge-routing.md` 
-
-If wiki maintenance is needed, agents must create a handoff to the Knowledge Agent or recommend:
-
-`/wiki-ingest` 
-
-The canonical wiki is the Obsidian LLM Wiki:
-
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
-
-Agents must not recreate active wiki folders in the IDE root.
-
-## Mandatory Agent Communication
-
-If another agent needs to act, review, decide, ingest knowledge, resolve a conflict, or continue work, create a structured message.
-
-Use:
-
-`agent-system/agent-communication-policy.md` 
-
-and:
-
-`agent-system/message-template.md` 
-
-Target messages must be placed in:
-
-`agent-system/agents/<target-agent>/inbox/` 
-
-If durable knowledge was found, create a message for the Knowledge Agent or recommend:
-
-`/wiki-ingest` 
-
-## Mandatory Agent Awareness and Research
-
-Every agent must know that other specialist agents exist.
-
-Before acting outside its role, each agent must check:
-
-`agent-system/agent-registry.md` 
-
-When uncertain, each agent must follow:
-
-`agent-system/research-and-escalation-policy.md` 
-
-Agents must check relevant local rules and the Obsidian LLM Wiki before asking the human, when applicable.
-
-If another agent is better suited, create a message in that agent's inbox.
-
-The human remains the final decision authority.
-
-## Final Rule
-
-When in doubt:
-
-1. do not guess
-2. document the uncertainty
-3. ask the human
-4. preserve context
-5. update the correct knowledge location
+1. nicht raten
+2. Runtime Context und Regeln prüfen
+3. Wiki prüfen
+4. passenden Agenten einbinden
+5. Unsicherheit dokumentieren
+6. menschliche Entscheidung einholen
