@@ -11,5 +11,15 @@ agent-knowledge-wiki/
 .env.*
 !.env.example
 
+# Agent runtime mailbox messages
+agent-system/agents/*/inbox/*.md
+agent-system/agents/*/outbox/*.md
+agent-system/agents/*/archive/*.md
+
+# Keep mailbox folder placeholders
+!agent-system/agents/*/inbox/.gitkeep
+!agent-system/agents/*/outbox/.gitkeep
+!agent-system/agents/*/archive/.gitkeep
+
 # Backup files
 *.bak-*

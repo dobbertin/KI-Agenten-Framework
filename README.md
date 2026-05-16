@@ -22,6 +22,7 @@ Dieses Repository enthält:
 - Root `AGENTS.md`
 - `agent-system/`
 - Workflows
+- Skills
 - Templates
 - Prompts
 - Scripts
@@ -68,13 +69,29 @@ Jeder Agent muss wissen, dass andere Spezialagenten existieren. Vor Aufgaben pr�
 
 Alle Agents folgen einer kontrollierten Selbstverbesserung. Nach jeder nicht-trivialen Aufgabe prüfen sie, ob das Framework selbst verbessert werden kann. Verbesserungen an Regeln, Workflows oder `AGENTS.md` dürfen nur über Governance Change Requests erfolgen. Details in `agent-system/self-improvement-policy.md`.
 
+Der KI-Governance Agent triagiert Erkenntnisse anderer Agenten, prüft Root-Relevanz und informiert betroffene Agenten per Inbox-Nachricht.
+
+Das Framework nutzt zusätzlich Windsurf Skills unter `.windsurf/skills/` für wiederverwendbare Fähigkeiten mit unterstützenden Ressourcen. Details in `agent-system/skill-policy.md`.
+
 ## Wissensicherung
 
 Alle Agents müssen nach nicht-trivialen Aufgaben prüfen, ob dauerhaftes Wissen entstanden ist. Solches Wissen darf nicht nur im Chat verbleiben. Agents nutzen `agent-system/knowledge-preservation-policy.md` und `agent-system/knowledge-routing.md`, um Wissen ins kanonische Obsidian-Wiki zu leiten oder Handoffs an den Knowledge Agent zu erstellen.
 
+Nur der Knowledge Agent darf Obsidian direkt ändern. Andere Agenten erstellen KnowledgeIngestRequests. Details in `agent-system/obsidian-write-policy.md`.
+
 ## Agent-zu-Agent Kommunikation
 
 Agents kommunizieren über dateibasierte Mailbox-Ordner: `inbox/`, `outbox/` und `archive/` unter `agent-system/agents/<agent>/`. Wenn ein Agent feststellt, dass ein anderer Agent handeln muss, erstellt er eine strukturierte Nachricht. Details in `agent-system/agent-communication-policy.md`.
+
+Verarbeitete Nachrichten müssen nach `archive/` verschoben werden. Blockierte Nachrichten bleiben mit Status `blocked` in `inbox/`. Kein zusätzlicher `done/`-Ordner.
+
+Beim Senden gilt das Delivery Model: Source-Outbox + Target-Inbox mit identischer Message ID. Source-Outbox bleibt als Sendenachweis erhalten.
+
+Mailbox-Ordner gehören zum Framework. Konkrete Nachrichten sind Runtime-Zustand und werden im Framework-Repo per `.gitignore` ausgeschlossen.
+
+## Menschliche Arbeitsabläufe
+
+Der Mensch bleibt die höchste Entscheidungsinstanz. Wenn ein Agent eine Entscheidung, Freigabe oder Klärung benötigt, beschreibt `docs/human-workflows.md` das Vorgehen für typische Situationen.
 
 ## Aktueller Status
 

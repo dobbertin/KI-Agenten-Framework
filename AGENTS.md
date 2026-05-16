@@ -80,6 +80,14 @@ Regeln:
 
 Wenn Wiki-Pflege nötig ist, muss der Agent eine Nachricht an den Knowledge Agent erstellen oder `/wiki-ingest` empfehlen.
 
+Nur der Knowledge Agent darf Obsidian direkt ändern.
+
+Andere Agenten erstellen KnowledgeIngestRequests an `agent-system/agents/knowledge/inbox/`.
+
+Regeldatei:
+
+`agent-system/obsidian-write-policy.md`
+
 Das kanonische Wiki liegt in Obsidian:
 
 `D:\Dokumente\Obsidian\KI-Agenten-Framework`

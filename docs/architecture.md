@@ -65,6 +65,7 @@ Erlaubte aktive Hauptbereiche sind:
 - `AGENTS.md`
 - `agent-system/`
 - `workflows/`
+- `skills/`
 - `templates/`
 - `prompts/`
 - `scripts/`
@@ -109,6 +110,10 @@ Agents must not silently modify governance rules, workflows, or `AGENTS.md` file
 
 Details are defined in `agent-system/self-improvement-policy.md`.
 
+The KI-Governance Agent triages insights from other agents, evaluates root relevance, and notifies affected agents via inbox messages.
+
+The framework also uses Windsurf Skills under `.windsurf/skills/` for reusable capabilities with supporting resources. See `agent-system/skill-policy.md`.
+
 ## Mandatory Knowledge Preservation
 
 All agents must check after every non-trivial task whether durable knowledge was created, discovered, or changed.
@@ -131,9 +136,23 @@ Each agent has:
 
 Path pattern: `agent-system/agents/<agent-name>/<mailbox>/`
 
+Mailbox folders are part of the framework structure. Concrete messages are runtime state and are excluded from commits in the framework repository via `.gitignore`. Only `.gitkeep` files are versioned.
+
+Konkrete Agenten-Nachrichten sind Runtime-Zustand und werden im Framework-Repository nicht versioniert.
+
 When an agent discovers that another agent must act, review, decide, ingest knowledge, resolve a conflict, or continue work, it must create a structured message for the target agent using `agent-system/message-template.md`.
 
 If durable knowledge was found, the source agent must create a `KnowledgeIngestRequest` for the Knowledge Agent or recommend `/wiki-ingest`.
+
+Only the Knowledge Agent may write to Obsidian directly. Other agents must route knowledge through KnowledgeIngestRequests. Details in `agent-system/obsidian-write-policy.md`.
+
+Messages must follow the Delivery Model: source outbox + target inbox with matching Message ID, target moves to archive after processing, source outbox remains as proof of delivery. Details in `agent-system/agent-communication-policy.md`.
+
+Processed messages must be moved to `archive/`. Blocked messages remain in `inbox/` with status `blocked`. No additional `done/` folder.
+
+## Human Workflows
+
+The human remains the highest decision authority. When an agent needs a decision, approval, or clarification, `docs/human-workflows.md` describes the approach for typical situations.
 
 ## Entscheidungsregel
 

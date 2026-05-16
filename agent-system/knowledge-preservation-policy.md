@@ -71,6 +71,20 @@ If an agent is not the Knowledge Agent and durable knowledge should be written t
 2. explicitly recommend running `/wiki-ingest`, or
 3. if authorized by the current task, write the update according to the Knowledge Agent rules.
 
+Wenn eine Erkenntnis mehrere Agenten betrifft oder Root-Relevanz haben könnte, muss zusätzlich eine `InsightReviewRequest` an den KI-Governance Agent erstellt werden.
+
+## Raw-Source-Snapshot
+
+Wenn eine KnowledgeIngestRequest aus einer Agenten-Inbox dauerhaftes Wissen erzeugt, muss der Knowledge Agent eine unveränderte Kopie der Quellnachricht schreiben, bevor oder während die Wiki-Synthese aktualisiert wird.
+
+Regel:
+
+- `raw/inbox/` enthält neue oder noch nicht verarbeitete Quellen.
+- `raw/sources/agent-messages/` enthält verarbeitete unveränderte Agenten-Nachrichten als Wissensquellen.
+- `wiki/` enthält synthetisiertes Wissen.
+- Beide Bereiche müssen konsistent gepflegt werden.
+- Bestehende `raw/`-Dateien dürfen nicht überschrieben werden.
+
 ## Required Handoff Content
 
 A handoff to the Knowledge Agent must include:
@@ -109,9 +123,13 @@ Agents must not:
 - store assumptions as facts
 - invent sources
 - invent legal, regulatory, security, or privacy conclusions
+- write to Obsidian directly (only the Knowledge Agent may write to Obsidian)
 - write durable wiki knowledge into active IDE wiki copies
 - recreate `project-wiki`, `domain-wiki`, or `agent-knowledge-wiki` in the IDE root
 - modify files inside any `raw/` folder
+
+Andere Agenten dürfen kein Obsidian schreiben.
+Nur der Knowledge Agent darf Obsidian direkt ändern.
 
 ## Final Rule
 

@@ -111,7 +111,15 @@ Use:
 - Does a reviewer, security, DSGVO, documentation, test, or DevOps agent need a message?
 - Was a message written to the target agent inbox?
 
-### 10. Knowledge Preservation Check
+### 11. Inbox Lifecycle Check
+
+- Was an inbox message processed during this task?
+- Was it moved to `archive/` after completion?
+- Is it only kept in `inbox/` with status `blocked` if a blocker exists?
+- Were follow-up tasks created as new messages to the target agent inbox?
+- Are there no processed messages left in `inbox/`?
+
+### 12. Knowledge Preservation Check
 
 - Did this task create durable knowledge?
 - Did this task change an existing decision?
@@ -124,7 +132,16 @@ Use:
 
 If yes, follow `agent-system/knowledge-preservation-policy.md`.
 
-### 12. Self-Improvement Check
+### 13. Message Delivery Check
+
+- Wurde bei neuen Agenten-Nachrichten eine Source-Outbox-Datei erstellt?
+- Wurde eine Target-Inbox-Datei erstellt?
+- Haben beide dieselbe Message ID?
+- Wurde die verarbeitete Target-Inbox-Nachricht nach `archive/` verschoben?
+- Bleibt die Source-Outbox als Sendenachweis erhalten?
+- Wurde `@agent-message-routing` genutzt oder berücksichtigt?
+
+### 14. Self-Improvement Check
 
 - Did this task reveal an unclear rule?
 - Did this task reveal a missing workflow?
@@ -136,7 +153,18 @@ If yes, follow `agent-system/knowledge-preservation-policy.md`.
 
 If yes, create a Governance Change Request or route the learning.
 
-### 13. Self-Review
+### 15. Skill Check
+
+- Wurde eine wiederverwendbare Fähigkeit erkannt?
+- Sollte dafür ein bestehender Skill genutzt werden?
+- Sollte ein neuer Skill vorgeschlagen werden?
+- Ist der Inhalt besser als Skill statt als AGENTS.md, Policy oder Workflow geeignet?
+- Sollte ein Skill-Learning ins Obsidian agent-knowledge-wiki?
+- Ist eine Governance-Prüfung für Skill-Änderungen erforderlich?
+
+Wenn ja, route die Erkenntnis an den KI-Governance Agent oder erstelle eine Governance Change Request.
+
+### 16. Self-Review
 
 Before finishing, review for:
 

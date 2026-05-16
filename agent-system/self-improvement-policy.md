@@ -66,9 +66,11 @@ Typical routing:
 
 The KI-Governance Agent reviews Governance Change Requests.
 
-If a self-improvement finding requires Governance review, create a GovernanceReviewRequest in:
+Self-Improvement-Vorschläge aller Agenten müssen als `AgentImprovementRequest` oder `GovernanceReviewRequest` an die Governance Agent Inbox gesendet werden:
 
-`agent-system/agents/governance/inbox/` 
+`agent-system/agents/governance/inbox/`
+
+Der KI-Governance Agent bewertet, ob der Vorschlag agentenspezifisch, workflow-spezifisch, global oder Root-AGENTS.md-relevant ist. 
 
 The human remains the final decision authority.
 

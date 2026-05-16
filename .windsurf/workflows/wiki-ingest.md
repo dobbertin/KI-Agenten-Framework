@@ -27,14 +27,15 @@ Use this workflow when new information from a chat, decision, source, handoff, r
    - `agent-system` 
 4. Confirm that the target is the Obsidian wiki, not an IDE wiki copy.
 5. Do not modify any file inside a `raw/` folder.
-6. Read the relevant `wiki/index.md`.
-7. Read existing affected wiki pages.
-8. Update existing pages where possible.
-9. Create new pages only when useful.
-10. Preserve source references.
-11. Mark assumptions and uncertainty clearly.
-12. Update `wiki/index.md` if pages were created or significantly changed.
-13. Append an entry to `wiki/log.md`.
+6. If the source is a KnowledgeIngestRequest from an agent inbox, create an unchanged copy in the target wiki's `raw/inbox/`.
+7. Read the relevant `wiki/index.md`.
+8. Read existing affected wiki pages.
+9. Update existing pages where possible.
+10. Create new pages only when useful.
+11. Preserve source references.
+12. Mark assumptions and uncertainty clearly.
+13. Update `wiki/index.md` if pages were created or significantly changed.
+14. Append an entry to `wiki/log.md`.
 
 ## Log entry format
 
@@ -61,6 +62,16 @@ The workflow is complete when:
 - sources are preserved
 - open questions are documented
 - no durable knowledge remains only in chat
+
+## Schreibhoheit
+
+Dieser Workflow darf Obsidian nur durch den Knowledge Agent ausführen.
+
+Nur wenn der aktive Agent `knowledge` ist, darf der Workflow Wiki-Dateien in Obsidian erstellen oder ändern.
+
+Regeldatei:
+
+`agent-system/obsidian-write-policy.md`
 
 ## Escalation
 

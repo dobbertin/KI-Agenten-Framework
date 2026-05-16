@@ -59,17 +59,21 @@ Mailbox:
 
 Primary role:
 
-- rule conflicts
-- governance changes
-- AGENTS.md consistency
-- workflow consistency
-- controlled self-improvement
+- Gatekeeper für Regelqualität
+- Governance Change Requests
+- AGENTS.md-Konsistenz
+- Workflow-Konsistenz
+- kontrollierte Agentenverbesserung
+- Erkenntnis-Triage
+- Skill-Eignung und Skill-Governance
 
 Use when:
 
 - rules conflict
 - a workflow or AGENTS.md should change
 - an agent improvement needs review
+- an agent insight needs triage
+- root-relevant knowledge needs evaluation
 
 Mailbox:
 

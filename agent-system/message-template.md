@@ -8,13 +8,18 @@ Use this template for agent-to-agent communication.
 
 ## Metadata
 
+- Message ID:
+- Conversation ID:
 - Message Type:
 - Source Agent:
 - Target Agent:
 - Created:
 - Priority: low / medium / high / critical
-- Status: new / in-progress / blocked / done / archived
+- Status: new / in-progress / blocked / done / archived / cancelled / superseded
 - Human Approval Required: yes / no / unclear
+- Source Outbox Path:
+- Target Inbox Path:
+- Related Message ID:
 
 ## Context
 

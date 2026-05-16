@@ -16,9 +16,9 @@ If an agent discovers that another agent must act, review, decide, ingest knowle
 
 Each agent has:
 
-- `inbox/` for incoming tasks or requests
-- `outbox/` for outgoing messages created by the agent
-- `archive/` for processed messages
+- `inbox/` für neue, offene, in-bearbeitung befindliche oder blockierte Nachrichten
+- `outbox/` für vom Agenten erzeugte ausgehende Nachrichten
+- `archive/` für erledigte, abgebrochene, ersetzte oder verarbeitete Nachrichten
 
 Path pattern:
 
@@ -39,7 +39,9 @@ Use these message types:
 - `RiskReviewRequest` 
 - `SecurityReviewRequest` 
 - `DSGVOReviewRequest` 
-- `GovernanceReviewRequest` 
+- `GovernanceReviewRequest`
+- `InsightReviewRequest`
+- `AgentImprovementRequest`
 - `GitHubActionRequest` 
 - `Handoff` 
 - `Blocked` 
@@ -99,6 +101,37 @@ If durable knowledge was discovered, the source agent must either:
 2. explicitly recommend `/wiki-ingest`, or
 3. perform wiki update only if the task authorized it.
 
+KnowledgeIngestRequests an den Knowledge Agent sind der Standardweg für Wiki-Änderungen.
+
+Nur der Knowledge Agent darf Obsidian direkt ändern.
+
+## Mailbox-Lifecycle
+
+### inbox/
+
+Enthält:
+
+- `new` – neue, noch nicht gelesene Nachrichten
+- `in-progress` – Nachrichten, die gerade bearbeitet werden
+- `blocked` – Nachrichten, die auf Freigabe, Entscheidung oder Klärung warten
+
+Verarbeitete Nachrichten dürfen nicht in `inbox/` verbleiben.
+
+### outbox/
+
+Enthält vom Agenten erzeugte ausgehende Nachrichten.
+
+### archive/
+
+Enthält:
+
+- `done` – vollständig verarbeitete Nachrichten
+- `archived` – archivierte Nachrichten
+- `cancelled` – abgebrochene Nachrichten
+- `superseded` – durch neuere Nachrichten ersetzte Nachrichten
+
+Kein zusätzlicher `done/`-Ordner.
+
 ## Processing Rule
 
 Before starting work, an agent should check its inbox.
@@ -106,7 +139,8 @@ Before starting work, an agent should check its inbox.
 After processing a message:
 
 - update the message status
-- move or copy it to `archive/` 
+- if status is `done`, `cancelled`, or `superseded`, move the message to `archive/`
+- if status is `blocked`, keep the message in `inbox/` with clear blocker documentation
 - create follow-up messages if needed
 - do not silently drop unresolved items
 
@@ -121,6 +155,37 @@ Agents must not:
 - delete messages without archiving
 - bypass human approval by messaging another agent
 
+## Versionierung von Nachrichten
+
+Die Mailbox-Struktur ist Teil des Frameworks.
+
+Konkrete Nachrichten in `inbox/`, `outbox/` und `archive/` sind Runtime-Zustand.
+
+Im Framework-Produkt werden konkrete Nachrichten nicht committed.
+
+Versioniert werden nur die `.gitkeep`-Dateien der Mailbox-Ordner.
+
+In echten Projekt-Repositories kann projektspezifisch entschieden werden, ob Nachrichten versioniert werden sollen.
+
+## Delivery Model
+
+Jede Agent-zu-Agent-Nachricht muss nachvollziehbar auf Sender- und Empfängerseite existieren.
+
+Beim Senden einer Nachricht gilt:
+
+1. Schreibe eine Nachricht in die Outbox des Source Agents.
+2. Stelle eine Kopie oder Zustellversion in die Inbox des Target Agents.
+3. Beide Dateien müssen dieselbe Message-ID enthalten.
+4. Die Target-Inbox-Nachricht wird nach Verarbeitung nach `target/archive/` verschoben.
+5. Die Source-Outbox-Nachricht bleibt als Sendenachweis bestehen.
+6. Wenn eine Antwort nötig ist, erstellt der Target Agent eine neue Nachricht an die Source-Agent-Inbox.
+
+Kein `done/`-Ordner.
+
 ## Final Rule
 
 If another agent needs to act, write a message.
+
+Für die operative Umsetzung nutze den Skill `@agent-message-routing`.
+
+Dieser Skill unterstützt Source-Outbox, Target-Inbox, Message ID, Inbox-Verarbeitung, Archive und Backfill.

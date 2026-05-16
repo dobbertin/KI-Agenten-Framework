@@ -2,7 +2,7 @@
 
 ## Description
 
-Create a structured message for another agent.
+Create a structured message for another agent using `@agent-message-routing`.
 
 Invocation:
 
@@ -12,6 +12,8 @@ Invocation:
 
 Use when another agent must act, review, decide, ingest knowledge, resolve a conflict, or continue work.
 
+Use `@agent-message-routing` to ensure correct delivery model and Message ID handling.
+
 ## Steps
 
 1. Read `agent-system/agent-communication-policy.md`.
@@ -19,14 +21,21 @@ Use when another agent must act, review, decide, ingest knowledge, resolve a con
 3. Identify the target agent.
 4. Choose message type.
 5. Use `agent-system/message-template.md`.
-6. Create the message in the target agent inbox:
+6. Generate a Message ID using the timestamp pattern.
+7. Write the message first into the source agent outbox:
 
-`agent-system/agents/<target-agent>/inbox/` 
+`agent-system/agents/<source-agent>/outbox/`
 
-7. Use the required file naming pattern.
-8. Include context, requested action, expected output, priority, related files, approval requirement, assumptions, and open questions.
-9. If durable knowledge is involved, include the recommended knowledge routing target.
-10. Report the created message path.
+8. Write a delivery copy into the target agent inbox:
+
+`agent-system/agents/<target-agent>/inbox/`
+
+9. Both files must contain the same Message ID.
+10. Use the required file naming pattern.
+11. Set the target inbox message status to `new`.
+12. Include context, requested action, expected output, priority, related files, approval requirement, assumptions, and open questions.
+13. If durable knowledge is involved, include the recommended knowledge routing target.
+14. Report both created message paths (source outbox and target inbox).
 
 ## Completion Criteria
 
