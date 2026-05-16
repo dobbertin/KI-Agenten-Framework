@@ -54,6 +54,28 @@ Die folgenden Wiki-Ordner dürfen nicht als aktive Kopien im IDE-Root geführt w
 
 Falls sie benötigt werden, muss explizit auf das Obsidian-Wiki verwiesen werden.
 
+## Agenten-Runtime und Preflight
+
+Agents müssen `agent-system/runtime-context.md` und `agent-system/preflight-checklist.md` lesen und anwenden, bevor sie Dateien ändern, Git-Operationen ausführen oder Wiki-Inhalte bearbeiten.
+
+Dies verhindert, dass Agents im falschen Verzeichnis, falschen Repository oder falschen Wiki arbeiten.
+
+## Agent Awareness und Research/Escalation
+
+Jeder Agent muss wissen, dass andere Spezialagenten existieren. Vor Aufgaben prüft er `agent-system/agent-registry.md`. Bei Unsicherheit folgt er der Research/Escalation-Kette: lokale Regeln -> Obsidian-Wiki -> Spezialagent -> externe Recherche -> menschliche Entscheidung. Details in `agent-system/research-and-escalation-policy.md`.
+
+## Kontrollierte Selbstverbesserung
+
+Alle Agents folgen einer kontrollierten Selbstverbesserung. Nach jeder nicht-trivialen Aufgabe prüfen sie, ob das Framework selbst verbessert werden kann. Verbesserungen an Regeln, Workflows oder `AGENTS.md` dürfen nur über Governance Change Requests erfolgen. Details in `agent-system/self-improvement-policy.md`.
+
+## Wissensicherung
+
+Alle Agents müssen nach nicht-trivialen Aufgaben prüfen, ob dauerhaftes Wissen entstanden ist. Solches Wissen darf nicht nur im Chat verbleiben. Agents nutzen `agent-system/knowledge-preservation-policy.md` und `agent-system/knowledge-routing.md`, um Wissen ins kanonische Obsidian-Wiki zu leiten oder Handoffs an den Knowledge Agent zu erstellen.
+
+## Agent-zu-Agent Kommunikation
+
+Agents kommunizieren über dateibasierte Mailbox-Ordner: `inbox/`, `outbox/` und `archive/` unter `agent-system/agents/<agent>/`. Wenn ein Agent feststellt, dass ein anderer Agent handeln muss, erstellt er eine strukturierte Nachricht. Details in `agent-system/agent-communication-policy.md`.
+
 ## Aktueller Status
 
 - Root `AGENTS.md` ist vorhanden.

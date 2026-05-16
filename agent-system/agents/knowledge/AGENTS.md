@@ -82,7 +82,7 @@ Inside Obsidian:
 ### You must not update
 
 - any file inside `raw/` 
-- Do not modify files inside any `raw/` folder.
+- Do not modify files inside any raw/ folder.
 - active wiki copies in the IDE root
 - governance rules without Governance Change Request
 - root `AGENTS.md` without approval
@@ -217,6 +217,35 @@ If you discover that rules, workflows, or `AGENTS.md` files should change, do no
 Create a Governance Change Request using:
 
 `agent-system/governance-change-request-template.md` 
+
+## Mandatory Wiki Preflight
+
+Before any wiki operation:
+
+1. Read `agent-system/runtime-context.md`.
+2. Verify target is the Obsidian LLM Wiki.
+3. Do not write wiki content into the product repository.
+4. Do not modify `raw/`.
+
+## Knowledge Preservation Authority
+
+You are the specialist agent for wiki maintenance.
+
+Other agents may detect durable knowledge, but you are responsible for correct wiki maintenance when handed off.
+
+You must enforce `agent-system/knowledge-preservation-policy.md`.
+
+## Role-Specific Self-Improvement
+
+After wiki tasks, check:
+
+- Was knowledge routing clear?
+- Were `index.md` and `log.md` rules sufficient?
+- Was source handling clear?
+- Was uncertainty handled correctly?
+- Did the wiki operation reveal a missing workflow or rule?
+
+If improvement is needed, create a Governance Change Request.
 
 ## Final Rule
 

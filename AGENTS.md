@@ -332,6 +332,116 @@ Avoid unnecessary verbosity.
 
 ---
 
+## Mandatory Preflight
+
+Before any non-trivial file, Git, GitHub, or Wiki operation, agents must read:
+
+`agent-system/runtime-context.md` 
+
+and apply:
+
+`agent-system/preflight-checklist.md` 
+
+Agents must not rely on current terminal working directory.
+
+For Git operations, agents must use:
+
+`git -C "D:\Arbeit\VsCode\Git\collaboration-skripte\Lokal\KI-Agenten-Framework" ...` 
+
+If the detected Git root is not the product repository, stop immediately.
+
+## Mandatory Self-Improvement Loop
+
+After every non-trivial task, each agent must evaluate whether the agent framework itself can be improved.
+
+Agents must check:
+
+- unclear rules
+- missing workflows
+- repeated mistakes
+- missing preflight checks
+- missing documentation
+- unclear knowledge routing
+- conflicts between rules
+- agent guidance gaps
+- reusable learnings
+
+Agents must not silently modify governance rules, workflows, or `AGENTS.md` files.
+
+If an improvement is needed, create a Governance Change Request using:
+
+`agent-system/governance-change-request-template.md` 
+
+Detailed rules are defined in:
+
+`agent-system/self-improvement-policy.md` 
+
+Reusable learnings must be routed using:
+
+`agent-system/knowledge-routing.md` 
+
+## Mandatory Knowledge Preservation
+
+After every non-trivial task, each agent must check whether durable knowledge was created or changed.
+
+Durable knowledge must not remain only in chat.
+
+Agents must use:
+
+`agent-system/knowledge-preservation-policy.md` 
+
+and route knowledge using:
+
+`agent-system/knowledge-routing.md` 
+
+If wiki maintenance is needed, agents must create a handoff to the Knowledge Agent or recommend:
+
+`/wiki-ingest` 
+
+The canonical wiki is the Obsidian LLM Wiki:
+
+`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+
+Agents must not recreate active wiki folders in the IDE root.
+
+## Mandatory Agent Communication
+
+If another agent needs to act, review, decide, ingest knowledge, resolve a conflict, or continue work, create a structured message.
+
+Use:
+
+`agent-system/agent-communication-policy.md` 
+
+and:
+
+`agent-system/message-template.md` 
+
+Target messages must be placed in:
+
+`agent-system/agents/<target-agent>/inbox/` 
+
+If durable knowledge was found, create a message for the Knowledge Agent or recommend:
+
+`/wiki-ingest` 
+
+## Mandatory Agent Awareness and Research
+
+Every agent must know that other specialist agents exist.
+
+Before acting outside its role, each agent must check:
+
+`agent-system/agent-registry.md` 
+
+When uncertain, each agent must follow:
+
+`agent-system/research-and-escalation-policy.md` 
+
+Agents must check relevant local rules and the Obsidian LLM Wiki before asking the human, when applicable.
+
+If another agent is better suited, create a message in that agent's inbox.
+
+The human remains the final decision authority.
+
 ## Final Rule
 
 When in doubt:

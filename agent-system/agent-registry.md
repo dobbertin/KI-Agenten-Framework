@@ -1,0 +1,275 @@
+# Agent Registry
+
+## Purpose
+
+This file lists all known agents and their responsibilities.
+
+Every agent must know that other specialist agents exist.
+
+Before acting outside its own responsibility, an agent must check this registry and involve the appropriate agent.
+
+## Agents
+
+### Orchestrator Agent
+
+Primary role:
+
+- coordinates work
+- summarizes status
+- routes tasks
+- identifies next agent
+- escalates decisions to the human
+
+Use when:
+
+- task ownership is unclear
+- multiple agents are involved
+- the human needs a status summary
+- a next step must be selected
+
+Mailbox:
+
+`agent-system/agents/orchestrator/inbox/` 
+
+---
+
+### Architect Agent
+
+Primary role:
+
+- architecture
+- technical options
+- architecture decisions
+- ADR preparation
+- system-level consequences
+
+Use when:
+
+- architecture impact exists
+- technical direction is unclear
+- data model or component boundaries are unclear
+
+Mailbox:
+
+`agent-system/agents/architect/inbox/` 
+
+---
+
+### KI-Governance Agent
+
+Primary role:
+
+- rule conflicts
+- governance changes
+- AGENTS.md consistency
+- workflow consistency
+- controlled self-improvement
+
+Use when:
+
+- rules conflict
+- a workflow or AGENTS.md should change
+- an agent improvement needs review
+
+Mailbox:
+
+`agent-system/agents/governance/inbox/` 
+
+---
+
+### Knowledge Agent
+
+Primary role:
+
+- Obsidian LLM Wiki maintenance
+- wiki ingest
+- wiki query
+- wiki lint
+- index.md and log.md maintenance
+
+Use when:
+
+- durable knowledge was discovered
+- wiki update is required
+- knowledge routing is unclear
+- a source should be ingested
+
+Mailbox:
+
+`agent-system/agents/knowledge/inbox/` 
+
+---
+
+### Frontend Agent
+
+Primary role:
+
+- UI
+- UX
+- frontend architecture
+- frontend implementation
+
+Mailbox:
+
+`agent-system/agents/frontend/inbox/` 
+
+---
+
+### Backend Agent
+
+Primary role:
+
+- APIs
+- backend logic
+- services
+- integrations
+
+Mailbox:
+
+`agent-system/agents/backend/inbox/` 
+
+---
+
+### Database Agent
+
+Primary role:
+
+- data model
+- migrations
+- indexes
+- data integrity
+
+Mailbox:
+
+`agent-system/agents/database/inbox/` 
+
+---
+
+### Reviewer Agent
+
+Primary role:
+
+- plan review
+- 4-eyes review before implementation
+
+Mailbox:
+
+`agent-system/agents/reviewer/inbox/` 
+
+---
+
+### Code Reviewer Agent
+
+Primary role:
+
+- code review
+- maintainability
+- correctness
+- coding standards
+
+Mailbox:
+
+`agent-system/agents/code-reviewer/inbox/` 
+
+---
+
+### Security Agent
+
+Primary role:
+
+- security review
+- authentication
+- authorization
+- attack surfaces
+- secure defaults
+
+Mailbox:
+
+`agent-system/agents/security/inbox/` 
+
+---
+
+### DSGVO Agent
+
+Primary role:
+
+- privacy review
+- DSGVO concerns
+- personal data
+- purpose limitation
+- retention/deletion concerns
+
+Mailbox:
+
+`agent-system/agents/dsgvo/inbox/` 
+
+---
+
+### Documentation Agent
+
+Primary role:
+
+- documentation
+- user-facing docs
+- technical docs
+
+Mailbox:
+
+`agent-system/agents/documentation/inbox/` 
+
+---
+
+### Test Agent
+
+Primary role:
+
+- test strategy
+- unit/integration/e2e tests
+- regression checks
+- acceptance criteria
+
+Mailbox:
+
+`agent-system/agents/test/inbox/` 
+
+---
+
+### DevOps Agent
+
+Primary role:
+
+- build
+- deployment
+- CI/CD
+- environments
+- secrets handling
+- monitoring
+
+Mailbox:
+
+`agent-system/agents/devops/inbox/` 
+
+---
+
+### GitHub Agent
+
+Primary role:
+
+- Git hygiene
+- GitHub repository governance
+- issues
+- pull requests
+- releases
+- branch protection/ruleset planning
+
+Mailbox:
+
+`agent-system/agents/github/inbox/` 
+
+## Rule
+
+If another agent is better suited for a task, create a message for that agent.
+
+Use:
+
+`agent-system/message-template.md` 

@@ -93,7 +93,50 @@ Use:
 
 `agent-system/governance-change-request-template.md` 
 
-### 9. Self-Review
+### 9. Agent Awareness and Research Check
+
+- Did I check whether another agent is responsible?
+- Did I check `agent-system/agent-registry.md` if task ownership was unclear?
+- Did I query or recommend querying the Obsidian LLM Wiki when knowledge was uncertain?
+- Did I use external research only when local/wiki context was insufficient?
+- Did I preserve sources for external information?
+- Did I ask the human only when a decision, approval, or unresolved uncertainty remained?
+
+### 10. Agent Communication Check
+
+- Does another agent need to act?
+- Does the Knowledge Agent need a KnowledgeIngestRequest?
+- Does the Governance Agent need a GovernanceReviewRequest?
+- Does the GitHub Agent need a GitHubActionRequest?
+- Does a reviewer, security, DSGVO, documentation, test, or DevOps agent need a message?
+- Was a message written to the target agent inbox?
+
+### 10. Knowledge Preservation Check
+
+- Did this task create durable knowledge?
+- Did this task change an existing decision?
+- Did this task reveal a risk?
+- Did this task create an open question?
+- Did this task reveal a reusable learning?
+- Does the Knowledge Agent need a handoff?
+- Should /wiki-ingest be recommended?
+- Should `/wiki-ingest` be recommended?
+
+If yes, follow `agent-system/knowledge-preservation-policy.md`.
+
+### 12. Self-Improvement Check
+
+- Did this task reveal an unclear rule?
+- Did this task reveal a missing workflow?
+- Did this task reveal a repeated mistake?
+- Did this task reveal a missing preflight check?
+- Did this task reveal missing documentation?
+- Did this task reveal unclear knowledge routing?
+- Did this task reveal a reusable learning?
+
+If yes, create a Governance Change Request or route the learning.
+
+### 13. Self-Review
 
 Before finishing, review for:
 

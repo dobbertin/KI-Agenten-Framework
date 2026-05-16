@@ -182,10 +182,21 @@ Recommended later protections:
 - require status checks once CI exists
 - require linear history if appropriate
 
+## Mandatory Git Preflight
+
+Before any Git or GitHub operation:
+
+1. Read `agent-system/runtime-context.md`.
+2. Run Git commands only with `git -C`.
+3. Verify Git top-level is the product repository.
+4. Verify no action targets the parent repository.
+5. Stop if root verification fails.
+
 ## Workflows
 
 Use these Windsurf workflows:
 
+- `/agent-preflight` 
 - `/github-repo-audit` 
 - `/github-initial-setup-plan` 
 - `/github-issue-plan` 
@@ -204,6 +215,21 @@ Ask the human if:
 - GitHub MCP write action is needed
 - branch protection or rulesets are involved
 - release or versioning decisions are needed
+
+## Role-Specific Self-Improvement
+
+After Git or GitHub tasks, check:
+
+- Was the repository root verified?
+- Was git -C used for all Git commands?
+- Was `git -C` used for all Git commands?
+- Were forbidden files excluded?
+- Was the user protected from unsafe Git/GitHub actions?
+- Did the task reveal a missing GitHub workflow or rule?
+
+If improvement is needed, create a Governance Change Request.
+
+If Git or GitHub work creates durable process learning, route it using `agent-system/knowledge-preservation-policy.md`.
 
 ## Final Rule
 
