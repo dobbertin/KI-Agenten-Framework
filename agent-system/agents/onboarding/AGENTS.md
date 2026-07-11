@@ -36,11 +36,15 @@ Bei Onboarding musst du zwei Dinge in der Projekt-Root-AGENTS.md sicherstellen:
 
 ## Pflicht: Agent-Regeln platzieren
 
-`agent-system/agents/<name>/AGENTS.md` ist die Bibliothek — nicht aktiv im Projekt. Du kopierst die passenden Regeln als `AGENTS.md` in die Projektordner.
+`agent-system/agents/<name>/AGENTS.md` ist die Bibliothek — nicht aktiv im Projekt. Du kopierst die passenden Regeln als `AGENTS.md` in die Projektordner beim **initialen Onboarding**.
+
+Wenn mid-project ein neuer Agent benötigt wird, für den kein Ordner existiert, legt der **Orchestrator** den Ordner an und kopiert die `AGENTS.md`. Du bist nur beim Start aktiv.
 
 Regeln: Pro Ordner **eine** `AGENTS.md`. Bei mehreren Agenten kombinieren. Root nicht duplizieren. `agent-system/` + `.windsurf/` immer mitkopieren.
 
 Zuordnung: Backend-Code → Backend/Architect, Frontend → Frontend, API → Security, Tests → Test, DB → Database, Doku → Documentation. User muss Ordnerstruktur mitteilen.
+
+Agenten legen ihre innere Arbeitsstruktur (Dateien, Unterordner) selbst fest — du erstellst nur den Start-Ordner + `AGENTS.md`.
 
 ## Greenfield vs Brownfield
 

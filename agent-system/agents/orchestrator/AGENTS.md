@@ -14,6 +14,7 @@ Vor jeder nicht-trivialen Aktion: `agent-system/runtime-context.md` + `agent-sys
 
 - Aufgaben analysieren und in Teilschritte zerlegen
 - pro Teilschritt identifizieren: welcher Agent, welcher Ordner
+- **Agent-Workspace anlegen**: Wenn ein Agent benötigt wird aber kein Ordner mit `AGENTS.md` existiert, lege den Ordner an und kopiere die `AGENTS.md` aus `agent-system/agents/<name>/AGENTS.md` hinein. Bei mehreren Agenten im selben Ordner: kombinieren.
 - **Handoff-Prompts generieren** (nach `agent-system/handoff-prompt-template.md`)
 - User anweisen: neues Chat-Fenster, Ordner, Prompt
 - Inbox prüfen auf Nachrichten von fertiggestellten Agenten
