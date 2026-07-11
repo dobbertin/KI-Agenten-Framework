@@ -16,9 +16,9 @@ GitHub:
 
 ## Aktueller Git-Stand
 
-Letzter bekannter Commit:
+Letzter Commit:
 
-`c882516 feat: mandatory agent identification — all agents must prefix chat responses with [Agent-Name]`
+`2c7f573 feat: orchestrator-as-hub model — QS-triggers, workflow-chains, task-queue, agent communication via orchestrator only`
 
 ## Architektur
 
@@ -142,16 +142,41 @@ Windsurf aktiviert `AGENTS.md` automatisch basierend auf dem Speicherort:
 
 Bei Projekt-Onboarding kopiert der Onboarding Agent die passenden Agent-Regeln als `AGENTS.md` in die Arbeitsordner des Projekts.
 
+## Arbeitsmodus: Quell-Framework vs Projekt
+
+**Quell-Framework** (dieses Repo): Agenten arbeiten direkt im Chat. Multi-Chat optional. Framework-Verbesserungen haben Vorrang. Direkte Bearbeitung von Policies, AGENTS.md, Workflows erlaubt.
+
+**Projekt-Einsatz** (Onboarding-Kopie): Multi-Chat verpflichtend. Agenten über Handoff-Prompts in separaten Chat-Fenstern. Kommunikation über Inbox/Outbox. Verbesserungen über `99_FrameworkVerbesserungen/`.
+
+## Orchestrator-as-Hub
+
+Der Orchestrator ist der **Single Point of Contact** für alle Agenten. Agenten kommunizieren nicht direkt untereinander.
+
+- **Operative Kommunikation** (Tasks, QS-Trigger, Workflow-Chains) → via Orchestrator
+- **Governance-Kommunikation** (GCRs, Self-Improvement) → direkt an Governance Agent (Ausnahme)
+
+### QS-Trigger
+
+Wenn ein Agent fertig meldet, prüft der Orchestrator ob QS-Agenten aktiviert werden müssen (Code Reviewer, Test Agent, Security Agent, Knowledge Agent, etc.). Agenten können QS-Bedarf empfehlen — der Orchestrator entscheidet.
+
+### Workflow-Chains
+
+Der Orchestrator plant ganze Ketten: `Architect → Reviewer → Backend → Code Reviewer → Test → Documentation → Knowledge`. Ketten sind nicht starr — anpassbar an Aufgabe, Risiko und Empfehlungen.
+
+### Task-Queue-Disziplin
+
+Neue Aufgaben erst wenn laufende abgeschlossen. Max 3 parallele Agenten. Blockaden markieren und nächsten freien Task starten.
+
 ## Multi-Chat-Workflow
 
 Der Orchestrator generiert fertige Handoff-Prompts (nach `handoff-prompt-template.md`).
 Der User öffnet neue Chat-Fenster und fügt die Prompts ein.
-Agenten kommunizieren untereinander über Inbox/Outbox-System.
+Agenten melden Ergebnisse an Orchestrator-Inbox.
 
 ```
 Chat 1 (Root): Orchestrator → Handoff-Prompt → "Öffne Chat 2 in <ordner>"
-Chat 2 (<ordner>): User fügt Prompt ein → AGENTS.md auto-aktiv → Agent arbeitet → Inbox-Nachricht
-Chat 1 (Root): User "Agent fertig" → Orchestrator liest Inbox → nächster Schritt
+Chat 2 (<ordner>): User fügt Prompt ein → AGENTS.md auto-aktiv → Agent arbeitet → Abschlussmeldung an Orchestrator-Inbox
+Chat 1 (Root): User "Agent fertig" → Orchestrator liest Inbox → QS-Trigger prüfen → nächster Schritt
 ```
 
 ## Agent-Identifikation
@@ -160,12 +185,42 @@ Jeder Agent muss sich bei jeder Chat-Rückmeldung identifizieren:
 
 `[<Agent-Name>] <Nachricht>`
 
+## Three-Tier Boundaries
+
+Alle 16 Agent-AGENTS.md nutzen das `Always / Ask First / Never` Modell:
+
+- **Always**: Was der Agent immer tun darf (ohne Freigabe)
+- **Ask First**: Was explizite Freigabe erfordert
+- **Never**: Was der Agent nie tun darf
+
+## Self-Improvement-Schleife
+
+```
+Agent führt Aufgabe aus
+    ↓
+Nach jeder nicht-trivialen Aufgabe: 9-Check-Fragen (unklare Regel? Fehlender Workflow? Wiederholter Fehler?)
+    ↓
+Verbesserung erkannt?
+    ├── Nein → dokumentieren
+    └── Ja → Governance Change Request (GCR) direkt an Governance Agent Inbox
+              ↓
+              Governance Agent reviewed: real? betroffen? Risiko?
+              ↓
+              Mensch freigt ab
+              ↓
+              Genehmigte Änderung wird umgesetzt
+              ↓
+              Feedback-Loop: Governance Agent informiert ursprünglichen Agenten
+```
+
+Im Projekt-Modus: GCRs in `99_FrameworkVerbesserungen/governance-change-requests/`, Sync ins Quell-Framework.
+
 ## Messaging
 
 Agentenkommunikation nutzt:
 
 - source/outbox
-- target/inbox
+- target/inbox (via Orchestrator, außer Governance)
 - target/archive
 - Message ID
 - Conversation ID
@@ -178,14 +233,22 @@ Dauerhaftes Wissen wird über den Knowledge Agent in Obsidian gepflegt.
 
 KnowledgeIngestRequests aus Agentenkommunikation erzeugen Raw-Source-Snapshots.
 
+## Onboarding-Pflichten
+
+Der Onboarding Agent muss bei Projekt-Setup sicherstellen:
+
+- **Project Map**: `docs/project-map.md` mit ASCII-Baum, verweis von Root-AGENTS.md (nicht eingebettet — 150-Zeilen-Limit)
+- **Test-Commands**: Build-, Test- und Lint-Commands als copy-pastbare Code-Blöcke in Root-AGENTS.md
+- **Three-Tier Boundaries**: Always / Ask First / Never in jeder Agent-AGENTS.md
+- **Agent-Regeln**: Passende AGENTS.md in Projektordner kopiert
+
 ## Offene Punkte
 
 - Wiki-Lint regelmäßig durchführen
-- Agentenspezifische AGENTS.md langfristig weiter verschlanken
-- Skill-Set später um Fachskills erweitern
 - Framework auf Zielprojekte anwenden (z.B. Open Workspace Stack)
-- Masterprompt für Greenfield- und Bestandsprojekte erstellen
 - Onboarding Agent im Projekt-Einsatz testen (dynamic querying)
+- Self-Improvement-Schleife in Praxis testen (GCR → Review → Feedback-Loop)
+- QS-Trigger in realer Aufgabe validieren
 
 ## Framework-Onboarding und Sync
 

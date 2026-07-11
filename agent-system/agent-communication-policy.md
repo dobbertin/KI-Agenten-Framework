@@ -33,6 +33,12 @@ Wenn ein Agent erkennt dass ein anderer Agent handeln muss (Review, Knowledge In
 - Andere Agenten direkt per Handoff-Prompt aktivieren
 - Den Orchestrator umgehen
 
+### Ausnahme: Governance-Kommunikation
+
+Self-Improvement-Vorschläge (GCRs, AgentImprovementRequests, GovernanceReviewRequests) gehen **direkt an die Governance Agent Inbox** — nicht über den Orchestrator. Grund: Self-Improvement ist ein Governance-Prozess, keine operative Aufgabe. Der Orchestrator-as-Hub gilt für Task-Koordination, nicht für Rule-Changes.
+
+Details: `agent-system/self-improvement-policy.md`.
+
 ## Agent Mailboxes
 
 Each agent has:

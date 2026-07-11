@@ -66,15 +66,23 @@ Typical routing:
 
 The KI-Governance Agent reviews Governance Change Requests.
 
-Self-Improvement-Vorschläge aller Agenten müssen als `AgentImprovementRequest` oder `GovernanceReviewRequest` an die Governance Agent Inbox gesendet werden:
+Self-Improvement-Vorschläge aller Agenten gehen **direkt an die Governance Agent Inbox** — nicht über den Orchestrator. Self-Improvement ist ein Governance-Prozess, keine operative Aufgabe. Der Orchestrator-as-Hub gilt für Task-Koordination, nicht für Rule-Changes.
 
 `agent-system/agents/governance/inbox/`
 
-Der KI-Governance Agent bewertet, ob der Vorschlag agentenspezifisch, workflow-spezifisch, global oder Root-AGENTS.md-relevant ist. 
+Der KI-Governance Agent bewertet, ob der Vorschlag agentenspezifisch, workflow-spezifisch, global oder Root-AGENTS.md-relevant ist.
 
 The human remains the final decision authority.
 
 Only after approval may rules, workflows, or `AGENTS.md` files be changed.
+
+## Feedback-Loop
+
+Nach Bewertung eines GCRs informiert der Governance Agent den ursprünglichen Agenten über die Entscheidung (angenommen / abgelehnt / verschoben). Dies geht über die Orchestrator-Inbox (operativ) oder direkt an die Agent-Inbox (im Quell-Framework). So erfährt der Agent, ob sein Vorschlag wirksam wurde.
+
+## Projekt-Modus: 99_FrameworkVerbesserungen/
+
+Im Projekt-Einsatz sammeln Agenten Verbesserungsvorschläge in `99_FrameworkVerbesserungen/governance-change-requests/`. Der Governance Agent im Quell-Framework wertet diese beim Sync aus. Details: `docs/framework-sync.md`.
 
 ## Forbidden Behavior
 
