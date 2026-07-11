@@ -11,13 +11,20 @@ Detailregeln liegen in:
 - agent-system/runtime-context.md
 - agent-system/preflight-checklist.md
 - agent-system/completion-checklist.md
+- agent-system/approval-policy.md
 - agent-system/knowledge-preservation-policy.md
 - agent-system/knowledge-routing.md
+- agent-system/obsidian-write-policy.md
 - agent-system/agent-communication-policy.md
 - agent-system/message-template.md
+- agent-system/handoff-prompt-template.md
 - agent-system/agent-registry.md
 - agent-system/research-and-escalation-policy.md
 - agent-system/self-improvement-policy.md
+- agent-system/insight-evaluation-policy.md
+- agent-system/instruction-budget-policy.md
+- agent-system/skill-policy.md
+- agent-system/governance-change-request-template.md
 
 ## Sprache
 

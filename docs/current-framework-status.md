@@ -18,7 +18,7 @@ GitHub:
 
 Letzter bekannter Commit:
 
-`39a9817 feat: add governance agent, skills and messaging lifecycle`
+`c882516 feat: mandatory agent identification — all agents must prefix chat responses with [Agent-Name]`
 
 ## Architektur
 
@@ -33,14 +33,14 @@ Das Framework trennt:
 
 Das Produkt-Repository enthält:
 
-- Root `AGENTS.md`
-- `agent-system/`
-- Agentenspezifische `AGENTS.md`
-- Policies
-- Templates
-- Workflows
-- Skills
-- Dokumentation
+- Root `AGENTS.md` (global, immer aktiv)
+- `agent-system/` (Policies, Templates, Agent-Bibliothek)
+- Agentenspezifische `AGENTS.md` (Bibliothek unter `agent-system/agents/<name>/`)
+- `handoff-prompt-template.md` (Orchestrator→Agent Handoff)
+- Policies (12 Dateien)
+- Workflows (25 unter `.windsurf/workflows/`)
+- Skills (5 unter `.windsurf/skills/`)
+- Dokumentation (`docs/`)
 
 ## Obsidian LLM-Wiki
 
@@ -109,6 +109,8 @@ Aktuell vorhanden:
 - `/wiki-ingest`
 - `/wiki-query`
 - `/wiki-lint`
+- `/project-onboarding`
+- `/framework-sync-back`
 - `/github-repo-audit`
 - `/governance-review-request`
 - `/governance-lint-rules`
@@ -127,6 +129,34 @@ Aktuell vorhanden:
 - `@governance-review`
 - `@github-hygiene`
 - `@agent-message-routing`
+
+## AGENTS.md Scoping-Modell
+
+Windsurf aktiviert `AGENTS.md` automatisch basierend auf dem Speicherort:
+
+- Root `AGENTS.md`: immer aktiv (global + Orchestrator)
+- `<ordner>/AGENTS.md`: automatisch aktiv bei Arbeit in diesem Ordner
+- `agent-system/agents/<name>/AGENTS.md`: Bibliothek (Vorlagen, nicht aktiv im Projekt)
+
+Bei Projekt-Onboarding kopiert der Onboarding Agent die passenden Agent-Regeln als `AGENTS.md` in die Arbeitsordner des Projekts.
+
+## Multi-Chat-Workflow
+
+Der Orchestrator generiert fertige Handoff-Prompts (nach `handoff-prompt-template.md`).
+Der User öffnet neue Chat-Fenster und fügt die Prompts ein.
+Agenten kommunizieren untereinander über Inbox/Outbox-System.
+
+```
+Chat 1 (Root): Orchestrator → Handoff-Prompt → "Öffne Chat 2 in <ordner>"
+Chat 2 (<ordner>): User fügt Prompt ein → AGENTS.md auto-aktiv → Agent arbeitet → Inbox-Nachricht
+Chat 1 (Root): User "Agent fertig" → Orchestrator liest Inbox → nächster Schritt
+```
+
+## Agent-Identifikation
+
+Jeder Agent muss sich bei jeder Chat-Rückmeldung identifizieren:
+
+`[<Agent-Name>] <Nachricht>`
 
 ## Messaging
 
@@ -153,6 +183,7 @@ KnowledgeIngestRequests aus Agentenkommunikation erzeugen Raw-Source-Snapshots.
 - Skill-Set später um Fachskills erweitern
 - Framework auf Zielprojekte anwenden (z.B. Open Workspace Stack)
 - Masterprompt für Greenfield- und Bestandsprojekte erstellen
+- Onboarding Agent im Projekt-Einsatz testen (dynamic querying)
 
 ## Framework-Onboarding und Sync
 
