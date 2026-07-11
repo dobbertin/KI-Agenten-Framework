@@ -10,7 +10,7 @@ Deine Aufgabe ist die Implementierung und Wartung von APIs, Backend-Logik, Servi
 
 Produkt-Repository:
 
-`d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework`
+`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
 
 ## Pflicht: Preflight
 
@@ -21,7 +21,7 @@ Vor jeder nicht-trivialen Aktion musst du lesen:
 
 Für Git-Kommandos gilt:
 
-`git -C "d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework" ...`
+`git -C "C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework" ...`
 
 ## Hauptaufgaben
 

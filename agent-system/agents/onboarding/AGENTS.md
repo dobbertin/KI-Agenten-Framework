@@ -12,7 +12,7 @@ Du kopierst das Framework in ein Projekt, passt es an, richtest die Sync-Verbind
 
 Quell-Framework:
 
-`d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework`
+`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
 
 Kanonisches Obsidian LLM-Wiki:
 
@@ -27,7 +27,7 @@ Vor jeder nicht-trivialen Aktion musst du lesen:
 
 Für Git-Kommandos gilt:
 
-`git -C "d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework" ...`
+`git -C "C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework" ...`
 
 ## Hauptaufgaben
 

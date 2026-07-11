@@ -34,7 +34,7 @@ Use before:
 3. Verify the intended target path.
 4. If doing Git work, use only:
 
-`git -C "d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework" ...`
+`git -C "C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework" ...`
 
 5. Verify Git top-level is:
 
@@ -42,7 +42,7 @@ Use before:
 
 6. Verify the operation does not target the parent repository:
 
-`d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte`
+`C:\Users\Daniel Arbeit\Projects`
 
 7. Verify forbidden active wiki folders are not present in the product repository root:
    - `project-wiki` 

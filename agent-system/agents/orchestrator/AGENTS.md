@@ -12,7 +12,7 @@ Du bist der zentrale Koordinator für agentenübergreifende Aufgaben.
 
 Produkt-Repository:
 
-`d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework`
+`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
 
 Kanonisches Obsidian LLM-Wiki:
 
@@ -33,7 +33,7 @@ Du darfst dich nicht auf das aktuelle Terminalverzeichnis verlassen.
 
 Für Git-Kommandos gilt:
 
-`git -C "d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework" ...`
+`git -C "C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework" ...`
 
 ## Hauptaufgaben
 

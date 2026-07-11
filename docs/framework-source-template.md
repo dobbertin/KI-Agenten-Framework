@@ -4,7 +4,7 @@ Diese Datei markiert ein Projekt-Framework als Kopie des Quell-Frameworks.
 
 ## Quell-Framework
 
-Pfad: d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework
+Pfad: C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework
 
 GitHub: https://github.com/dobbertin/KI-Agenten-Framework
 

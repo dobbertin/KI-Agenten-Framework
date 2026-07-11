@@ -8,7 +8,7 @@ Dieses Dokument beschreibt den aktuellen Stand des KI-Agenten-Frameworks.
 
 Produkt-Repository:
 
-`d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework`
+`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
 
 GitHub:
 

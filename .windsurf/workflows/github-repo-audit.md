@@ -22,7 +22,7 @@ Use before:
 ## Steps
 
 1. Inspect the IDE workspace root:
-   `d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework`
+   `C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
 2. Check whether this is a Git repository.
 3. Run or request `git status`.
 4. Check `.gitignore`.
