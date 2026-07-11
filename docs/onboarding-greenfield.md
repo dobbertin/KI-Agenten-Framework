@@ -55,11 +55,40 @@ Nicht kopieren:
 
 - `git -C` Befehl auf Projektpfad anpassen
 
-#### Alle agentenspezifischen `AGENTS.md`
+### 4. Agent-Regeln in Projektordner platzieren
 
-- Projektpfad in `git -C` Befehlen anpassen
+Windsurf aktiviert `AGENTS.md` automatisch basierend auf dem Speicherort.
 
-### 4. Marker-Datei anlegen
+Die Agent-Bibliothek in `agent-system/agents/<name>/AGENTS.md` ist nicht aktiv im Projekt.
+
+Stattdessen werden die passenden Agent-Regeln als `AGENTS.md` in die Arbeitsordner kopiert:
+
+1. Projekt-Ordnerstruktur identifizieren
+2. Pro Ordner bestimmen, welche Agenten relevant sind
+3. Agent-Regeln aus `agent-system/agents/<name>/AGENTS.md` kombinieren und als `AGENTS.md` im Zielordner ablegen
+4. Pro Ordner nur **eine** `AGENTS.md` — bei mehreren Agenten kombinieren
+5. Die Root `AGENTS.md` nicht duplizieren
+
+Beispiel:
+
+```
+Projekt-Root/
+  AGENTS.md                    ← global (aus Quell-Framework, angepasst)
+  agent-system/                ← Bibliothek + Policies (aus Quell-Framework)
+  .windsurf/                   ← Workflows + Skills (aus Quell-Framework)
+  src/
+    AGENTS.md                  ← Backend + Architect Regeln kombiniert
+  src/api/
+    AGENTS.md                  ← Security Regeln
+  frontend/
+    AGENTS.md                  ← Frontend Regeln
+  tests/
+    AGENTS.md                  ← Test Regeln
+  docs/
+    AGENTS.md                  ← Documentation Regeln
+```
+
+### 5. Marker-Datei anlegen
 
 `.framework-source.md` im Projekt-Root erstellen:
 
@@ -71,7 +100,7 @@ Onboarding-Datum: YYYY-MM-DD
 Framework-Version: <git commit hash des Quell-Frameworks>
 ```
 
-### 5. Standardisierten Ablageort erstellen
+### 6. Standardisierten Ablageort erstellen
 
 ```
 99_FrameworkVerbesserungen/

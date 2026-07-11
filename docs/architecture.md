@@ -82,7 +82,46 @@ Das `agent-system/` enthält operative Framework-Artefakte:
 - Completion Checklist
 - Handoff-Templates
 - Governance Change Request Templates
-- später agentenspezifische `AGENTS.md`
+- agentenspezifische `AGENTS.md` (Bibliothek)
+
+## AGENTS.md Scoping-Modell
+
+Windsurf aktiviert `AGENTS.md`-Dateien automatisch basierend auf ihrem Speicherort:
+
+- **Root `AGENTS.md`**: immer aktiv (always-on) — globale Regeln + Orchestrator
+- **`<verzeichnis>/AGENTS.md`**: automatisch aktiv, wenn Cascade in diesem Verzeichnis arbeitet
+
+### Agent-Bibliothek vs Projekt-Einsatz
+
+`agent-system/agents/<name>/AGENTS.md` ist die **Bibliothek** — Vorlagen, nicht aktiv im Projekt.
+
+Bei Projekt-Onboarding kopiert der Onboarding Agent die passenden Agent-Regeln als `AGENTS.md` in die **Arbeitsordner** des Projekts:
+
+```
+Projekt-Root/
+  AGENTS.md                    ← immer aktiv (global + Orchestrator)
+  src/
+    AGENTS.md                  ← aktiv bei Arbeit in src/
+  src/api/
+    AGENTS.md                  ← aktiv bei Arbeit in src/api/
+  frontend/
+    AGENTS.md                  ← aktiv bei Arbeit in frontend/
+  tests/
+    AGENTS.md                  ← aktiv bei Arbeit in tests/
+  docs/
+    AGENTS.md                  ← aktiv bei Arbeit in docs/
+```
+
+### Orchestrator als Directory-Router
+
+Der Orchestrator ist über die Root `AGENTS.md` immer aktiv. Er:
+
+- analysiert eingehende Aufgaben
+- identifiziert den passenden Projektordner
+- weist den User an, in diesem Ordner zu arbeiten
+- Windsurf aktiviert automatisch die dortige `AGENTS.md`
+
+Der Orchestrator steuert keine anderen Agenten direkt. Windsurf übernimmt die Aktivierung automatisch.
 
 ## Agent Registry und Research/Escalation
 

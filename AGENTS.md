@@ -54,43 +54,51 @@ Explizite menschliche Freigabe ist erforderlich für:
 
 ## Pflicht: Agent-Aktivierung
 
-Die Root `AGENTS.md` ist **immer aktiv**. Sie enthält globale Regeln, die für jede Aufgabe gelten.
+### Wie AGENTS.md in Windsurf funktioniert
 
-Agent-spezifische `AGENTS.md`-Dateien unter `agent-system/agents/<name>/AGENTS.md` werden **bei Bedarf geladen**.
+Windsurf aktiviert `AGENTS.md`-Dateien **automatisch basierend auf ihrem Speicherort**:
 
-### Aktivierungsregel
+- **Root `AGENTS.md`**: immer aktiv (always-on) — gilt für alle Dateien im Workspace
+- **`<verzeichnis>/AGENTS.md`**: automatisch aktiv, wenn Cascade Dateien in diesem Verzeichnis bearbeitet
 
-Wenn eine Aufgabe zu einem bestimmten Agenten passt, lädt der aktive Agent die entsprechende `AGENTS.md`:
+Es gibt keinen manuellen Aktivierungsschritt. Windsurf scannt den Workspace nach `AGENTS.md`-Dateien und wendet sie entsprechend ihrem Speicherort an.
 
-1. Identifiziere die Aufgabe (z.B. Security-Review, Onboarding, Architektur).
-2. Prüfe `agent-system/agent-registry.md` für den passenden Agenten.
-3. Lese `agent-system/agents/<name>/AGENTS.md` vor Beginn der Arbeit.
-4. Arbeite nach den Regeln dieses Agenten.
-5. Die Root `AGENTS.md` bleibt parallel aktiv — globale Regeln haben immer Vorrang.
+### Architektur: Agent-Bibliothek vs Projekt-Einsatz
+
+`agent-system/agents/<name>/AGENTS.md` ist die **Agent-Bibliothek** — Vorlagen, nicht aktiv im Projekt.
+
+Bei Projekt-Onboarding kopiert der Onboarding Agent die passenden Agent-Regeln als `AGENTS.md` in die **Arbeitsordner** des Projekts:
+
+```
+Projekt-Root/
+  AGENTS.md                    ← immer aktiv (global + Orchestrator)
+  src/
+    AGENTS.md                  ← aktiv bei Arbeit in src/ (z.B. Backend/Architect-Regeln)
+  src/api/
+    AGENTS.md                  ← aktiv bei Arbeit in src/api/ (z.B. Security-Regeln)
+  frontend/
+    AGENTS.md                  ← aktiv bei Arbeit in frontend/ (Frontend-Regeln)
+  tests/
+    AGENTS.md                  ← aktiv bei Arbeit in tests/ (Test-Regeln)
+  docs/
+    AGENTS.md                  ← aktiv bei Arbeit in docs/ (Documentation-Regeln)
+```
 
 ### Rollenverteilung
 
-- **Root `AGENTS.md`**: globale Regeln, Preflight, Wissenssicherung, Sicherheit, Agent-Aktivierung — immer aktiv
-- **`agent-system/agents/<name>/AGENTS.md`**: rollenspezifische Regeln, Hauptaufgaben, Darf/Darf-nicht — bei Bedarf geladen
-- **`agent-system/agent-registry.md`**: Verzeichnis aller Agenten und ihrer Zuständigkeiten — bei Agent-Identifikation konsultiert
-
-### Beispiel
-
-```
-Aufgabe: "Mache ein Security Review"
-    ↓
-Root AGENTS.md (aktiv): "Security-Aufgabe → lese agent-system/agents/security/AGENTS.md"
-    ↓
-Agent lädt security/AGENTS.md
-    ↓
-Agent arbeitet nach security-Regeln + globalen Regeln
-    ↓
-Root AGENTS.md bleibt aktiv (globale Regeln haben Vorrang)
-```
+- **Root `AGENTS.md`**: globale Regeln, Preflight, Wissenssicherung, Sicherheit — immer aktiv
+- **`<ordner>/AGENTS.md`**: verzeichnisspezifische Regeln — automatisch aktiv bei Arbeit in diesem Ordner
+- **`agent-system/agents/<name>/AGENTS.md`**: Agent-Bibliothek (Vorlagen) — nicht direkt aktiv im Projekt
+- **`agent-system/agent-registry.md`**: Verzeichnis aller Agenten und ihrer Zuständigkeiten
 
 ### Orchestrator-Rolle
 
-Der Orchestrator Agent kann bei komplexen Aufgaben die Zuständigkeit identifizieren und den passenden Agenten aktivieren.
+Der Orchestrator ist im Root `AGENTS.md` immer aktiv. Er:
+
+- analysiert eingehende Aufgaben
+- identifiziert, in welchem Projektordner gearbeitet werden muss
+- weist den User an, in dem entsprechenden Ordner zu arbeiten
+- die dortige `AGENTS.md` wird von Windsurf automatisch aktiviert
 
 Bei Unklarheit über die Zuständigkeit fragt der aktive Agent den Menschen.
 

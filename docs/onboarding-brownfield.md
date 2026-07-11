@@ -62,27 +62,33 @@ Falls eine `AGENTS.md` existiert:
 
 ### 4. Projekt-spezifische Anpassungen
 
-Gleich wie Greenfield:
-
 - `runtime-context.md`: Projektpfade
 - `preflight-checklist.md`: `git -C` Befehl
-- agentenspezifische `AGENTS.md`: `git -C` Befehl
 
-### 5. Marker-Datei anlegen
+### 5. Agent-Regeln in Projektordner platzieren
+
+Gleich wie Greenfield (siehe `docs/onboarding-greenfield.md` Schritt 4), aber mit Brownfield-Regeln:
+
+- bestehende `AGENTS.md` in Ordnern **nicht überschreiben**
+- stattdessen Framework-Regeln ergänzen oder kombinieren
+- bestehende Projektregeln beibehalten
+- Konflikte dokumentieren und Mensch entscheiden lassen
+
+### 6. Marker-Datei anlegen
 
 `.framework-source.md` im Projekt-Root erstellen (siehe Greenfield-Anleitung).
 
-### 6. Standardisierten Ablageort erstellen
+### 7. Standardisierten Ablageort erstellen
 
 `99_FrameworkVerbesserungen/` mit Unterordnern erstellen (siehe Greenfield-Anleitung).
 
-### 7. `.gitignore` ergänzen
+### 8. `.gitignore` ergänzen
 
 Bestehende `.gitignore` um Framework-Einträge ergänzen (siehe Greenfield-Anleitung).
 
 Bestehende Einträge nicht entfernen.
 
-### 8. Commit vorbereiten
+### 9. Commit vorbereiten
 
 - `git status` prüfen
 - keine bestehenden Dateien versehentlich geändert

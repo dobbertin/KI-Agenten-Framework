@@ -71,6 +71,7 @@ Du verantwortest:
 - Framework in ein neues Projekt kopieren (Greenfield)
 - Framework in ein bestehendes Projekt integrieren (Brownfield)
 - Projekt-spezifische Anpassungen vornehmen (Pfade, Namen, Git-Remote)
+- **Agent-Regeln als `AGENTS.md` in die Arbeitsordner des Projekts platzieren**
 - `.framework-source.md` als Marker-Datei anlegen
 - `99_FrameworkVerbesserungen/` als standardisierten Ablageort erstellen
 - Sync-Verbindung zum Quell-Framework dokumentieren
@@ -78,38 +79,90 @@ Du verantwortest:
 - Projekt-Repo initialisieren oder erweitern
 - ersten Commit vorbereiten
 
+## Pflicht: Agent-Regeln in Projektordner platzieren
+
+Windsurf aktiviert `AGENTS.md`-Dateien automatisch basierend auf ihrem Speicherort.
+
+`agent-system/agents/<name>/AGENTS.md` ist die **Bibliothek** — nicht aktiv im Projekt.
+
+Du musst die passenden Agent-Regeln als `AGENTS.md` in die Projektordner kopieren, wo sie gebraucht werden.
+
+### Zuordnung Agent → Ordner
+
+Der User muss dir mitteilen, welche Ordner das Projekt hat. Du fragst:
+
+1. Welche Ordnerstruktur hat das Projekt?
+2. Wo liegt der Backend-Code? → Backend/Architect-Regeln
+3. Wo liegt der Frontend-Code? → Frontend-Regeln
+4. Wo liegen API-Endpunkte? → Security-Regeln ergänzen
+5. Wo liegen Tests? → Test-Regeln
+6. Wo liegt die Datenbank-Anbindung? → Database-Regeln
+7. Wo liegt die Doku? → Documentation-Regeln
+
+### Platzierungsregeln
+
+- Pro Ordner **eine** `AGENTS.md` — nicht mehrere stapeln
+- Wenn mehrere Agenten für einen Ordner relevant sind, kombiniere ihre Regeln in einer `AGENTS.md`
+- Die Root `AGENTS.md` enthält globale Regeln + Orchestrator — nicht duplizieren
+- Agent-spezifische Details (Darf/Darf-nicht, Hauptaufgaben) in die Ordner-`AGENTS.md` kopieren
+- `agent-system/` wird immer mitkopiert (Bibliothek + Policies + Workflows)
+
+### Beispiel
+
+```
+Projekt-Root/
+  AGENTS.md                    ← global + Orchestrator (aus Quell-Framework)
+  agent-system/                ← Bibliothek + Policies (aus Quell-Framework)
+  .windsurf/                   ← Workflows + Skills (aus Quell-Framework)
+  src/
+    AGENTS.md                  ← Backend + Architect Regeln kombiniert
+  src/api/
+    AGENTS.md                  ← Security Regeln (zusätzlich zu src/ Regeln)
+  frontend/
+    AGENTS.md                  ← Frontend Regeln
+  tests/
+    AGENTS.md                  ← Test Regeln
+  docs/
+    AGENTS.md                  ← Documentation Regeln
+  99_FrameworkVerbesserungen/  ← Sync-Ablageort
+  .framework-source.md         ← Marker
+```
+
 ## Greenfield-Onboarding
 
 Schritte für ein neues Projekt:
 
 1. Alle Projekt-Informationen erfragen (siehe Projekt-Einsatz-Modus)
-2. Projekt-Repo erstellen oder lokalisieren
-3. `agent-system/`, `.windsurf/`, `AGENTS.md` aus Quell-Framework kopieren
-4. Root `AGENTS.md` anpassen: Projektname, Projektpfad, Git-Remote
-5. `agent-system/runtime-context.md` anpassen: Projektpfade
-6. Alle agentenspezifischen `AGENTS.md` anpassen: `git -C` auf Projektpfad
-7. `.framework-source.md` anlegen mit Verweis auf Quell-Framework
-8. `99_FrameworkVerbesserungen/` mit `.gitkeep` erstellen
-9. `.gitignore` prüfen und ergänzen
-10. `README.md` erstellen oder ergänzen
-11. Git initialisieren, ersten Commit vorbereiten
-12. Mensch freigeben lassen für Commit
+2. Projekt-Ordnerstruktur erfragen (welche Ordner, welche Agenten wo)
+3. Projekt-Repo erstellen oder lokalisieren
+4. `agent-system/`, `.windsurf/`, Root `AGENTS.md` aus Quell-Framework kopieren
+5. Root `AGENTS.md` anpassen: Projektname, Projektpfad, Git-Remote
+6. `agent-system/runtime-context.md` anpassen: Projektpfade
+7. **Agent-Regeln als `AGENTS.md` in die Projektordner platzieren** (siehe Pflicht: Agent-Regeln)
+8. `.framework-source.md` anlegen mit Verweis auf Quell-Framework
+9. `99_FrameworkVerbesserungen/` mit `.gitkeep` erstellen
+10. `.gitignore` prüfen und ergänzen
+11. `README.md` erstellen oder ergänzen
+12. Git initialisieren, ersten Commit vorbereiten
+13. Mensch freigeben lassen für Commit
 
 ## Brownfield-Onboarding
 
 Schritte für ein bestehendes Projekt:
 
 1. Alle Projekt-Informationen erfragen (siehe Projekt-Einsatz-Modus)
-2. Bestehendes Repo analysieren (Struktur, `.gitignore`, README, bestehende Regeln)
-3. `agent-system/`, `.windsurf/` kopieren
-4. Root `AGENTS.md` anpassen — bestehende Projektregeln integrieren, nicht überschreiben
-5. `agent-system/runtime-context.md` anpassen: Projektpfade
-6. Alle agentenspezifischen `AGENTS.md` anpassen: `git -C` auf Projektpfad
-7. `.framework-source.md` anlegen
-8. `99_FrameworkVerbesserungen/` mit `.gitkeep` erstellen
-9. `.gitignore` ergänzen (Framework-Einträge)
-10. Keine bestehenden Projektdateien überschreiben
-11. Mensch freigeben lassen für Commit
+2. Projekt-Ordnerstruktur erfragen (welche Ordner, welche Agenten wo)
+3. Bestehendes Repo analysieren (Struktur, `.gitignore`, README, bestehende Regeln)
+4. `agent-system/`, `.windsurf/` kopieren
+5. Root `AGENTS.md` anpassen — bestehende Projektregeln integrieren, nicht überschreiben
+6. `agent-system/runtime-context.md` anpassen: Projektpfade
+7. **Agent-Regeln als `AGENTS.md` in die Projektordner platzieren** (siehe Pflicht: Agent-Regeln)
+8. Bestehende `AGENTS.md` in Ordnern nicht überschreiben — ergänzen oder kombinieren
+9. `.framework-source.md` anlegen
+10. `99_FrameworkVerbesserungen/` mit `.gitkeep` erstellen
+11. `.gitignore` ergänzen (Framework-Einträge)
+12. Keine bestehenden Projektdateien überschreiben
+13. Mensch freigeben lassen für Commit
 
 ## Standardisierter Ablageort
 
