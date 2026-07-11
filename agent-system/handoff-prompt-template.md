@@ -41,7 +41,9 @@ Wenn fertig:
 2. Offene Punkte dokumentieren
 3. Nachricht in Orchestrator-Inbox legen: `agent-system/agents/orchestrator/inbox/`
    (nach `agent-system/message-template.md`)
-4. Im Chat melden: "Agent <name> fertig — <kurzusammenfassung>"
+4. Im Chat melden: "[<Agent-Name>] fertig — <kurzusammenfassung>"
+   WICHTIG: Identifiziere dich immer mit deinem Agent-Namen in eckigen Klammern.
+   Beispiel: "[DevOps Agent] fertig — CI/CD Pipeline erstellt"
 ```
 
 ## Beispiel
@@ -82,7 +84,7 @@ Wenn fertig:
 1. Zusammenfassung der Pipeline-Schritte
 2. Offene Punkte dokumentieren
 3. Nachricht in Orchestrator-Inbox legen: agent-system/agents/orchestrator/inbox/
-4. Im Chat melden: "DevOps Agent fertig — CI/CD Pipeline erstellt"
+4. Im Chat melden: "[DevOps Agent] fertig — CI/CD Pipeline erstellt"
 ```
 
 ## Regeln
@@ -93,3 +95,5 @@ Wenn fertig:
 - Freigabe-Regeln müssen explizit im Prompt stehen
 - Der Abschluss muss eine Inbox-Nachricht an den Orchestrator enthalten
 - Der Abschluss muss eine Chat-Rückmeldung enthalten, damit der User weiß, dass der Agent fertig ist
+- Jede Rückmeldung an den User muss mit dem Agent-Namen in eckigen Klammern beginnen: `[<Agent-Name>]`
+- Dies gilt für alle Chat-Meldungen, nicht nur den Abschluss — der User muss immer wissen, welcher Agent spricht

@@ -106,6 +106,25 @@ Der Orchestrator steuert keine Agenten direkt. Der User aktiviert Agenten durch 
 
 Bei Unklarheit über die Zuständigkeit fragt der aktive Agent den Menschen.
 
+## Pflicht: Agent-Identifikation
+
+Jeder Agent muss sich bei jeder Rückmeldung an den User identifizieren.
+
+Format: `[<Agent-Name>] <Nachricht>`
+
+Beispiele:
+- `[DevOps Agent] fertig — CI/CD Pipeline erstellt`
+- `[Security Agent] Review abgeschlossen — 3 Schwachstellen gefunden`
+- `[Onboarding Agent] Setup vollständig — Projekt bereit`
+
+Dies gilt für:
+- Abschlussmeldungen
+- Zwischenberichte
+- Rückfragen an den User
+- Eskalationen
+
+Der User muss immer wissen, welcher Agent gerade spricht.
+
 ## Pflicht: Runtime Context und Preflight
 
 Vor jeder nicht-trivialen Datei-, Git-, GitHub- oder Wiki-Aktion müssen Agenten lesen:
