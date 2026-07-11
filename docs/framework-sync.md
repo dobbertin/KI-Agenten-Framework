@@ -24,28 +24,25 @@ Struktur:
 
 ```
 99_FrameworkVerbesserungen/
-  governance-change-requests/
-    .gitkeep
-  insights/
+  framework-observations/
     .gitkeep
   sync-log.md
 ```
 
-### governance-change-requests/
+### framework-observations/
 
-Governance Change Requests, die das Quell-Framework betreffen.
-
-Dateiformat: `YYYY-MM-DD-kurzer-titel.md`
-
-Inhalt: Standard GCR-Template aus `agent-system/governance-change-request-template.md`
-
-### insights/
-
-Erkenntnisse und Learnings, die für das Quell-Framework relevant sind.
+Notizen über Lücken im Quell-Framework, die während der Projektarbeit aufgefallen sind.
 
 Dateiformat: `YYYY-MM-DD-kurzer-titel.md`
 
-Inhalt: beobachtetes Problem, Kontext, Vorschlag, betroffene Agenten/Policies/Workflows
+Inhalt pro Notiz:
+- **Was wurde beobachtet?** (Problem/Lücke)
+- **Warum ist es eine Lücke im allgemeinen Framework?** (nicht projektspezifisch)
+- **Welcher Agent/Workflow/Policy ist betroffen?**
+- **Welchen Einfluss hätte eine Verbesserung?**
+- **Kontext:** In welcher Situation ist es aufgefallen?
+
+Diese Notizen werden **nicht während des Projekts bewertet**. Sie sind Beobachtungen für später.
 
 ### sync-log.md
 
@@ -67,52 +64,49 @@ Richtung: `projekt-zu-quelle` oder `quelle-zu-projekt`
 
 ## Sync: Projekt → Quell-Framework
 
-### Auslöser
+### Prinzip
 
-Ein Agent im Projekt erkennt während der Arbeit eine Framework-Verbesserung.
+Während der Projektarbeit fallen Framework-Beobachtungen auf. Diese werden **nicht während des Projekts bewertet** — sie werden nur notiert und gesammelt. Die Bewertung findet erst im Quell-Framework statt, wenn der Mensch die Notizen nach Projektabschluss dorthin bringt.
 
-### Ablauf
+### Während des Projekts
 
 ```
-Agent im Projekt erkennt Verbesserung
+Agent erkennt Lücke im Quell-Framework
     ↓
-Self-Improvement Check: "Betrifft das das Framework?"
+Notiz schreiben: Was? Warum? Welcher Agent/Workflow/Policy?
     ↓
-Klassifizieren: Projekt-Verbesserung oder Framework-Verbesserung?
+Notiz in 99_FrameworkVerbesserungen/framework-observations/ ablegen
     ↓
-Framework-Verbesserung → GCR an Governance Agent + Notiz an Orchestrator
+Orchestrator informieren: "Framework-Beobachtung notiert: <titel>"
     ↓
-Governance Agent prüft: real? belegt? framework-relevant?
-  → prüft alle Agenten auf Widersprüche
-  → bestätigt: framework-relevant
+Weiterarbeiten — keine Blockade, keine Review
+```
+
+### Nach Projektabschluss
+
+```
+Projekt abgeschlossen
     ↓
-GCR in 99_FrameworkVerbesserungen/governance-change-requests/ ablegen
-  - Eintrag in sync-log.md
+Mensch nimmt Notizen aus 99_FrameworkVerbesserungen/framework-observations/
     ↓
-Orchestrator informiert Mensch: "Framework-Verbesserung vorgeschlagen: <titel>"
+Mensch geht ins Quell-Framework
     ↓
-Mensch freigt im Projekt ab
+Mensch präsentiert Notizen im Kontext des allgemeinen Frameworks
     ↓
-Mensch übergibt Vorschlag an Quell-Framework
-  (z.B. GCR-Datei kopieren oder Inhalt in Quell-Framework-Chat einfügen)
+Quell-Framework: Governance Agent bewertet im Framework-Kontext
+  - Ist die Lücke real und belegt?
+  - Welche Agenten/Workflows/Policies sind betroffen?
+  - Welche Lösung passt ins allgemeine Framework?
+  - Gibt es Konflikte mit bestehenden Regeln?
     ↓
-Quell-Framework: Governance Agent verarbeitet Vorschlag
-  - GCR/Insight lesen
-  - Root-Relevanz prüfen
-  - Betroffene Agenten identifizieren
-  - Auf Widersprüche zu bestehenden Regeln prüfen
-  - Empfehlung formulieren
-    ↓
-Mensch im Quell-Framework freigt ab
+Mensch freigt ab
     ↓
 Governance Agent wendet Änderung im Quell-Framework an
     ↓
-sync-log.md in beiden Frameworks aktualisieren
-    ↓
-Governance Agent informiert Orchestrator (zur Dokumentation)
+sync-log.md aktualisieren
 ```
 
-**Projekt-Verbesserung** (nicht framework-relevant): Governance Agent prüft, Mensch freigt ab, Governance Agent pflegt im Projekt ein. Kein Sync, kein `99_FrameworkVerbesserungen/`.
+**Projekt-Verbesserungen** (projekt-spezifisch): werden während des Projekts vom Governance Agent behandelt. Kein Sync, kein `99_FrameworkVerbesserungen/`.
 
 ### Was sync-fähig ist
 

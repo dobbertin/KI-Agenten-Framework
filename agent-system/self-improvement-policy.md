@@ -36,14 +36,15 @@ If yes, the agent must document the finding.
 
 If an improvement affects rules, workflows, `AGENTS.md`, approval policy, preflight, or agent behavior, the agent must:
 
-1. **Klassifizieren**: Projekt-Verbesserung oder Framework-Verbesserung?
+1. **Klassifizieren**: Projekt-Verbesserung oder Framework-Beobachtung?
 2. **GCR erstellen** using `agent-system/governance-change-request-template.md`
-3. **GCR an Governance Agent** senden (zur Review)
-4. Bei Framework-Verbesserung: **Orchestrator informieren** (damit er dem Menschen Bescheid geben kann)
+3. Entsprechend klassifizieren:
+   - **Projekt-Verbesserung**: GCR an Governance Agent (zur Review + Einpflegung im Projekt)
+   - **Framework-Beobachtung**: Notiz in `99_FrameworkVerbesserungen/` ablegen + Orchestrator informieren
 
 ### Klassifizierung: Projekt vs Framework
 
-| Kriterium | Projekt-Verbesserung | Framework-Verbesserung |
+| Kriterium | Projekt-Verbesserung | Framework-Beobachtung |
 |---|---|---|
 | Trifft nur dieses Projekt zu? | ✅ | ❌ |
 | Sind projektspezifische Pfade/Abhängigkeiten betroffen? | ✅ | ❌ |
@@ -51,7 +52,7 @@ If an improvement affects rules, workflows, `AGENTS.md`, approval policy, prefli
 | Sind Policies, Workflows, Skills oder AGENTS.md-Struktur betroffen? | ❌ | ✅ |
 | Ist der Self-Improvement-Check "reusable learning for future projects" zutreffend? | ❌ | ✅ |
 
-Bei Unklarheit: als Framework-Verbesserung einstufen — der Governance Agent kann herabstufen.
+Bei Unklarheit: als Framework-Beobachtung einstufen — wird später im Quell-Framework bewertet.
 
 ### Fall A: Projekt-Verbesserung
 
@@ -71,37 +72,46 @@ Feedback-Loop: Governance Agent informiert Agent
 
 Kein Sync, kein `99_FrameworkVerbesserungen/`.
 
-### Fall B: Framework-Verbesserung
+### Fall B: Framework-Beobachtung
 
 ```
-Agent erkennt Verbesserung → GCR an Governance Agent
+Agent erkennt Lücke im Quell-Framework
     ↓
-Parallel: Notiz an Orchestrator → informiert Mensch
-  "Framework-Verbesserung vorgeschlagen: <titel>"
+Notiz schreiben: Was wurde beobachtet? Warum ist es eine Lücke?
+  Welcher Agent/Workflow/Policy ist betroffen?
+  Welchen Einfluss hätte eine Verbesserung?
     ↓
-Governance Agent prüft: real? belegt? Risiko? framework-relevant?
-  → bestätigt: framework-relevant
+Notiz in 99_FrameworkVerbesserungen/framework-observations/ ablegen
     ↓
-GCR in 99_FrameworkVerbesserungen/governance-change-requests/ ablegen
+Orchestrator informieren: "Framework-Beobachtung notiert: <titel>"
+  → Orchestrator informiert Mensch bei Abschlussbericht
     ↓
-Mensch freigt im Projekt ab
+Weiterarbeiten — keine Blockade, keine Review während des Projekts
+```
+
+Die Bewertung findet erst später im Quell-Framework statt:
+
+```
+Projekt abgeschlossen
     ↓
-Mensch übergibt Vorschlag an Quell-Framework
+Mensch nimmt Notizen aus 99_FrameworkVerbesserungen/
     ↓
-Quell-Framework: Governance Agent verarbeitet Vorschlag
-  → prüft auf Root-Relevanz, Konflikte, betroffene Agenten
-  → formuliert Empfehlung
+Mensch geht ins Quell-Framework
     ↓
-Mensch im Quell-Framework freigt ab
+Mensch präsentiert Notizen im Kontext des allgemeinen Frameworks
+    ↓
+Quell-Framework: Governance Agent bewertet im Framework-Kontext
+  → Ist die Lücke real? Welche Agenten betroffen?
+  → Welche Lösung passt ins allgemeine Framework?
+    ↓
+Mensch freigt ab
     ↓
 Governance Agent wendet Änderung im Quell-Framework an
-    ↓
-Feedback-Loop: Governance Agent informiert Agent
 ```
 
 ### Orchestrator-Informationspflicht
 
-Bei Framework-Verbesserungen sendet der Agent eine Notiz an die Orchestrator-Inbox: "Framework-Verbesserung vorgeschlagen: <kurz-titel>." Der Orchestrator informiert den Menschen. Der Orchestrator routet nicht — er informiert nur.
+Bei Framework-Beobachtungen sendet der Agent eine Notiz an die Orchestrator-Inbox: "Framework-Beobachtung notiert: <kurz-titel>." Der Orchestrator erwähnt alle gesammelten Beobachtungen im Abschlussbericht. Der Orchestrator routet nicht — er informiert nur den Menschen.
 
 ## Knowledge Routing
 
@@ -118,16 +128,16 @@ Typical routing:
 
 ## Governance Gate
 
-The KI-Governance Agent reviews Governance Change Requests.
+The KI-Governance Agent reviews Governance Change Requests **für Projekt-Verbesserungen**.
 
-Self-Improvement-Vorschläge aller Agenten gehen **direkt an die Governance Agent Inbox** — nicht über den Orchestrator. Der Orchestrator wird **zusätzlich informiert** damit er dem Menschen Bescheid geben kann, aber er routet nicht.
+Framework-Beobachtungen gehen nicht an den Governance Agent im Projekt — sie werden nur in `99_FrameworkVerbesserungen/` notiert und vom Menschen nach Projektabschluss ins Quell-Framework gebracht.
 
 `agent-system/agents/governance/inbox/`
 
-Der KI-Governance Agent bewertet, ob der Vorschlag:
-- **projekt-spezifisch** ist (nur lokal behandeln)
-- **framework-relevant** ist (Sync ins Quell-Framework nötig)
-- agentenspezifisch, workflow-spezifisch, global oder Root-AGENTS.md-relevant ist
+Der KI-Governance Agent bewertet Projekt-Verbesserungen auf:
+- Realität und Belegung des Problems
+- Widersprüche zu anderen Agenten-Regeln
+- Risiko bei Änderung und Nicht-Änderung
 
 The human remains the final decision authority.
 
@@ -139,7 +149,7 @@ Nach Bewertung eines GCRs informiert der Governance Agent den ursprünglichen Ag
 
 ## Projekt-Modus: 99_FrameworkVerbesserungen/
 
-Im Projekt-Einsatz sammeln Agenten Verbesserungsvorschläge in `99_FrameworkVerbesserungen/governance-change-requests/`. Der Governance Agent im Quell-Framework wertet diese beim Sync aus. Details: `docs/framework-sync.md`.
+Im Projekt-Einsatz sammeln Agenten Framework-Beobachtungen in `99_FrameworkVerbesserungen/framework-observations/`. Diese werden **nicht während des Projekts bewertet** — sie sind Notizen für später. Der Mensch nimmt sie nach Projektabschluss ins Quell-Framework mit. Details: `docs/framework-sync.md`.
 
 ## Forbidden Behavior
 
