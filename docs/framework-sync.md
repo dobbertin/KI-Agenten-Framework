@@ -80,36 +80,39 @@ Self-Improvement Check: "Betrifft das das Framework?"
     ↓
 Klassifizieren: Projekt-Verbesserung oder Framework-Verbesserung?
     ↓
-Framework-Verbesserung → Ja → Eintrag in 99_FrameworkVerbesserungen/ erstellen:
-  - GCR in governance-change-requests/ (bei Regel-/Workflow-Änderung)
-  - Insight in insights/ (bei Erkenntnis/Pattern)
+Framework-Verbesserung → GCR an Governance Agent + Notiz an Orchestrator
+    ↓
+Governance Agent prüft: real? belegt? framework-relevant?
+  → prüft alle Agenten auf Widersprüche
+  → bestätigt: framework-relevant
+    ↓
+GCR in 99_FrameworkVerbesserungen/governance-change-requests/ ablegen
   - Eintrag in sync-log.md
     ↓
-Orchestrator informieren: "Framework-Verbesserung vorgeschlagen: <titel>"
-  → Orchestrator informiert Mensch: "Es gibt einen Verbesserungsvorschlag"
+Orchestrator informiert Mensch: "Framework-Verbesserung vorgeschlagen: <titel>"
     ↓
-GCR direkt an Governance Agent (parallel zur Orchestrator-Notiz)
+Mensch freigt im Projekt ab
     ↓
-Governance Agent im Projekt reviewed: projekt-lokal relevant oder quell-framework-relevant?
+Mensch übergibt Vorschlag an Quell-Framework
+  (z.B. GCR-Datei kopieren oder Inhalt in Quell-Framework-Chat einfügen)
     ↓
-Mensch im Projekt freigeben lassen
-    ↓
-Quell-Framework: Governance Agent prüft 99_FrameworkVerbesserungen/ in Projekt <X>
+Quell-Framework: Governance Agent verarbeitet Vorschlag
   - GCR/Insight lesen
   - Root-Relevanz prüfen
   - Betroffene Agenten identifizieren
+  - Auf Widersprüche zu bestehenden Regeln prüfen
   - Empfehlung formulieren
     ↓
-Mensch im Quell-Framework freigeben lassen
+Mensch im Quell-Framework freigt ab
     ↓
-Bei Freigabe: Governance Agent wendet Änderung im Quell-Framework an
+Governance Agent wendet Änderung im Quell-Framework an
     ↓
 sync-log.md in beiden Frameworks aktualisieren
     ↓
-Governance Agent informiert Orchestrator über durchgeführten Sync (zur Dokumentation)
+Governance Agent informiert Orchestrator (zur Dokumentation)
 ```
 
-**Projekt-Verbesserung** (nicht framework-relevant): lokal im Projekt behandeln, kein Sync, kein Eintrag in `99_FrameworkVerbesserungen/`.
+**Projekt-Verbesserung** (nicht framework-relevant): Governance Agent prüft, Mensch freigt ab, Governance Agent pflegt im Projekt ein. Kein Sync, kein `99_FrameworkVerbesserungen/`.
 
 ### Was sync-fähig ist
 

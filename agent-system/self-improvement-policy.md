@@ -38,8 +38,8 @@ If an improvement affects rules, workflows, `AGENTS.md`, approval policy, prefli
 
 1. **Klassifizieren**: Projekt-Verbesserung oder Framework-Verbesserung?
 2. **GCR erstellen** using `agent-system/governance-change-request-template.md`
-3. **Orchestrator informieren** (damit er dem Menschen Bescheid geben kann)
-4. **GCR an Governance Agent** senden (zur Review)
+3. **GCR an Governance Agent** senden (zur Review)
+4. Bei Framework-Verbesserung: **Orchestrator informieren** (damit er dem Menschen Bescheid geben kann)
 
 ### Klassifizierung: Projekt vs Framework
 
@@ -51,17 +51,57 @@ If an improvement affects rules, workflows, `AGENTS.md`, approval policy, prefli
 | Sind Policies, Workflows, Skills oder AGENTS.md-Struktur betroffen? | ❌ | ✅ |
 | Ist der Self-Improvement-Check "reusable learning for future projects" zutreffend? | ❌ | ✅ |
 
-Bei Framework-Verbesserungen: GCR in `99_FrameworkVerbesserungen/governance-change-requests/` ablegen (im Projekt-Modus).
-
-Bei Projekt-Verbesserungen: lokal im Projekt behandeln, kein Sync nötig.
-
 Bei Unklarheit: als Framework-Verbesserung einstufen — der Governance Agent kann herabstufen.
+
+### Fall A: Projekt-Verbesserung
+
+```
+Agent erkennt Verbesserung → GCR an Governance Agent
+    ↓
+Governance Agent prüft: real? belegt? Risiko?
+  → prüft alle Agenten auf Widersprüche
+  → bestätigt: projekt-spezifisch
+    ↓
+Mensch freigt ab
+    ↓
+Governance Agent pflegt Verbesserung im Projekt ein
+    ↓
+Feedback-Loop: Governance Agent informiert Agent
+```
+
+Kein Sync, kein `99_FrameworkVerbesserungen/`.
+
+### Fall B: Framework-Verbesserung
+
+```
+Agent erkennt Verbesserung → GCR an Governance Agent
+    ↓
+Parallel: Notiz an Orchestrator → informiert Mensch
+  "Framework-Verbesserung vorgeschlagen: <titel>"
+    ↓
+Governance Agent prüft: real? belegt? Risiko? framework-relevant?
+  → bestätigt: framework-relevant
+    ↓
+GCR in 99_FrameworkVerbesserungen/governance-change-requests/ ablegen
+    ↓
+Mensch freigt im Projekt ab
+    ↓
+Mensch übergibt Vorschlag an Quell-Framework
+    ↓
+Quell-Framework: Governance Agent verarbeitet Vorschlag
+  → prüft auf Root-Relevanz, Konflikte, betroffene Agenten
+  → formuliert Empfehlung
+    ↓
+Mensch im Quell-Framework freigt ab
+    ↓
+Governance Agent wendet Änderung im Quell-Framework an
+    ↓
+Feedback-Loop: Governance Agent informiert Agent
+```
 
 ### Orchestrator-Informationspflicht
 
-Der Agent sendet eine kurze Notiz an die Orchestrator-Inbox: "Framework-Verbesserung vorgeschlagen: <kurz-titel>. GCR an Governance Agent gesendet." Der Orchestrator informiert den Menschen: "Es gibt einen Verbesserungsvorschlag für das Framework. Der Governance Agent prüft ihn."
-
-Der Orchestrator routet nicht — er informiert nur den Menschen. Der GCR geht direkt an den Governance Agent.
+Bei Framework-Verbesserungen sendet der Agent eine Notiz an die Orchestrator-Inbox: "Framework-Verbesserung vorgeschlagen: <kurz-titel>." Der Orchestrator informiert den Menschen. Der Orchestrator routet nicht — er informiert nur.
 
 ## Knowledge Routing
 
