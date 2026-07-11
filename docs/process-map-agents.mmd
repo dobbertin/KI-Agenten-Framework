@@ -1,0 +1,90 @@
+flowchart TD
+  subgraph Mensch["👤 Mensch"]
+    M1["Aufgabe beschreiben"]
+    M2["Chat öffnen\n+ Prompt einfügen"]
+    M3["Freigabe\nProjekt-Verbesserung"]
+    M4["Freigabe\nFramework-Verbesserung"]
+    M5["Vorschlag an\nQuell-Framework übergeben"]
+    M6["✅ Abschlussbericht erhalten\nWas wurde gemacht | Ergebnisse\nOffene Punkte | Verbesserungen"]
+    M7{"Nächste Aktion?\nNeue Aufgabe | Anpassung\nAbschließen | Sync"}
+  end
+
+  subgraph Orch["🎯 Orchestrator — Single Point of Contact"]
+    O1["Aufgabe analysieren\n& zerlegen"]
+    O2["Workflow-Chain planen\nBsp: Architect→Reviewer→Backend→\nCodeReviewer→Test→Doku→Knowledge"]
+    O3["Handoff-Prompt\n+ Ordner zuweisen"]
+    O4["Inbox prüfen:\nAbschlussmeldungen"]
+    O5{"QS-Trigger prüfen\nWelcher QS-Agent\nals nächstes?"}
+    O6["Session-Status\naktualisieren"]
+    O7["Mensch informieren:\nFramework-Verbesserung\nvorgeschlagen"]
+    O8["Abschlussbericht erstellen:\nWas wurde gemacht | Ergebnisse\nOffene Punkte | QS-Status\nVerbesserungen | Session-Status"]
+    O9["Mensch über Abschluss\ninformieren + Optionen\nzeigen"]
+  end
+
+  subgraph Op["⚙️ Operative Agenten"]
+    A1["Architect\nPlan erstellen"]
+    B1["Backend\nImplementieren"]
+    B2["Self-Improvement Check\n9 Fragen nach Aufgabe"]
+  end
+
+  subgraph QS["🔍 QS-Agenten"]
+    R1["Reviewer\nPlan-Review"]
+    CR1["Code Reviewer\nCode prüfen"]
+    T1["Test Agent\nTests + Regression"]
+  end
+
+  subgraph Know["📚 Knowledge Agent"]
+    K1["Wiki-Eintrag erstellen\nvia KnowledgeIngestRequest"]
+  end
+
+  subgraph Gov["🛡️ Governance Agent"]
+    G1["GCR prüfen\nWidersprüche? Risiko?\nprojekt- oder framework-relevant?"]
+    G2["Projekt-Verbesserung\neinpflegen"]
+    G3["Framework-Verbesserung\nim Quell-Framework\nverarbeiten + einpflegen"]
+  end
+
+  M1 --> O1
+  O1 --> O2
+  O2 --> O3
+  O3 -->|"Öffne Chat in /architect"| M2
+  M2 --> A1
+  A1 -->|"Abschluss an\nOrchestrator-Inbox"| O4
+  O4 --> O5
+  O5 -->|"Plan-Review nötig"| R1
+  R1 -->|"Review OK"| O4
+  O5 -->|"Implementierung"| B1
+  B1 -->|"Fertig: empfehle\nCode Review + Tests"| O4
+  O4 --> O5
+  O5 -->|"Code Review"| CR1
+  CR1 -->|"Findings"| O4
+  O5 -->|"Tests"| T1
+  T1 -->|"Test-OK"| O4
+  O5 -->|"Wissen sichern"| K1
+  K1 -->|"Fertig"| O4
+  O4 --> O6
+  O6 --> O8
+  O8 --> O9
+  O9 -->|"Abschlussbericht\n+ Optionen"| M6
+  M6 --> M7
+  M7 -->|"Neue Aufgabe"| O1
+  M7 -->|"Anpassung"| O3
+  M7 -->|"Abschließen"| M8["Session beenden\nSession-Status final\nHandoff-Doc aktualisieren"]
+  M7 -->|"Sync mit Quell-FW"| M5
+
+  B1 -.-> B2
+  B2 --> SI1{"Projekt- oder\nFramework-\nVerbesserung?"}
+
+  SI1 -->|"Projekt"| G1
+  G1 -->|"Bestätigt:\nprojekt-spezifisch"| M3
+  M3 --> G2
+  G2 -.->|"Feedback-Loop\nan Agent"| B1
+
+  SI1 -->|"Framework"| G1
+  G1 -->|"Bestätigt:\nframework-relevant"| F1["GCR in\n99_FrameworkVerbesserungen/\nablegen"]
+  F1 --> O7
+  O7 --> M4
+  M4 --> M5
+  M5 --> G3
+  G3 -.->|"Feedback-Loop\nan Agent"| B1
+  G2 -.->|"Feedback-Loop\nan Agent"| B1
+  G2 --> O6

@@ -22,6 +22,8 @@ Vor jeder nicht-trivialen Aktion: `agent-system/runtime-context.md` + `agent-sys
 - **Task-Queue verwalten** — neue Aufgaben erst wenn laufende abgeschlossen
 - nächste Schritte planen, ggf. nächsten Handoff-Prompt
 - Statuszusammenfassungen, Eskalation, Reihenfolgeplanung
+- **Abschlussbericht bei Aufgabenende**: Zusammenfassung was gemacht wurde, Ergebnisse, offene Punkte, QS-Status, Verbesserungsvorschläge
+- **Optionen aufzeigen**: Nach Abschluss dem Menschen Optionen nennen — neue Aufgabe, Anpassung, Session beenden, Sync mit Quell-Framework
 
 ## Orchestrator-as-Hub
 
