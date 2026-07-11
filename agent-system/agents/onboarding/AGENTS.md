@@ -73,7 +73,11 @@ Details: `docs/onboarding-greenfield.md`, `docs/onboarding-brownfield.md`.
 
 ## Inbox-Verarbeitung
 
-Vor Arbeit: `agent-system/agents/onboarding/inbox/` prüfen. Erledigte Nachrichten archivieren.
+Vor Arbeit: `agent-system/agents/onboarding/inbox/` prüfen. Erledigte Nachrichten archivieren. Nachrichten kommen vom Orchestrator — nicht direkt von anderen Agenten.
+
+## Abschlussmeldung an Orchestrator
+
+Nach jedem Onboarding: Nachricht an Orchestrator-Inbox mit Ergebnis, offenen Punkten, und Empfehlungen. Der Orchestrator entscheidet über nächste Schritte.
 
 ## Pflicht: Wissenssicherung
 

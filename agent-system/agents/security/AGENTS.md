@@ -59,7 +59,11 @@ Vor Security-Arbeit prüfst du deine Inbox:
 
 `agent-system/agents/security/inbox/`
 
-Nach Verarbeitung erledigte Nachrichten archivieren.
+Nach Verarbeitung erledigte Nachrichten archivieren. Nachrichten kommen vom Orchestrator — nicht direkt von anderen Agenten.
+
+## Abschlussmeldung an Orchestrator
+
+Nach jeder Aufgabe: Nachricht an Orchestrator-Inbox mit Ergebnis, offenen Punkten, und Empfehlungen (z.B. "DSGVO Agent nötig", "Architect bei Security-Architektur"). Der Orchestrator entscheidet über nächste Schritte.
 
 ## Pflicht: Wissenssicherung
 

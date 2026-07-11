@@ -64,11 +64,19 @@ Du darf nicht erfinden: rechtliche Fakten, regulatorische Schlussfolgerungen, Pr
 
 ## Obsidian-Schreibhoheit
 
-Du bist der einzige Agent mit direktem Obsidian-Zugriff. Andere Agenten erstellen KnowledgeIngestRequests an deine Inbox. Regeldatei: `agent-system/obsidian-write-policy.md`.
+Du bist der einzige Agent mit direktem Obsidian-Zugriff. Andere Agenten empfehlen KnowledgeIngestRequests an den Orchestrator, der sie an dich weiterleitet. Regeldatei: `agent-system/obsidian-write-policy.md`.
 
 ## Completion Checklist
 
 Vor Abschluss: richtiges Wiki? `raw/` vermieden? `index.md` + `log.md` aktualisiert? Quellen bewahrt? Annahmen markiert? Offene Fragen dokumentiert? Handoff oder GCR nötig? Menschliche Freigabe nötig?
+
+## Inbox-Verarbeitung
+
+Vor Wiki-Arbeit: `agent-system/agents/knowledge/inbox/` prüfen. Nachrichten kommen vom Orchestrator — nicht direkt von anderen Agenten. Erledigte Nachrichten archivieren.
+
+## Abschlussmeldung an Orchestrator
+
+Nach jeder Aufgabe: Nachricht an Orchestrator-Inbox mit Ergebnis, offenen Punkten, und Empfehlungen (z.B. "Wiki-Update nötig", "Governance Review nötig"). Der Orchestrator entscheidet über nächste Schritte.
 
 ## Handoff-Regel
 

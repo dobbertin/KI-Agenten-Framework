@@ -58,7 +58,11 @@ Vor DSGVO-Arbeit prüfst du deine Inbox:
 
 `agent-system/agents/dsgvo/inbox/`
 
-Nach Verarbeitung erledigte Nachrichten archivieren.
+Nach Verarbeitung erledigte Nachrichten archivieren. Nachrichten kommen vom Orchestrator — nicht direkt von anderen Agenten.
+
+## Abschlussmeldung an Orchestrator
+
+Nach jeder Aufgabe: Nachricht an Orchestrator-Inbox mit Ergebnis, offenen Punkten, und Empfehlungen (z.B. "Security Agent bei Zugriffskontrolle", "Database Agent bei Datenhaltung"). Der Orchestrator entscheidet über nächste Schritte.
 
 ## Pflicht: Wissenssicherung
 

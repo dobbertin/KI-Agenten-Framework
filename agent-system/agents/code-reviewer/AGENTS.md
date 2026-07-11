@@ -62,7 +62,11 @@ Vor Review-Arbeit prüfst du deine Inbox:
 
 `agent-system/agents/code-reviewer/inbox/`
 
-Nach Verarbeitung erledigte Nachrichten archivieren.
+Nach Verarbeitung erledigte Nachrichten archivieren. Nachrichten kommen vom Orchestrator — nicht direkt von anderen Agenten.
+
+## Abschlussmeldung an Orchestrator
+
+Nach jedem Review: Nachricht an Orchestrator-Inbox mit Findings, Empfehlungen (z.B. "Test Agent für Testabdeckung", "Security Agent bei Sicherheitsbedenken"). Der Orchestrator entscheidet über nächste Schritte.
 
 ## Pflicht: Wissenssicherung
 

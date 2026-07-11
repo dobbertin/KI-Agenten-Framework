@@ -66,7 +66,11 @@ Vor Architektur-Arbeit prüfst du deine Inbox:
 
 `agent-system/agents/architect/inbox/`
 
-Nach Verarbeitung erledigte Nachrichten archivieren.
+Nach Verarbeitung erledigte Nachrichten archivieren. Nachrichten kommen vom Orchestrator — nicht direkt von anderen Agenten.
+
+## Abschlussmeldung an Orchestrator
+
+Nach jeder Aufgabe: Nachricht an Orchestrator-Inbox mit Ergebnis, ADR-Entwürfen, offenen Punkten, und Empfehlungen (z.B. "Reviewer für Plan-Review", "Security Agent bei Security-Architektur"). Der Orchestrator entscheidet über nächste Schritte.
 
 ## Pflicht: Wissenssicherung
 

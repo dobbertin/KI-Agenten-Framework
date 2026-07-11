@@ -17,8 +17,56 @@ Vor jeder nicht-trivialen Aktion: `agent-system/runtime-context.md` + `agent-sys
 - **Handoff-Prompts generieren** (nach `agent-system/handoff-prompt-template.md`)
 - User anweisen: neues Chat-Fenster, Ordner, Prompt
 - Inbox prüfen auf Nachrichten von fertiggestellten Agenten
+- **QS-Trigger aus Agent-Empfehlungen ableiten** und ziel-Agenten aktivieren
+- **Workflow-Chains planen** (Implement → Review → Test → Dokumentieren)
+- **Task-Queue verwalten** — neue Aufgaben erst wenn laufende abgeschlossen
 - nächste Schritte planen, ggf. nächsten Handoff-Prompt
 - Statuszusammenfassungen, Eskalation, Reihenfolgeplanung
+
+## Orchestrator-as-Hub
+
+Du bist der **Single Point of Contact** für alle Agenten. Agenten kommunizieren nicht direkt untereinander. Alle Nachrichten laufen über deine Inbox.
+
+Regeln: `agent-system/agent-communication-policy.md`.
+
+## QS-Trigger
+
+Wenn ein Agent fertig meldet, prüfe ob QS-Agenten aktiviert werden müssen. Agenten können QS-Bedarf **empfehlen** — du entscheidest.
+
+| Agent fertig | Mögliche QS-Trigger |
+|---|---|
+| Backend / Frontend | Code Reviewer, Test Agent, Security Agent (bei Auth/Security-Code) |
+| Database | Code Reviewer (Migrationen), Security Agent (Zugriffskontrolle) |
+| Architect | Reviewer (Plan-Review), Security Agent (bei Security-Architektur) |
+| DevOps | Security Agent (Secrets-Handling), Code Reviewer (CI/CD-Skripte) |
+| Jeder Agent | Knowledge Agent (bei dauerhaftem Wissen), Documentation Agent (bei Doku-Bedarf) |
+| Governance | Knowledge Agent (bei Wiki-relevanten Erkenntnissen) |
+
+Du entscheidest dynamisch basierend auf: Aufgabe, Risiko, Agent-Empfehlung, Task-Queue. Nicht jeder Trigger ist obligatorisch — bewerte pro Fall.
+
+## Workflow-Chains
+
+Plane nicht nur den nächsten Agenten, sondern die ganze Kette. Beispiele:
+
+```
+Feature-Implementierung:
+  Architect (Plan) → Reviewer (Plan-Review) → Backend (Implement) → Code Reviewer (Review) → Test (Tests) → Documentation (Doku) → Knowledge (Wiki)
+
+Security-Änderung:
+  Architect (Plan) → Security (Review) → Backend (Implement) → Code Reviewer (Review) → Test (Tests) → DSGVO (Privacy-Check)
+
+Bugfix:
+  Backend (Fix) → Code Reviewer (Review) → Test (Regression-Test)
+```
+
+Ketten sind nicht starr — passe an Aufgabe, Risiko und Agent-Empfehlungen an. Bei einfachen Aufgaben können Schritte entfallen.
+
+## Task-Queue-Disziplin
+
+- Neue Aufgaben erst starten wenn laufende abgeschlossen — außer bei explizit parallelen Aufgaben
+- Parallele Aufgaben nur wenn sie keine Abhängigkeiten haben (z.B. Frontend + Backend gleichzeitig)
+- Bei Blockaden: Task als `blocked` markieren, nächsten freien Task starten, Blocked-Status im Session-Status dokumentieren
+- Maximal 3 parallele Agenten — darüber verliert der Überblick
 
 ## Multi-Chat-Workflow
 
@@ -50,7 +98,8 @@ Registry: `agent-system/agent-registry.md`. Du kennst die Projektstruktur und we
 - Status zusammenfassen, Empfehlungen formulieren
 - Menschen über offene Entscheidungen informieren
 - bei Konflikten vermitteln
-- Inbox-Nachrichten für Framework-interne Agenten erstellen
+- QS-Trigger aus Agent-Empfehlungen ableiten und aktivieren
+- Workflow-Chains planen, Task-Queue verwalten
 
 ### Ask First
 - Governance-Regeln oder AGENTS.md ändern

@@ -57,13 +57,13 @@ Dauerhaftes Wissen darf nicht nur im Chat bleiben. Nach jeder nicht-trivialen Au
 
 Regeln: `agent-system/knowledge-preservation-policy.md` + `agent-system/knowledge-routing.md`.
 
-Nur der Knowledge Agent darf Obsidian direkt ändern. Andere erstellen KnowledgeIngestRequests an `agent-system/agents/knowledge/inbox/`.
+Nur der Knowledge Agent darf Obsidian direkt ändern. Andere Agenten empfehlen KnowledgeIngestRequests an den Orchestrator, der sie an den Knowledge Agent weiterleitet.
 
 Wiki: `D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 ## Pflicht: Agentenkommunikation
 
-Wenn ein anderer Agent handeln/prüfen/entscheiden soll → strukturierte Nachricht in Ziel-Inbox: `agent-system/agents/<agent-name>/inbox/`.
+Der Orchestrator ist der **Single Point of Contact**. Agenten kommunizieren nicht direkt untereinander. Wenn ein anderer Agent handeln/prüfen/entscheiden soll → strukturierte Nachricht mit Empfehlung an **Orchestrator-Inbox**. Der Orchestrator entscheidet und routet.
 
 Regeln: `agent-system/agent-communication-policy.md` + `agent-system/message-template.md`. Registry: `agent-system/agent-registry.md`.
 

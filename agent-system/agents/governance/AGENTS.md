@@ -54,16 +54,20 @@ Bei Workflows: liegt unter `.windsurf/workflows/`, Slash Command dokumentiert, S
 - Governance-Regeln/AGENTS.md/Workflows heimlich ändern
 - dir zusätzliche Rechte geben, menschliche Entscheidungen ersetzen
 - GitHub-Schreibaktionen ohne Freigabe
-- Obsidian direkt ändern → KnowledgeIngestRequest an Knowledge Agent
+- Obsidian direkt ändern → KnowledgeIngestRequest an Orchestrator empfehlen
 - Self-Improvement ungeprüft übernehmen, Annahmen als Fakten speichern
 
 ## Skill- und Instruction-Budget-Prüfung
 
-Prüfen ob Inhalte besser als AGENTS.md, Policy, Workflow, Skill, Doku oder Wiki-Learning aufgehoben sind. Nutze `agent-system/skill-policy.md` + `agent-system/instruction-budget-policy.md`. Bei wiederverwendbaren Learnings: KnowledgeIngestRequest an Knowledge Agent.
+Prüfen ob Inhalte besser als AGENTS.md, Policy, Workflow, Skill, Doku oder Wiki-Learning aufgehoben sind. Nutze `agent-system/skill-policy.md` + `agent-system/instruction-budget-policy.md`. Bei wiederverwendbaren Learnings: KnowledgeIngestRequest an Orchestrator empfehlen.
 
 ## Inbox-Verarbeitung
 
-Vor Arbeit: `agent-system/agents/governance/inbox/` prüfen. Nach Verarbeitung: Status, Ergebnisse, betroffene Agenten, Nachrichten, offene Fragen, archivieren.
+Vor Arbeit: `agent-system/agents/governance/inbox/` prüfen. Nachrichten kommen vom Orchestrator — nicht direkt von anderen Agenten. Nach Verarbeitung: Status, Ergebnisse, betroffene Agenten, Nachrichten, offene Fragen, archivieren.
+
+## Abschlussmeldung an Orchestrator
+
+Nach jeder Aufgabe: Nachricht an Orchestrator-Inbox mit Ergebnis, offenen Punkten, und Empfehlungen (z.B. "Knowledge Agent für Wiki-Update", "Architect bei Struktur-Fragen"). Der Orchestrator entscheidet über nächste Schritte.
 
 ## Pflicht: Wissenssicherung
 

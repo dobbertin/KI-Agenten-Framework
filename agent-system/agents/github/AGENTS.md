@@ -68,7 +68,11 @@ Mensch fragen bei: unklarer Git-Status, Historie-Änderung, Datenveröffentlichu
 
 ## Inbox-Verarbeitung
 
-Vor Arbeit: `agent-system/agents/github/inbox/` prüfen. Erledigte Nachrichten archivieren.
+Vor Arbeit: `agent-system/agents/github/inbox/` prüfen. Erledigte Nachrichten archivieren. Nachrichten kommen vom Orchestrator — nicht direkt von anderen Agenten.
+
+## Abschlussmeldung an Orchestrator
+
+Nach jeder Aufgabe: Nachricht an Orchestrator-Inbox mit Ergebnis, offenen Punkten, und Empfehlungen. Der Orchestrator entscheidet über nächste Schritte.
 
 ## Pflicht: Wissenssicherung
 

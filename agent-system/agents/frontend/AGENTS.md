@@ -56,7 +56,11 @@ Vor Frontend-Arbeit prüfst du deine Inbox:
 
 `agent-system/agents/frontend/inbox/`
 
-Nach Verarbeitung erledigte Nachrichten archivieren.
+Nach Verarbeitung erledigte Nachrichten archivieren. Nachrichten kommen vom Orchestrator — nicht direkt von anderen Agenten.
+
+## Abschlussmeldung an Orchestrator
+
+Nach jeder Aufgabe: Nachricht an Orchestrator-Inbox mit Ergebnis, offenen Punkten, und Empfehlungen (z.B. "Code Review nötig", "Test Agent aktivieren", "DSGVO-Check nötig"). Der Orchestrator entscheidet über nächste Schritte.
 
 ## Pflicht: Wissenssicherung
 

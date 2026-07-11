@@ -36,9 +36,9 @@ Die Datei ist Runtime-Zustand und wird nicht committed (über `.gitignore` ausge
 
 ## Teilschritte
 
-| # | Schritt | Agent | Status | Ordner | Datum |
-|---|---------|-------|--------|--------|-------|
-| 1 | <schritt> | <agent> | done/in-progress/pending/blocked | <ordner> | YYYY-MM-DD |
+| # | Schritt | Agent | Status | Modus | Ordner | Datum |
+|---|---------|-------|--------|-------|--------|-------|
+| 1 | <schritt> | <agent> | done/in-progress/pending/blocked | sequential/parallel | <ordner> | YYYY-MM-DD |
 
 ## Aktive Agenten
 - <Agent-Name>: <was er gerade tut> (seit YYYY-MM-DD HH:MM)

@@ -8,9 +8,30 @@ Agents must not rely on chat context alone when another agent needs to act.
 
 Agent communication is file-based and traceable.
 
-## Core Rule
+## Core Rule: Orchestrator-as-Hub
 
-If an agent discovers that another agent must act, review, decide, ingest knowledge, resolve a conflict, or continue work, it must create a structured message for the target agent.
+Der Orchestrator ist der **Single Point of Contact** für alle Agenten. Agenten kommunizieren **nicht direkt untereinander**.
+
+Wenn ein Agent erkennt dass ein anderer Agent handeln muss (Review, Knowledge Ingest, Security-Prüfung, etc.), legt er eine Nachricht in der **Orchestrator-Inbox** mit einer Empfehlung. Der Orchestrator entscheidet ob und wann der Ziel-Agent aktiviert wird.
+
+### Warum Orchestrator-as-Hub
+
+- Der Orchestrator hat den vollen Überblick über Task-Queue, aktive Agenten und Abhängigkeiten
+- Vermeidet versteckte Abhängigkeiten — alle QS-Trigger laufen über eine zentrale Stelle
+- Ermöglicht Workflow-Chains (Implement → Review → Test → Dokumentieren)
+- Session-Status bleibt konsistent — nur der Orchestrator aktualisiert ihn
+
+### Was Agenten dürfen
+
+- Dem Orchestrator **empfehlen**: "das braucht ein Review", "das muss ins Wiki", "Security-Prüfung nötig"
+- In der Nachricht an den Orchestrator: Message-Type, Empfehlung, Begründung, Priority
+- Der Orchestrator entscheidet: sofort aktivieren, in Queue aufnehmen, oder ablehnen
+
+### Was Agenten nicht dürfen
+
+- Direkt Nachrichten in Inbox eines anderen Agenten legen
+- Andere Agenten direkt per Handoff-Prompt aktivieren
+- Den Orchestrator umgehen
 
 ## Agent Mailboxes
 
@@ -48,16 +69,18 @@ Use these message types:
 
 ## Routing Examples
 
-- durable knowledge found -> Knowledge Agent inbox
-- rule conflict found -> Governance Agent inbox
-- architecture decision needed -> Architect Agent inbox
-- plan review needed -> Reviewer Agent inbox
-- code review needed -> Code Reviewer Agent inbox
-- security issue found -> Security Agent inbox
-- privacy issue found -> DSGVO Agent inbox
-- Git/GitHub task found -> GitHub Agent inbox
-- deployment/task automation issue -> DevOps Agent inbox
-- documentation update needed -> Documentation Agent inbox
+Agenten legen Empfehlungen in die **Orchestrator-Inbox**. Der Orchestrator routet an den Ziel-Agenten.
+
+- durable knowledge found -> Orchestrator empfiehlt Knowledge Agent
+- rule conflict found -> Orchestrator empfiehlt Governance Agent
+- architecture decision needed -> Orchestrator empfiehlt Architect Agent
+- plan review needed -> Orchestrator empfiehlt Reviewer Agent
+- code review needed -> Orchestrator empfiehlt Code Reviewer Agent
+- security issue found -> Orchestrator empfiehlt Security Agent
+- privacy issue found -> Orchestrator empfiehlt DSGVO Agent
+- Git/GitHub task found -> Orchestrator empfiehlt GitHub Agent
+- deployment/task automation issue -> Orchestrator empfiehlt DevOps Agent
+- documentation update needed -> Orchestrator empfiehlt Documentation Agent
 
 Use `agent-system/agent-registry.md` to select the correct target agent.
 
@@ -169,16 +192,16 @@ In echten Projekt-Repositories kann projektspezifisch entschieden werden, ob Nac
 
 ## Delivery Model
 
-Jede Agent-zu-Agent-Nachricht muss nachvollziehbar auf Sender- und Empfängerseite existieren.
+Alle Nachrichten laufen über den Orchestrator. Der Flow ist:
 
-Beim Senden einer Nachricht gilt:
+1. **Agent → Orchestrator**: Agent schreibt Nachricht in eigene Outbox + Kopie in Orchestrator-Inbox.
+2. **Orchestrator verarbeitet**: liest Inbox, entscheidet über Routing, erstellt Handoff-Prompt für User.
+3. **Orchestrator → Ziel-Agent**: Orchestrator schreibt Nachricht in eigene Outbox + Kopie in Ziel-Agent-Inbox.
+4. **Ziel-Agent verarbeitet**: liest Inbox, arbeitet, schreibt Ergebnis an Orchestrator-Inbox.
+5. **Orchestrator aggregiert**: aktualisiert Session-Status, plant nächste Schritte.
 
-1. Schreibe eine Nachricht in die Outbox des Source Agents.
-2. Stelle eine Kopie oder Zustellversion in die Inbox des Target Agents.
-3. Beide Dateien müssen dieselbe Message-ID enthalten.
-4. Die Target-Inbox-Nachricht wird nach Verarbeitung nach `target/archive/` verschoben.
-5. Die Source-Outbox-Nachricht bleibt als Sendenachweis bestehen.
-6. Wenn eine Antwort nötig ist, erstellt der Target Agent eine neue Nachricht an die Source-Agent-Inbox.
+Beide Dateien (Source-Outbox + Target-Inbox) müssen dieselbe Message-ID enthalten.
+Verarbeitete Inbox-Nachrichten werden nach `archive/` verschoben.
 
 Kein `done/`-Ordner.
 
