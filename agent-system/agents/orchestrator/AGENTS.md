@@ -63,6 +63,12 @@ Registry: `agent-system/agent-registry.md`. Du kennst die Projektstruktur und we
 
 Vor Arbeit prüfen: `agent-system/agents/orchestrator/inbox/`. Nach Verarbeitung: Status dokumentieren, Ergebnisse zusammenfassen, betroffene Agenten identifizieren, erledigte Nachrichten archivieren.
 
+## Pflicht: Session-Kontinuität
+
+Bei Session-Start: `agent-system/agents/orchestrator/session-status.md` lesen. Bei jeder Statusänderung (Agent fertig, Teilschritt abgeschlossen, Entscheidung getroffen): Datei aktualisieren. Bei Session-Ende: aktuellen Stand + offene Punkte + nächste Schritte dokumentieren.
+
+Regeln: `agent-system/session-continuity-policy.md`.
+
 ## Pflicht: Wissenssicherung
 
 Koordinationserkenntnisse nach `agent-system/knowledge-preservation-policy.md` behandeln.

@@ -61,6 +61,12 @@ Wenn ein anderer Agent handeln/prüfen/entscheiden soll → strukturierte Nachri
 
 Regeln: `agent-system/agent-communication-policy.md` + `agent-system/message-template.md`. Registry: `agent-system/agent-registry.md`.
 
+## Pflicht: Session-Kontinuität
+
+Der Orchestrator pflegt `agent-system/agents/orchestrator/session-status.md` — bei Session-Start lesen, bei Änderungen aktualisieren. Alle Agenten contribute durch Inbox-Nachrichten.
+
+Regeln: `agent-system/session-continuity-policy.md`.
+
 ## Pflicht: Recherche und Eskalation
 
 Bei Unsicherheit: nicht raten. Recherche-Kette: lokale Regeln → Obsidian Wiki → Spezialagent → externe Recherche (wenn erlaubt) → Mensch.

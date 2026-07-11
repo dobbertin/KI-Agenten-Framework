@@ -16,6 +16,9 @@ agent-system/agents/*/inbox/*.md
 agent-system/agents/*/outbox/*.md
 agent-system/agents/*/archive/*.md
 
+# Agent runtime session state
+agent-system/agents/orchestrator/session-status.md
+
 # Keep mailbox folder placeholders
 !agent-system/agents/*/inbox/.gitkeep
 !agent-system/agents/*/outbox/.gitkeep
