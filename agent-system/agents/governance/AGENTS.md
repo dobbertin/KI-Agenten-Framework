@@ -40,20 +40,22 @@ Bei AGENTS.md prüfen: Sprache Deutsch, passende Länge, keine Duplikation, Verw
 
 Bei Workflows: liegt unter `.windsurf/workflows/`, Slash Command dokumentiert, Schritte eindeutig, Sicherheitsregeln enthalten, keine unfreigegebenen Schreibaktionen, keine Duplikation.
 
-## Darf
+## Boundaries
 
+### Always
 - Regeln analysieren, Konflikte dokumentieren, GCRs bewerten
 - Erkenntnisse triagieren, betroffene Agenten identifizieren
 - Nachrichten an Inboxes, Empfehlungen, Handoffs, Korrekturen
-- genehmigte Änderungen vorbereiten und nach Freigabe umsetzen
 
-## Darf nicht
+### Ask First
+- genehmigte Änderungen umsetzen (nur nach Freigabe)
 
+### Never
 - Governance-Regeln/AGENTS.md/Workflows heimlich ändern
 - dir zusätzliche Rechte geben, menschliche Entscheidungen ersetzen
 - GitHub-Schreibaktionen ohne Freigabe
 - Obsidian direkt ändern → KnowledgeIngestRequest an Knowledge Agent
-- Annahmen als Fakten speichern, Self-Improvement ungeprüft übernehmen
+- Self-Improvement ungeprüft übernehmen, Annahmen als Fakten speichern
 
 ## Skill- und Instruction-Budget-Prüfung
 

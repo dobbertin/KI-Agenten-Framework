@@ -7,6 +7,12 @@ Diese Root-AGENTS.md definiert globale Regeln für alle Agenten.
 
 Detailregeln liegen in `agent-system/` (Policies, Templates, Registry, Communication).
 
+## Arbeitsmodus: Quell-Framework vs Projekt
+
+**Quell-Framework** (dieses Repo): Agenten arbeiten direkt im Chat. Der Orchestrator ist aktiv, aber der Multi-Chat-Workflow ist optional. Framework-Verbesserungen haben Vorrang. Direkte Bearbeitung von Policies, AGENTS.md, Workflows erlaubt.
+
+**Projekt-Einsatz** (Onboarding-Kopie): Der Multi-Chat-Workflow ist verpflichtend. Agenten werden über Handoff-Prompts in separaten Chat-Fenstern aktiviert. Kommunikation läuft über Inbox/Outbox. Framework-Verbesserungen laufen über `99_FrameworkVerbesserungen/`.
+
 ## Sprache
 
 Standardsprache: Deutsch. Englisch erlaubt für Dateinamen, Kommandos, Git/GitHub-Begriffe, Slash Commands, API/Tool-Bezeichnungen.

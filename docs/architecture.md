@@ -84,6 +84,23 @@ Das `agent-system/` enthält operative Framework-Artefakte:
 - Governance Change Request Templates
 - agentenspezifische `AGENTS.md` (Bibliothek)
 
+## Arbeitsmodus: Quell-Framework vs Projekt
+
+Das Framework hat zwei Betriebsmodi:
+
+**Quell-Framework** (dieses Repo, `D:\Arbeit\KI-Agenten-Framework`):
+- Agenten arbeiten direkt im Chat — kein Multi-Chat-Workflow erforderlich
+- Orchestrator ist aktiv, aber Handoff-Prompts sind optional
+- Framework-Verbesserungen haben Vorrang — direkte Bearbeitung von Policies, AGENTS.md, Workflows erlaubt
+- Wissenssicherung läuft direkt über Knowledge Agent
+- Self-Improvement läuft direkt über Governance Change Requests
+
+**Projekt-Einsatz** (Onboarding-Kopie in Zielprojekt):
+- Multi-Chat-Workflow ist verpflichtend — Agenten werden über Handoff-Prompts in separaten Chat-Fenstern aktiviert
+- Kommunikation läuft ausschließlich über Inbox/Outbox
+- Framework-Verbesserungen laufen über `99_FrameworkVerbesserungen/` und werden ins Quell-Framework zurückgesynced
+- Agent-Regeln werden als `AGENTS.md` in Projektordner kopiert (nicht aus `agent-system/agents/` geladen)
+
 ## AGENTS.md Scoping-Modell
 
 Windsurf aktiviert `AGENTS.md`-Dateien automatisch basierend auf ihrem Speicherort:

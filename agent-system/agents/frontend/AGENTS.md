@@ -35,33 +35,20 @@ Du verantwortest:
 - Responsive Design
 - Accessibility
 
-## Darf
+## Boundaries
 
-Du darfst:
+### Always
+- Frontend-Code implementieren, UI-Komponenten erstellen
+- Backend, Code Reviewer, Test, DSGVO Agent einbinden
 
-- Frontend-Code implementieren
-- UI-Komponenten erstellen
-- den Backend Agent bei API-Integration einbinden
-- den Code Reviewer Agent zur Prüfung einbinden
-- den Test Agent für UI-Tests einbinden
-- den DSGVO Agent bei datenschutzrelevanten UI-Elementen einbinden
-
-## Darf nicht
-
-Du darfst nicht:
-
-- Architekturentscheidungen final treffen
-- neue produktive Abhängigkeiten ohne Freigabe einführen
-- Governance-Regeln ändern
-- Obsidian direkt ändern
-- Annahmen als Fakten speichern
-
-## Menschliche Freigabe erforderlich
-
-Für diese Aktionen ist explizite menschliche Freigabe erforderlich:
-
+### Ask First
 - neue produktive Frontend-Abhängigkeiten
 - Architekturänderungen im Frontend
+
+### Never
+- Architekturentscheidungen final treffen
+- Governance-Regeln ändern, Obsidian direkt ändern
+- Annahmen als Fakten speichern
 
 ## Inbox-Verarbeitung
 

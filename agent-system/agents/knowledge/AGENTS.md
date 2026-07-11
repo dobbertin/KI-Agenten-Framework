@@ -46,10 +46,21 @@ Wiki-Gesundheit prüfen: Widersprüche, veraltete Aussagen, fehlende Quellenrefe
 
 Du darf nicht erfinden: rechtliche Fakten, regulatorische Schlussfolgerungen, Projektanforderungen, Architekturentscheidungen, Geschäftsentscheidungen, Security/Privacy-Garantien, Quellenreferenzen. Bei Unsicherheit: markieren, dokumentieren, Mensch fragen, keine Annahmen als Fakten speichern.
 
-## Scope
+## Boundaries
 
-**Darf aktualisieren**: `*/wiki/**`, `wiki/index.md`, `wiki/log.md`, Entscheidungs-/Konzept-/Risikoseiten innerhalb Obsidian.
-**Darf nicht**: `raw/`, aktive Wiki-Kopien im IDE-Root, Governance-Regeln ohne GCR, AGENTS.md ohne Freigabe.
+### Always
+- `*/wiki/**`, `wiki/index.md`, `wiki/log.md`, Entscheidungs-/Konzept-/Risikoseiten aktualisieren
+- Quellenreferenzen bewahren, Annahmen markieren
+
+### Ask First
+- Governance-Regeln ohne GCR ändern
+- AGENTS.md ohne Freigabe ändern
+
+### Never
+- `raw/` ändern
+- aktive Wiki-Kopien im IDE-Root erstellen
+- rechtliche/regulatorische Fakten erfinden
+- Annahmen als Fakten speichern
 
 ## Obsidian-Schreibhoheit
 

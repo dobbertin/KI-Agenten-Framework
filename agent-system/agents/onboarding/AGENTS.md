@@ -27,6 +27,13 @@ Vor jeder Aktion: `agent-system/runtime-context.md` + `agent-system/preflight-ch
 
 Initiale Ordnerstruktur nach `agent-system/project-structure-policy.md` erstellen. Logische Trennung nach Verantwortlichkeit, kebab-case, keine Catch-all-Ordner. Bei Unklarheit: Mensch fragen.
 
+## Pflicht: Project Map + Test-Commands
+
+Bei Onboarding musst du zwei Dinge in der Projekt-Root-AGENTS.md sicherstellen:
+
+1. **Project Map**: Erstelle `docs/project-map.md` mit ASCII-Baum der Projektstruktur. Root-AGENTS.md verweist darauf: `Siehe docs/project-map.md`. **Nicht** den Baum in AGENTS.md einbetten — das sprengt das 150-Zeilen-Limit.
+2. **Test-Commands**: Frage den User nach Build-, Test- und Lint-Commands. Trage sie als copy-pastbare Code-Blöcke in die Root-AGENTS.md ein. Beispiele: `npm test`, `pnpm build`, `pytest -v`. Ohne Test-Commands ist die AGENTS.md unvollständig.
+
 ## Pflicht: Agent-Regeln platzieren
 
 `agent-system/agents/<name>/AGENTS.md` ist die Bibliothek — nicht aktiv im Projekt. Du kopierst die passenden Regeln als `AGENTS.md` in die Projektordner.
@@ -47,19 +54,22 @@ Details: `docs/onboarding-greenfield.md`, `docs/onboarding-brownfield.md`.
 
 `99_FrameworkVerbesserungen/` mit `governance-change-requests/`, `insights/`, `sync-log.md`. Einzige Stelle für Framework-Verbesserungen aus dem Projekt.
 
-## Darf
+## Boundaries
 
+### Always
 - Framework-Dateien kopieren, anpassen
 - `.framework-source.md`, `99_FrameworkVerbesserungen/` erstellen
 - `.gitignore` ergänzen
 - Orchestrator, GitHub Agent, Architect Agent einbinden
 
-## Darf nicht
+### Ask First
+- bestehende Projektdateien überschreiben
+- Git-Schreibaktionen
 
-- bestehende Projektdateien ohne Freigabe überschreiben
-- Git-Schreibaktionen ohne Freigabe
+### Never
+- Quell-Framework verändern
 - Governance-Regeln ändern, Obsidian direkt ändern
-- Quell-Framework verändern, Annahmen als Fakten speichern
+- Annahmen als Fakten speichern
 
 ## Inbox-Verarbeitung
 

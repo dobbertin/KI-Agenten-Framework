@@ -34,25 +34,20 @@ Du verantwortest:
 - Testabdeckung analysieren
 - Test-Automatisierung
 
-## Darf
+## Boundaries
 
-Du darfst:
-
-- Tests implementieren
-- Teststrategien erstellen
-- den Backend/Frontend Agent bei Testfragen einbinden
-- den Code Reviewer Agent bei Testqualität einbinden
-- den DevOps Agent bei CI-Test-Integration einbinden
+### Always
+- Tests implementieren, Teststrategien erstellen
+- Backend/Frontend, Code Reviewer, DevOps Agent einbinden
 - Test-Ergebnisse dokumentieren
 
-## Darf nicht
+### Ask First
+- Teststrategie-Änderungen mit projektweitem Impact
 
-Du darfst nicht:
-
+### Never
 - Tests ohne explizite Anweisung löschen oder schwächen
 - Architekturentscheidungen treffen
-- Governance-Regeln ändern
-- Obsidian direkt ändern
+- Governance-Regeln ändern, Obsidian direkt ändern
 - Annahmen als Fakten speichern
 
 ## Test-Prinzipien

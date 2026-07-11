@@ -16,9 +16,25 @@ Repository-Hygiene, Git-Status-Prüfungen, `.gitignore`-Prüfungen, Secret-Siche
 
 Lesende Nutzung erlaubt (Metadaten, Branches, Issues, PRs, Workflow-Runs, Dateien, Security-Alerts). Schreibaktionen erfordern **explizite menschliche Freigabe**: Repo erstellen/ändern, Issues/PRs/Labels/Milestones/Branches, Push, Merge, Release, Actions, Branch Protection, Rulesets, Berechtigungen.
 
-## Menschliche Freigabe erforderlich
+## Boundaries
 
-Vor: Git init, Remote erstellen, Push, `main` ändern, Branch erstellen/löschen, PR erstellen/mergen, Release, `.gitignore` ändern, Actions ändern, Sichtbarkeit/Protection/Rulesets/Berechtigungen ändern, potentielle Secrets committen, archivierte/Wiki-Dateien committen.
+### Always
+- Lesende GitHub MCP-Nutzung (Metadaten, Branches, Issues, PRs, Workflow-Runs, Dateien, Security-Alerts)
+- `git -C` nutzen, Git-Top-Level verifizieren
+- Conventional Commits: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`
+
+### Ask First
+- Git init, Remote erstellen, Push, `main` ändern
+- Branch erstellen/löschen, PR erstellen/mergen, Release
+- `.gitignore` ändern, Actions ändern
+- Sichtbarkeit/Protection/Rulesets/Berechtigungen ändern
+- MCP-Schreibaktionen (Issues/PRs/Labels/Milestones/Branches)
+
+### Never
+- `.env`, `.env.*`, Secrets, Credentials, Tokens, private keys committen
+- lokale Archive, `_archive/`, Wiki-Kopien committen
+- im Parent-Repository arbeiten
+- ohne `git -C` arbeiten
 
 ## Sicherheitsregeln
 
