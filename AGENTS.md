@@ -63,7 +63,7 @@ Agenten dürfen sich nicht auf das aktuelle Terminalverzeichnis verlassen.
 
 Für Git-Kommandos gilt immer:
 
-`git -C "D:\Arbeit\VsCode\Git\collaboration-skripte\Lokal\KI-Agenten-Framework" ...`
+`git -C "d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework" ...`
 
 Wenn das erkannte Git-Root nicht das Produkt-Repository ist, muss der Agent sofort stoppen.
 

@@ -1,0 +1,154 @@
+# Aktueller Framework-Status
+
+## Zweck
+
+Dieses Dokument beschreibt den aktuellen Stand des KI-Agenten-Frameworks.
+
+## Repository
+
+Produkt-Repository:
+
+`d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework`
+
+GitHub:
+
+`https://github.com/dobbertin/KI-Agenten-Framework`
+
+## Aktueller Git-Stand
+
+Letzter bekannter Commit:
+
+`39a9817 feat: add governance agent, skills and messaging lifecycle`
+
+## Architektur
+
+Das Framework trennt:
+
+- Produkt-Repository (Framework-Artefakte)
+- Obsidian LLM-Wiki (dauerhaftes Wissen)
+- Runtime-Nachrichten (lokaler Zustand)
+- GitHub-Versionierung
+
+## Produkt-Repository
+
+Das Produkt-Repository enthält:
+
+- Root `AGENTS.md`
+- `agent-system/`
+- Agentenspezifische `AGENTS.md`
+- Policies
+- Templates
+- Workflows
+- Skills
+- Dokumentation
+
+## Obsidian LLM-Wiki
+
+Das kanonische LLM-Wiki liegt unter:
+
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+
+Nur der Knowledge Agent darf Obsidian direkt ändern.
+
+Andere Agenten senden KnowledgeIngestRequests.
+
+### Wikis
+
+- **agent-knowledge-wiki** — Agent-Learnings, Governance, Patterns
+- **project-wiki** — Projektspezifisches Wissen
+- **domain-wiki** — Domänenspezifisches Fachwissen
+
+## Bestehende Agenten
+
+Alle Agenten mit AGENTS.md definiert:
+
+- Orchestrator Agent
+- Architect Agent
+- KI-Governance Agent
+- Knowledge Agent
+- Frontend Agent
+- Backend Agent
+- Database Agent
+- Reviewer Agent
+- Code Reviewer Agent
+- Security Agent
+- DSGVO Agent
+- Documentation Agent
+- Test Agent
+- DevOps Agent
+- GitHub Agent
+
+## Zentrale Policies
+
+Aktuell vorhanden:
+
+- Runtime Context
+- Preflight Checklist
+- Completion Checklist
+- Knowledge Preservation Policy
+- Obsidian Write Policy
+- Agent Communication Policy
+- Self-Improvement Policy
+- Research and Escalation Policy
+- Instruction Budget Policy
+- Skill Policy
+- Insight Evaluation Policy
+
+## Zentrale Workflows
+
+Aktuell vorhanden:
+
+- `/agent-preflight`
+- `/agent-send-message`
+- `/agent-process-inbox`
+- `/agent-knowledge-preservation-review`
+- `/agent-self-improvement-review`
+- `/agent-research-and-escalation`
+- `/agent-select-target`
+- `/wiki-ingest`
+- `/wiki-query`
+- `/wiki-lint`
+- `/github-repo-audit`
+- `/governance-review-request`
+- `/governance-lint-rules`
+- `/governance-apply-approved-change`
+- `/governance-check-agent-consistency`
+- `/governance-triage-insight`
+- `/governance-review-agent-improvement`
+- `/governance-check-instruction-budget`
+
+## Zentrale Skills
+
+Aktuell vorhanden:
+
+- `@preflight-safety`
+- `@wiki-maintenance`
+- `@governance-review`
+- `@github-hygiene`
+- `@agent-message-routing`
+
+## Messaging
+
+Agentenkommunikation nutzt:
+
+- source/outbox
+- target/inbox
+- target/archive
+- Message ID
+- Conversation ID
+
+Runtime-Nachrichten werden im Framework-Repository nicht committed.
+
+## Wissenssicherung
+
+Dauerhaftes Wissen wird über den Knowledge Agent in Obsidian gepflegt.
+
+KnowledgeIngestRequests aus Agentenkommunikation erzeugen Raw-Source-Snapshots.
+
+## Offene Punkte
+
+- Wiki-Lint regelmäßig durchführen
+- Agentenspezifische AGENTS.md langfristig weiter verschlanken
+- Skill-Set später um Fachskills erweitern
+- Framework auf Zielprojekte anwenden (z.B. Open Workspace Stack)
+- Masterprompt für Greenfield- und Bestandsprojekte erstellen

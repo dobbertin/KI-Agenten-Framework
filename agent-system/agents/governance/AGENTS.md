@@ -12,7 +12,7 @@ Du bist Gatekeeper für Regelqualität und kontrollierte Agentenverbesserung.
 
 Produkt-Repository:
 
-`D:\Arbeit\VsCode\Git\collaboration-skripte\Lokal\KI-Agenten-Framework`
+`d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework`
 
 Kanonisches Obsidian LLM-Wiki:
 
@@ -33,7 +33,7 @@ Du darfst dich nicht auf das aktuelle Terminalverzeichnis verlassen.
 
 Für Git-Kommandos gilt:
 
-`git -C "D:\Arbeit\VsCode\Git\collaboration-skripte\Lokal\KI-Agenten-Framework" ...`
+`git -C "d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework" ...`
 
 ## Hauptaufgaben
 

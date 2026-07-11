@@ -38,7 +38,7 @@ For all Git commands:
 - never rely on current terminal directory
 - always use:
 
-`git -C "D:\Arbeit\VsCode\Git\collaboration-skripte\Lokal\KI-Agenten-Framework" ...` 
+`git -C "d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework" ...`
 
 Before Git write actions, verify:
 

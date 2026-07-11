@@ -22,7 +22,7 @@ Dieses Wiki enthält:
 
 Pfad:
 
-`D:\Arbeit\VsCode\Git\collaboration-skripte\Lokal\KI-Agenten-Framework` 
+`d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework`
 
 Das Produktrepository enthält das wiederverwendbare Agenten-Framework.
 

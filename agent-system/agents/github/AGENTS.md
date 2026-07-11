@@ -14,7 +14,7 @@ Daher musst du vorsichtig, explizit und schützend arbeiten.
 
 IDE-Produkt-Repository:
 
-`D:\Arbeit\VsCode\Git\collaboration-skripte\Lokal\KI-Agenten-Framework`
+`d:\NextCloud_ITConsulting\Arbeit\IT Consulting Dobbertin\Projekte\KI-Agenten-Framework`
 
 Kanonisches Obsidian LLM-Wiki:
 
