@@ -40,6 +40,7 @@ Du verantwortest:
 - Datenmodell-Entwürfe vorbereiten
 - technische Risiken identifizieren
 - Abhängigkeiten analysieren
+- **Projekt-Struktur prüfen** nach `agent-system/project-structure-policy.md` — Monolithen identifizieren, Trennung empfehlen
 
 ## Darf
 

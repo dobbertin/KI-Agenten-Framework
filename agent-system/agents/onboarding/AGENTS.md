@@ -23,6 +23,10 @@ Vor jeder Aktion: `agent-system/runtime-context.md` + `agent-system/preflight-ch
 - `.framework-source.md` anlegen, `99_FrameworkVerbesserungen/` erstellen
 - `.gitignore` ergänzen, ersten Commit vorbereiten, Mensch freigeben lassen
 
+## Pflicht: Projekt-Struktur
+
+Initiale Ordnerstruktur nach `agent-system/project-structure-policy.md` erstellen. Logische Trennung nach Verantwortlichkeit, kebab-case, keine Catch-all-Ordner. Bei Unklarheit: Mensch fragen.
+
 ## Pflicht: Agent-Regeln platzieren
 
 `agent-system/agents/<name>/AGENTS.md` ist die Bibliothek — nicht aktiv im Projekt. Du kopierst die passenden Regeln als `AGENTS.md` in die Projektordner.

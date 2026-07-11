@@ -89,6 +89,12 @@ Dieses Repository ist das Quell-Framework. Kopie in Projekte (Greenfield/Brownfi
 
 Dokumentation: `docs/onboarding-greenfield.md`, `docs/onboarding-brownfield.md`, `docs/framework-sync.md`. Workflows: `/project-onboarding`, `/framework-sync-back`.
 
+## Pflicht: Projekt-Struktur
+
+Projekt-Strukturen folgen Prinzipien, nicht fixen Vorlagen. Logische Trennung nach Verantwortlichkeit, eine Funktion pro Datei, keine Monolithen, intuitive Navigation.
+
+Regeln: `agent-system/project-structure-policy.md`.
+
 ## Windsurf Workflows
 
 Ausführbare Workflows unter `.windsurf/workflows/`, manuell per Slash Command. Skills unter `.windsurf/skills/`.

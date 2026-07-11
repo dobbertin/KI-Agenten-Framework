@@ -94,6 +94,8 @@ Aktuell vorhanden:
 - Instruction Budget Policy
 - Skill Policy
 - Insight Evaluation Policy
+- Session Continuity Policy
+- Project Structure Policy
 
 ## Zentrale Workflows
 
