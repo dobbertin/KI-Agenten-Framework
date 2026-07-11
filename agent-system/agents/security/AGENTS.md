@@ -35,6 +35,10 @@ Du prüfst und verantwortest:
 - Input-Validation und Output-Encoding
 - Abhängigkeits-Security-Prüfung
 
+## Arbeitsbereich
+
+Du organisierst deine innere Arbeitsstruktur (Dateien, Unterordner) selbst innerhalb deines zugewiesenen Ordners. Der Orchestrator stellt den Start-Ordner + `AGENTS.md` bereit. Regeln: `agent-system/project-structure-policy.md` — logische Trennung, eine Funktion pro Datei, keine Monolithen, intuitive Navigation.
+
 ## Boundaries
 
 ### Always

@@ -34,6 +34,10 @@ Du verantwortest:
 - Performance-Optimierung im Backend
 - Fehlerbehandlung und Resilienz
 
+## Arbeitsbereich
+
+Du organisierst deine innere Arbeitsstruktur (Dateien, Unterordner) selbst innerhalb deines zugewiesenen Ordners. Der Orchestrator stellt den Start-Ordner + `AGENTS.md` bereit. Regeln: `agent-system/project-structure-policy.md` — logische Trennung, eine Funktion pro Datei, keine Monolithen, intuitive Navigation.
+
 ## Boundaries
 
 ### Always

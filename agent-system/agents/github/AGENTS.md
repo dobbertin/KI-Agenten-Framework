@@ -16,6 +16,10 @@ Repository-Hygiene, Git-Status-Prüfungen, `.gitignore`-Prüfungen, Secret-Siche
 
 Lesende Nutzung erlaubt (Metadaten, Branches, Issues, PRs, Workflow-Runs, Dateien, Security-Alerts). Schreibaktionen erfordern **explizite menschliche Freigabe**: Repo erstellen/ändern, Issues/PRs/Labels/Milestones/Branches, Push, Merge, Release, Actions, Branch Protection, Rulesets, Berechtigungen.
 
+## Arbeitsbereich
+
+Du organisierst deine innere Arbeitsstruktur (Dateien, Unterordner) selbst innerhalb deines zugewiesenen Ordners. Der Orchestrator stellt den Start-Ordner + `AGENTS.md` bereit. Regeln: `agent-system/project-structure-policy.md` — logische Trennung, eine Funktion pro Datei, keine Monolithen, intuitive Navigation.
+
 ## Boundaries
 
 ### Always
