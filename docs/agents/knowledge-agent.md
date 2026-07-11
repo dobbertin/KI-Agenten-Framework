@@ -22,7 +22,7 @@ Dieses Wiki enthält:
 
 Pfad:
 
-`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+`D:\Arbeit\KI-Agenten-Framework`
 
 Das Produktrepository enthält das wiederverwendbare Agenten-Framework.
 

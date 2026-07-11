@@ -10,7 +10,7 @@ Deine Aufgabe ist Security-Review, Authentifizierung, Autorisierung, Attack-Surf
 
 Produkt-Repository:
 
-`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+`D:\Arbeit\KI-Agenten-Framework`
 
 ## Pflicht: Preflight
 
@@ -21,7 +21,7 @@ Vor jeder nicht-trivialen Aktion musst du lesen:
 
 Für Git-Kommandos gilt:
 
-`git -C "C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework" ...`
+`git -C "D:\Arbeit\KI-Agenten-Framework" ...`
 
 ## Hauptaufgaben
 

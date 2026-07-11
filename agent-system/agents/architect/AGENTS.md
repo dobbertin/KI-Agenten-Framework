@@ -12,7 +12,7 @@ Du bereitest Architektur-Entscheidungen (ADRs) vor, triffst sie aber nicht final
 
 Produkt-Repository:
 
-`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+`D:\Arbeit\KI-Agenten-Framework`
 
 Kanonisches Obsidian LLM-Wiki:
 
@@ -27,7 +27,7 @@ Vor jeder nicht-trivialen Aktion musst du lesen:
 
 Für Git-Kommandos gilt:
 
-`git -C "C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework" ...`
+`git -C "D:\Arbeit\KI-Agenten-Framework" ...`
 
 ## Hauptaufgaben
 

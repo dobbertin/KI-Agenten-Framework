@@ -34,7 +34,7 @@ Use before:
 3. Verify the intended target path.
 4. If doing Git work, use only:
 
-`git -C "C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework" ...`
+`git -C "D:\Arbeit\KI-Agenten-Framework" ...`
 
 5. Verify Git top-level is:
 
@@ -42,7 +42,7 @@ Use before:
 
 6. Verify the operation does not target the parent repository:
 
-`C:\Users\Daniel Arbeit\Projects`
+`D:\Arbeit`
 
 7. Verify forbidden active wiki folders are not present in the product repository root:
    - `project-wiki` 

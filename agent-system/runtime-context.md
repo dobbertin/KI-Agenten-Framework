@@ -12,7 +12,7 @@ Agents must not rely on the current terminal working directory.
 
 Path:
 
-`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+`D:\Arbeit\KI-Agenten-Framework`
 
 Purpose:
 
@@ -32,7 +32,7 @@ Git rules:
 - GitHub URL: `https://github.com/dobbertin/KI-Agenten-Framework` 
 - all Git commands must use:
 
-`git -C "C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework" ...`
+`git -C "D:\Arbeit\KI-Agenten-Framework" ...`
 
 ## Canonical Obsidian LLM Wiki
 
@@ -69,7 +69,7 @@ They may exist only inside `_archive/`.
 
 The following path is a parent repository and must not be used as the working root for this framework:
 
-`C:\Users\Daniel Arbeit\Projects`
+`D:\Arbeit`
 
 Agents must not operate on this repository when working on the KI-Agenten-Framework.
 

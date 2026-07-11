@@ -8,7 +8,7 @@ Dieses Dokument beschreibt den aktuellen Stand des KI-Agenten-Frameworks.
 
 Produkt-Repository:
 
-`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+`D:\Arbeit\KI-Agenten-Framework`
 
 GitHub:
 

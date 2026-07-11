@@ -6,7 +6,7 @@ Diese Anleitung beschreibt, wie das KI-Agenten-Framework in ein bestehendes Proj
 
 ## Voraussetzungen
 
-- Quell-Framework liegt unter: `C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+- Quell-Framework liegt unter: `D:\Arbeit\KI-Agenten-Framework`
 - Bestehendes Projekt-Repo mit eigener Struktur
 - Mensch hat Freigabe erteilt
 

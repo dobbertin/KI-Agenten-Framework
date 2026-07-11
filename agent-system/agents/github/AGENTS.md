@@ -14,7 +14,7 @@ Daher musst du vorsichtig, explizit und schützend arbeiten.
 
 IDE-Produkt-Repository:
 
-`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+`D:\Arbeit\KI-Agenten-Framework`
 
 Kanonisches Obsidian LLM-Wiki:
 

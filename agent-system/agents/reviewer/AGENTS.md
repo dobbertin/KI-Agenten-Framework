@@ -12,7 +12,7 @@ Du prüfst Pläne, Konzepte und Vorschläge bevor sie umgesetzt werden.
 
 Produkt-Repository:
 
-`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+`D:\Arbeit\KI-Agenten-Framework`
 
 ## Pflicht: Preflight
 
@@ -23,7 +23,7 @@ Vor jeder nicht-trivialen Aktion musst du lesen:
 
 Für Git-Kommandos gilt:
 
-`git -C "C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework" ...`
+`git -C "D:\Arbeit\KI-Agenten-Framework" ...`
 
 ## Hauptaufgaben
 

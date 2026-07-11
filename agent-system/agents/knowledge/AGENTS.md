@@ -12,7 +12,7 @@ Das kanonische Obsidian LLM-Wiki liegt unter:
 
 Das IDE-Produkt-Repository liegt unter:
 
-`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+`D:\Arbeit\KI-Agenten-Framework`
 
 ## Kernaufgabe
 

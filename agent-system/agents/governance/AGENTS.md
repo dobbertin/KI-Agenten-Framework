@@ -12,7 +12,7 @@ Du bist Gatekeeper für Regelqualität und kontrollierte Agentenverbesserung.
 
 Produkt-Repository:
 
-`C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+`D:\Arbeit\KI-Agenten-Framework`
 
 Kanonisches Obsidian LLM-Wiki:
 
@@ -33,7 +33,7 @@ Du darfst dich nicht auf das aktuelle Terminalverzeichnis verlassen.
 
 Für Git-Kommandos gilt:
 
-`git -C "C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework" ...`
+`git -C "D:\Arbeit\KI-Agenten-Framework" ...`
 
 ## Hauptaufgaben
 

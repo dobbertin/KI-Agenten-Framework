@@ -6,7 +6,7 @@ Diese Anleitung beschreibt, wie das KI-Agenten-Framework in ein neues Projekt in
 
 ## Voraussetzungen
 
-- Quell-Framework liegt unter: `C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework`
+- Quell-Framework liegt unter: `D:\Arbeit\KI-Agenten-Framework`
 - Projekt-Repo existiert oder wird erstellt
 - Mensch hat Freigabe erteilt
 
@@ -66,7 +66,7 @@ Nicht kopieren:
 ```markdown
 # Framework Source
 
-Quell-Framework: C:\Users\Daniel Arbeit\Projects\KI-Agenten-Framework
+Quell-Framework: D:\Arbeit\KI-Agenten-Framework
 Onboarding-Datum: YYYY-MM-DD
 Framework-Version: <git commit hash des Quell-Frameworks>
 ```
