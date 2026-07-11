@@ -38,9 +38,10 @@ flowchart TD
   end
 
   subgraph Gov["🛡️ Governance Agent"]
-    G1["GCR prüfen (nur Projekt-Verbesserungen)\nWidersprüche? Risiko?\nprojekt-spezifisch?"]
+    G1["GCR prüfen\nWidersprüche? Risiko?\nprojekt-spezifisch oder\nframework-relevant?"]
     G2["Projekt-Verbesserung\neinpflegen"]
-    G3["Framework-Beobachtung\nim Quell-Framework bewerten\n(im Framework-Kontext)"]
+    G3["Framework-Verbesserung\nim Projekt umsetzen\n+ dokumentieren"]
+    G4["Framework-Beobachtung\nim Quell-Framework bewerten\n(im Framework-Kontext)"]
   end
 
   M1 --> O1
@@ -70,8 +71,8 @@ flowchart TD
   M7 -->|"Anpassung"| O3
   M7 -->|"Abschließen"| M8["Session beenden\nSession-Status final\nHandoff-Doc aktualisieren"]
   M7 -->|"Sync mit Quell-FW"| M5
-  M5 --> G3
-  G3 -.->|"Feedback-Loop\nan Agent"| B1
+  M5 --> G4
+  G4 -.->|"Feedback-Loop\nan Agent"| B1
 
   B1 -.-> B2
   B2 --> SI1{"Projekt-Verbesserung\noder Framework-\nBeobachtung?"}
@@ -82,8 +83,11 @@ flowchart TD
   G2 -.->|"Feedback-Loop\nan Agent"| B1
   G2 --> O6
 
-  SI1 -->|"Framework-Beobachtung"| F1["Notiz schreiben:\nWas? Warum? Welcher Agent?\nWelcher Einfluss?"]
-  F1 --> F2["Notiz in\n99_FrameworkVerbesserungen/\nframework-observations/ ablegen"]
-  F2 --> O7
+  SI1 -->|"Framework-Beobachtung"| G1
+  G1 -->|"Bestätigt:\nframework-relevant"| M3
+  M3 --> G3
+  G3 -->|"Dokumentation\nwas, warum, ziel"| F1["Dokumentation in\n99_FrameworkVerbesserungen/\nframework-observations/ ablegen"]
+  F1 --> O7
   O7 -->|"Orchestrator notiert\nfür Abschlussbericht"| O8
-  F2 -->|"Weiterarbeiten\nkeine Blockade"| B1
+  G3 -.->|"Feedback-Loop\nan Agent"| B1
+  G3 --> O6

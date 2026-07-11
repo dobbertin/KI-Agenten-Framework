@@ -31,18 +31,20 @@ Struktur:
 
 ### framework-observations/
 
-Notizen über Lücken im Quell-Framework, die während der Projektarbeit aufgefallen sind.
+Dokumentationen über framework-relevante Verbesserungen, die während der Projektarbeit umgesetzt wurden.
 
 Dateiformat: `YYYY-MM-DD-kurzer-titel.md`
 
-Inhalt pro Notiz:
+Inhalt pro Dokumentation:
 - **Was wurde beobachtet?** (Problem/Lücke)
-- **Warum ist es eine Lücke im allgemeinen Framework?** (nicht projektspezifisch)
+- **Warum ist es framework-relevant?** (nicht nur projektspezifisch)
+- **Was wurde umgesetzt?** (Lösung im Projekt)
+- **Warum wurde es so umgesetzt?** (Begründung)
+- **Was ist das Ziel der Verbesserung?** (Langfristiger Nutzen)
 - **Welcher Agent/Workflow/Policy ist betroffen?**
-- **Welchen Einfluss hätte eine Verbesserung?**
 - **Kontext:** In welcher Situation ist es aufgefallen?
 
-Diese Notizen werden **nicht während des Projekts bewertet**. Sie sind Beobachtungen für später.
+Diese Verbesserungen sind im Projekt bereits angewendet. Die Dokumentation dient dem späteren Sync ins Quell-Framework.
 
 ### sync-log.md
 
@@ -66,20 +68,30 @@ Richtung: `projekt-zu-quelle` oder `quelle-zu-projekt`
 
 ### Prinzip
 
-Während der Projektarbeit fallen Framework-Beobachtungen auf. Diese werden **nicht während des Projekts bewertet** — sie werden nur notiert und gesammelt. Die Bewertung findet erst im Quell-Framework statt, wenn der Mensch die Notizen nach Projektabschluss dorthin bringt.
+Während der Projektarbeit fallen Lücken auf, die framework-relevant sind. Diese werden **im Projekt behoben** (damit das Projekt weiterlaufen kann) und **dokumentiert** für den späteren Sync. Die Bewertung im Quell-Framework findet erst nach Projektabschluss statt.
 
 ### Während des Projekts
 
 ```
-Agent erkennt Lücke im Quell-Framework
+Agent erkennt Lücke (fehlende Leitplanke, Skill, Workflow, etc.)
     ↓
-Notiz schreiben: Was? Warum? Welcher Agent/Workflow/Policy?
+GCR an Governance Agent
     ↓
-Notiz in 99_FrameworkVerbesserungen/framework-observations/ ablegen
+Governance Agent bewertet: real? belegt? Risiko?
+  → klassifiziert: framework-relevant
     ↓
-Orchestrator informieren: "Framework-Beobachtung notiert: <titel>"
+Mensch freigt ab
     ↓
-Weiterarbeiten — keine Blockade, keine Review
+Governance Agent setzt Verbesserung IM PROJEKT um
+    ↓
+Governance Agent dokumentiert:
+  Was wurde umgesetzt? Warum? Welches Ziel? Welcher Agent/Workflow?
+    ↓
+Dokumentation in 99_FrameworkVerbesserungen/framework-observations/ ablegen
+    ↓
+Orchestrator informieren: "Framework-Beobachtung umgesetzt + dokumentiert: <titel>"
+    ↓
+Weiterarbeiten
 ```
 
 ### Nach Projektabschluss
@@ -87,16 +99,15 @@ Weiterarbeiten — keine Blockade, keine Review
 ```
 Projekt abgeschlossen
     ↓
-Mensch nimmt Notizen aus 99_FrameworkVerbesserungen/framework-observations/
+Mensch nimmt Dokumentationen aus 99_FrameworkVerbesserungen/framework-observations/
     ↓
 Mensch geht ins Quell-Framework
     ↓
-Mensch präsentiert Notizen im Kontext des allgemeinen Frameworks
+Mensch präsentiert Dokumentationen im Kontext des allgemeinen Frameworks
     ↓
 Quell-Framework: Governance Agent bewertet im Framework-Kontext
-  - Ist die Lücke real und belegt?
-  - Welche Agenten/Workflows/Policies sind betroffen?
-  - Welche Lösung passt ins allgemeine Framework?
+  - Ist die Lösung generalisierbar?
+  - Passt sie ins allgemeine Framework?
   - Gibt es Konflikte mit bestehenden Regeln?
     ↓
 Mensch freigt ab
@@ -106,7 +117,7 @@ Governance Agent wendet Änderung im Quell-Framework an
 sync-log.md aktualisieren
 ```
 
-**Projekt-Verbesserungen** (projekt-spezifisch): werden während des Projekts vom Governance Agent behandelt. Kein Sync, kein `99_FrameworkVerbesserungen/`.
+**Projekt-Verbesserungen** (projekt-spezifisch): werden während des Projekts vom Governance Agent umgesetzt. Kein Sync, kein `99_FrameworkVerbesserungen/`.
 
 ### Was sync-fähig ist
 

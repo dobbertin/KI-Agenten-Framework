@@ -59,9 +59,9 @@ Bei Unklarheit: als Framework-Beobachtung einstufen — wird später im Quell-Fr
 ```
 Agent erkennt Verbesserung → GCR an Governance Agent
     ↓
-Governance Agent prüft: real? belegt? Risiko?
+Governance Agent bewertet: real? belegt? Risiko?
   → prüft alle Agenten auf Widersprüche
-  → bestätigt: projekt-spezifisch
+  → klassifiziert: projekt-spezifisch
     ↓
 Mensch freigt ab
     ↓
@@ -75,34 +75,45 @@ Kein Sync, kein `99_FrameworkVerbesserungen/`.
 ### Fall B: Framework-Beobachtung
 
 ```
-Agent erkennt Lücke im Quell-Framework
+Agent erkennt Lücke (fehlende Leitplanke, Skill, Workflow, etc.)
     ↓
-Notiz schreiben: Was wurde beobachtet? Warum ist es eine Lücke?
-  Welcher Agent/Workflow/Policy ist betroffen?
-  Welchen Einfluss hätte eine Verbesserung?
+GCR an Governance Agent
     ↓
-Notiz in 99_FrameworkVerbesserungen/framework-observations/ ablegen
+Governance Agent bewertet: real? belegt? Risiko?
+  → klassifiziert: framework-relevant
     ↓
-Orchestrator informieren: "Framework-Beobachtung notiert: <titel>"
-  → Orchestrator informiert Mensch bei Abschlussbericht
+Mensch freigt ab
     ↓
-Weiterarbeiten — keine Blockade, keine Review während des Projekts
+Governance Agent setzt Verbesserung IM PROJEKT um
+  (damit das Projekt weiterlaufen kann)
+    ↓
+Governance Agent dokumentiert:
+  - Was wurde umgesetzt?
+  - Warum wurde es umgesetzt?
+  - Was ist das Ziel der Verbesserung?
+  - Wie wurde es im Projekt gelöst?
+    ↓
+Dokumentation in 99_FrameworkVerbesserungen/framework-observations/ ablegen
+    ↓
+Orchestrator informieren: "Framework-Beobachtung umgesetzt + dokumentiert: <titel>"
+  → Orchestrator erwähnt im Abschlussbericht
 ```
 
-Die Bewertung findet erst später im Quell-Framework statt:
+Die Bewertung im Quell-Framework findet erst nach Projektabschluss statt:
 
 ```
 Projekt abgeschlossen
     ↓
-Mensch nimmt Notizen aus 99_FrameworkVerbesserungen/
+Mensch nimmt Dokumentationen aus 99_FrameworkVerbesserungen/
     ↓
 Mensch geht ins Quell-Framework
     ↓
-Mensch präsentiert Notizen im Kontext des allgemeinen Frameworks
+Mensch präsentiert Dokumentationen im Kontext des allgemeinen Frameworks
     ↓
 Quell-Framework: Governance Agent bewertet im Framework-Kontext
-  → Ist die Lücke real? Welche Agenten betroffen?
-  → Welche Lösung passt ins allgemeine Framework?
+  → Ist die Lösung generalisierbar?
+  → Passt sie ins allgemeine Framework?
+  → Gibt es Konflikte mit bestehenden Regeln?
     ↓
 Mensch freigt ab
     ↓
@@ -111,7 +122,7 @@ Governance Agent wendet Änderung im Quell-Framework an
 
 ### Orchestrator-Informationspflicht
 
-Bei Framework-Beobachtungen sendet der Agent eine Notiz an die Orchestrator-Inbox: "Framework-Beobachtung notiert: <kurz-titel>." Der Orchestrator erwähnt alle gesammelten Beobachtungen im Abschlussbericht. Der Orchestrator routet nicht — er informiert nur den Menschen.
+Bei Framework-Beobachtungen sendet der Agent eine Notiz an die Orchestrator-Inbox: "Framework-Beobachtung umgesetzt + dokumentiert: <kurz-titel>." Der Orchestrator erwähnt alle gesammelten Beobachtungen im Abschlussbericht. Der Orchestrator routet nicht — er informiert nur den Menschen.
 
 ## Knowledge Routing
 
@@ -128,16 +139,19 @@ Typical routing:
 
 ## Governance Gate
 
-The KI-Governance Agent reviews Governance Change Requests **für Projekt-Verbesserungen**.
+The KI-Governance Agent reviews Governance Change Requests **für beide Fälle**.
 
-Framework-Beobachtungen gehen nicht an den Governance Agent im Projekt — sie werden nur in `99_FrameworkVerbesserungen/` notiert und vom Menschen nach Projektabschluss ins Quell-Framework gebracht.
+Bei jeder Verbesserung klassifiziert der Governance Agent:
+- **Projekt-spezifisch**: nur in diesem Projekt relevant → im Projekt umsetzen nach Freigabe
+- **Framework-relevant**: auch für andere Projekte relevant → im Projekt umsetzen nach Freigabe + Dokumentation in `99_FrameworkVerbesserungen/` für späteren Sync
 
 `agent-system/agents/governance/inbox/`
 
-Der KI-Governance Agent bewertet Projekt-Verbesserungen auf:
+Der KI-Governance Agent bewertet:
 - Realität und Belegung des Problems
 - Widersprüche zu anderen Agenten-Regeln
 - Risiko bei Änderung und Nicht-Änderung
+- Projekt-spezifisch oder framework-relevant
 
 The human remains the final decision authority.
 
@@ -149,7 +163,7 @@ Nach Bewertung eines GCRs informiert der Governance Agent den ursprünglichen Ag
 
 ## Projekt-Modus: 99_FrameworkVerbesserungen/
 
-Im Projekt-Einsatz sammeln Agenten Framework-Beobachtungen in `99_FrameworkVerbesserungen/framework-observations/`. Diese werden **nicht während des Projekts bewertet** — sie sind Notizen für später. Der Mensch nimmt sie nach Projektabschluss ins Quell-Framework mit. Details: `docs/framework-sync.md`.
+Im Projekt-Einsatz sammelt der Governance Agent Dokumentationen über framework-relevante Verbesserungen in `99_FrameworkVerbesserungen/framework-observations/`. Diese werden im Projekt bereits umgesetzt — die Dokumentation ist für den späteren Sync ins Quell-Framework. Der Mensch nimmt sie nach Projektabschluss ins Quell-Framework mit. Details: `docs/framework-sync.md`.
 
 ## Forbidden Behavior
 
