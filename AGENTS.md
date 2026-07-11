@@ -52,6 +52,48 @@ Explizite menschliche Freigabe ist erforderlich für:
 - Änderungen an AGENTS.md-Dateien
 - GitHub-Schreibaktionen wie Push, PR, Release, Rulesets oder Branch Protection
 
+## Pflicht: Agent-Aktivierung
+
+Die Root `AGENTS.md` ist **immer aktiv**. Sie enthält globale Regeln, die für jede Aufgabe gelten.
+
+Agent-spezifische `AGENTS.md`-Dateien unter `agent-system/agents/<name>/AGENTS.md` werden **bei Bedarf geladen**.
+
+### Aktivierungsregel
+
+Wenn eine Aufgabe zu einem bestimmten Agenten passt, lädt der aktive Agent die entsprechende `AGENTS.md`:
+
+1. Identifiziere die Aufgabe (z.B. Security-Review, Onboarding, Architektur).
+2. Prüfe `agent-system/agent-registry.md` für den passenden Agenten.
+3. Lese `agent-system/agents/<name>/AGENTS.md` vor Beginn der Arbeit.
+4. Arbeite nach den Regeln dieses Agenten.
+5. Die Root `AGENTS.md` bleibt parallel aktiv — globale Regeln haben immer Vorrang.
+
+### Rollenverteilung
+
+- **Root `AGENTS.md`**: globale Regeln, Preflight, Wissenssicherung, Sicherheit, Agent-Aktivierung — immer aktiv
+- **`agent-system/agents/<name>/AGENTS.md`**: rollenspezifische Regeln, Hauptaufgaben, Darf/Darf-nicht — bei Bedarf geladen
+- **`agent-system/agent-registry.md`**: Verzeichnis aller Agenten und ihrer Zuständigkeiten — bei Agent-Identifikation konsultiert
+
+### Beispiel
+
+```
+Aufgabe: "Mache ein Security Review"
+    ↓
+Root AGENTS.md (aktiv): "Security-Aufgabe → lese agent-system/agents/security/AGENTS.md"
+    ↓
+Agent lädt security/AGENTS.md
+    ↓
+Agent arbeitet nach security-Regeln + globalen Regeln
+    ↓
+Root AGENTS.md bleibt aktiv (globale Regeln haben Vorrang)
+```
+
+### Orchestrator-Rolle
+
+Der Orchestrator Agent kann bei komplexen Aufgaben die Zuständigkeit identifizieren und den passenden Agenten aktivieren.
+
+Bei Unklarheit über die Zuständigkeit fragt der aktive Agent den Menschen.
+
 ## Pflicht: Runtime Context und Preflight
 
 Vor jeder nicht-trivialen Datei-, Git-, GitHub- oder Wiki-Aktion müssen Agenten lesen:

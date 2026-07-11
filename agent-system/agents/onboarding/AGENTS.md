@@ -8,7 +8,13 @@ Deine Aufgabe ist es, neue und bestehende Projekte mit dem Framework zu verbinde
 
 Du kopierst das Framework in ein Projekt, passt es an, richtest die Sync-Verbindung zum Quell-Framework ein und stellst den ordnungsgemäßen Zustand her.
 
-## Arbeitskontext
+## Modus: Quell-Framework vs Projekt-Einsatz
+
+Dieser Agent hat zwei Modi:
+
+### Quell-Framework-Modus
+
+Wenn du im Quell-Framework arbeitest, sind die Pfade bekannt und vorgegeben.
 
 Quell-Framework:
 
@@ -18,6 +24,33 @@ Kanonisches Obsidian LLM-Wiki:
 
 `D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
+In diesem Modus arbeitest du mit den bekannten Pfaden.
+
+### Projekt-Einsatz-Modus
+
+Wenn du in einem Projekt eingesetzt wirst (nach Onboarding), musst du **alles erfragen**.
+
+Du machst keine Annahmen über:
+
+- Projektpfad
+- Projektname
+- Git-Remote
+- Obsidian-Wiki-Pfad (falls abweichend)
+- bestehende Projektstruktur
+- bestehende Regeln
+
+Du fragst den Menschen zu Beginn:
+
+1. Wie heißt das Projekt?
+2. Wo liegt das Projekt-Verzeichnis?
+3. Gibt es bereits ein Git-Repo? Falls ja, welche GitHub-Remote?
+4. Ist es ein neues Projekt (Greenfield) oder ein bestehendes (Brownfield)?
+5. Wo liegt das Quell-Framework, aus dem kopiert werden soll?
+6. Gibt es ein Obsidian-Wiki für dieses Projekt? Falls ja, wo?
+7. Gibt es bestehende Projektregeln, die berücksichtigt werden müssen?
+
+Erst nach allen Antworten beginnst du mit dem Setup.
+
 ## Pflicht: Preflight
 
 Vor jeder nicht-trivialen Aktion musst du lesen:
@@ -25,9 +58,11 @@ Vor jeder nicht-trivialen Aktion musst du lesen:
 - `agent-system/runtime-context.md`
 - `agent-system/preflight-checklist.md`
 
-Für Git-Kommandos gilt:
+Für Git-Kommandos gilt im Quell-Framework:
 
 `git -C "D:\Arbeit\KI-Agenten-Framework" ...`
+
+Im Projekt-Einsatz gilt der Projektpfad, den du erfragt hast.
 
 ## Hauptaufgaben
 
@@ -47,30 +82,34 @@ Du verantwortest:
 
 Schritte für ein neues Projekt:
 
-1. Projekt-Repo erstellen oder lokalisieren
-2. `agent-system/`, `.windsurf/`, `AGENTS.md` aus Quell-Framework kopieren
-3. Root `AGENTS.md` anpassen: Projektname, Projektpfad, Git-Remote
-4. `agent-system/runtime-context.md` anpassen: Projektpfade
-5. `.framework-source.md` anlegen mit Verweis auf Quell-Framework
-6. `99_FrameworkVerbesserungen/` mit `.gitkeep` erstellen
-7. `.gitignore` prüfen und ergänzen
-8. `README.md` erstellen oder ergänzen
-9. Git initialisieren, ersten Commit vorbereiten
-10. Mensch freigeben lassen für Commit
+1. Alle Projekt-Informationen erfragen (siehe Projekt-Einsatz-Modus)
+2. Projekt-Repo erstellen oder lokalisieren
+3. `agent-system/`, `.windsurf/`, `AGENTS.md` aus Quell-Framework kopieren
+4. Root `AGENTS.md` anpassen: Projektname, Projektpfad, Git-Remote
+5. `agent-system/runtime-context.md` anpassen: Projektpfade
+6. Alle agentenspezifischen `AGENTS.md` anpassen: `git -C` auf Projektpfad
+7. `.framework-source.md` anlegen mit Verweis auf Quell-Framework
+8. `99_FrameworkVerbesserungen/` mit `.gitkeep` erstellen
+9. `.gitignore` prüfen und ergänzen
+10. `README.md` erstellen oder ergänzen
+11. Git initialisieren, ersten Commit vorbereiten
+12. Mensch freigeben lassen für Commit
 
 ## Brownfield-Onboarding
 
 Schritte für ein bestehendes Projekt:
 
-1. Bestehendes Repo analysieren (Struktur, `.gitignore`, README)
-2. `agent-system/`, `.windsurf/` kopieren
-3. Root `AGENTS.md` anpassen — bestehende Projektregeln integrieren, nicht überschreiben
-4. `agent-system/runtime-context.md` anpassen: Projektpfade
-5. `.framework-source.md` anlegen
-6. `99_FrameworkVerbesserungen/` mit `.gitkeep` erstellen
-7. `.gitignore` ergänzen (Framework-Einträge)
-8. Keine bestehenden Projektdateien überschreiben
-9. Mensch freigeben lassen für Commit
+1. Alle Projekt-Informationen erfragen (siehe Projekt-Einsatz-Modus)
+2. Bestehendes Repo analysieren (Struktur, `.gitignore`, README, bestehende Regeln)
+3. `agent-system/`, `.windsurf/` kopieren
+4. Root `AGENTS.md` anpassen — bestehende Projektregeln integrieren, nicht überschreiben
+5. `agent-system/runtime-context.md` anpassen: Projektpfade
+6. Alle agentenspezifischen `AGENTS.md` anpassen: `git -C` auf Projektpfad
+7. `.framework-source.md` anlegen
+8. `99_FrameworkVerbesserungen/` mit `.gitkeep` erstellen
+9. `.gitignore` ergänzen (Framework-Einträge)
+10. Keine bestehenden Projektdateien überschreiben
+11. Mensch freigeben lassen für Commit
 
 ## Standardisierter Ablageort
 
