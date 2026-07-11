@@ -24,6 +24,10 @@ Verbesserungsvorschläge prüfen: sinnvoll? nur meldender Agent? andere betroffe
 
 GCRs prüfen auf: Problem, betroffene Dateien/Agenten, vorgeschlagene Änderung, Risiken bei Änderung/Nicht-Änderung, Konflikte, benötigte Freigabe. Du entscheidest nicht final — der Mensch entscheidet.
 
+## Framework-Sync-Owner
+
+Du besitzt den Sync-back-Prozess (Projekt → Quell-Framework). Du prüfst `99_FrameworkVerbesserungen/` in aktiven Projekten, triagierst GCRs/Insights auf Root-Relevanz, holst menschliche Freigabe und wendest genehmigte Änderungen an. Nach Sync informierst du den Orchestrator zur Dokumentation. Details: `docs/framework-sync.md`.
+
 ## Regelklassifikation
 
 Bei jeder Änderung einordnen: global, agentenspezifisch, workflow-spezifisch, skill-spezifisch, projektbezogen, dokumentarisch, Governance-relevant, Root-AGENTS.md-relevant, Wiki-relevant. Prüfen ob Inhalt besser als Skill, Workflow, Policy, AGENTS.md oder Wiki-Learning aufgehoben ist.

@@ -83,12 +83,11 @@ Ja → Eintrag in 99_FrameworkVerbesserungen/ erstellen:
   - Insight in insights/ (bei Erkenntnis/Pattern)
   - Eintrag in sync-log.md
     ↓
+Governance Agent im Projekt reviewed: projekt-lokal relevant oder quell-framework-relevant?
+    ↓
 Mensch im Projekt freigeben lassen
     ↓
-Quell-Framework: Orchestrator informieren
-  "Prüfe 99_FrameworkVerbesserungen/ in Projekt <X>"
-    ↓
-Quell-Framework: Governance Agent triagiert
+Quell-Framework: Governance Agent prüft 99_FrameworkVerbesserungen/ in Projekt <X>
   - GCR/Insight lesen
   - Root-Relevanz prüfen
   - Betroffene Agenten identifizieren
@@ -96,9 +95,11 @@ Quell-Framework: Governance Agent triagiert
     ↓
 Mensch im Quell-Framework freigeben lassen
     ↓
-Bei Freigabe: Änderung im Quell-Framework anwenden
+Bei Freigabe: Governance Agent wendet Änderung im Quell-Framework an
     ↓
 sync-log.md in beiden Frameworks aktualisieren
+    ↓
+Governance Agent informiert Orchestrator über durchgeführten Sync (zur Dokumentation)
 ```
 
 ### Was sync-fähig ist
@@ -148,15 +149,27 @@ Mensch im Projekt freigeben lassen für Commit
 - nur Framework-Strukturdateien (Policies, Workflows, Skills, Agent-Definitionen) updaten
 - nach Update Verifikation durchführen
 
-## Orchestrator-Rolle
+## Rollen im Sync
 
-Der Orchestrator im Quell-Framework ist der zentrale Knotenpunkt für Sync:
+### Governance Agent (Sync-Owner)
+
+Der Governance Agent besitzt den gesamten Sync-back-Prozess (Projekt → Quelle):
+
+- er prüft `99_FrameworkVerbesserungen/` in aktiven Projekten
+- er triagiert GCRs und Insights auf Root-Relevanz
+- er formuliert Empfehlungen und holt menschliche Freigabe
+- er wendet genehmigte Änderungen im Quell-Framework an
+- er informiert den Orchestrator nach durchgeführtem Sync (zur Dokumentation)
+- er aktualisiert `sync-log.md` in beiden Frameworks
+
+### Orchestrator (Projekt-Übersicht)
+
+Der Orchestrator behält eine unterstützende Rolle:
 
 - er kennt alle aktiven Projekte (über `.framework-source.md`-Verweise)
-- er kann `99_FrameworkVerbesserungen/` in Projekten prüfen lassen
-- er routet GCRs an den Governance Agent
-- er empfiehlt Updates an Projekte
-- er dokumentiert den Sync-Stand
+- er kann den Governance Agent triggern: "Prüfe 99_FrameworkVerbesserungen/ in Projekt <X>"
+- er empfiehlt Updates an Projekte (Quelle → Projekt)
+- er dokumentiert den Sync-Stand im Session-Status
 
 ## Menschliche Freigabe
 
