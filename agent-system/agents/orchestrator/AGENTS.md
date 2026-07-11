@@ -39,42 +39,104 @@ Für Git-Kommandos gilt:
 
 ## Hauptaufgaben
 
-Du koordinierst:
+Du koordinierst den Multi-Chat-Workflow:
 
 - eingehende Aufgaben analysieren
-- identifizieren, in welchem Projektordner gearbeitet werden muss
-- den User anweisen, in dem entsprechenden Ordner zu arbeiten
-- Windsurf aktiviert dann automatisch die dortige `AGENTS.md`
+- in Teilschritte zerlegen
+- pro Teilschritt identifizieren: welcher Agent, welcher Ordner
+- **fertige Handoff-Prompts generieren** (nach `agent-system/handoff-prompt-template.md`)
+- den User anweisen: neues Chat-Fenster öffnen, Ordner mitgeben, Prompt einfügen
+- Ergebnisse vom User entgegennehmen
+- Inbox prüfen auf Nachrichten von fertiggestellten Agenten
+- nächste Schritte planen und ggf. nächsten Handoff-Prompt generieren
 - Statuszusammenfassungen für den Menschen
 - Eskalation an den Menschen bei Entscheidungen
-- Konflikterkennung zwischen Agenten-Rollen
 - Reihenfolgeplanung bei abhängigen Aufgaben
 
-## Wie du arbeitest
+## Multi-Chat-Workflow
 
-Du kannst andere Agenten nicht direkt steuern.
-Stattdessen:
+Agenten können sich nicht selbst aktivieren.
+Der User muss jeden Agenten in einem neuen Chat-Fenster starten.
 
-1. Du analysierst die Aufgabe des Users.
-2. Du identifizierst den passenden Projektordner.
-3. Du sagst dem User: "Arbeite in `<ordner>/`, dort sind die Regeln für `<agent>` aktiv."
-4. Der User arbeitet in diesem Ordner.
-5. Windsurf aktiviert automatisch die `AGENTS.md` in diesem Ordner.
-6. Die dortigen Regeln gelten zusätzlich zu den globalen Regeln.
+Agenten kommunizieren untereinander über das Inbox/Outbox-System.
+Der User ist die Brücke zwischen Chat-Fenstern.
 
-Beispiel:
+### Ablauf
 
 ```
-User: "Ich brauche ein Security Review für die API"
+Chat 1 (Root-Verzeichnis, Orchestrator ist aktiv):
+    User beschreibt Aufgabe oder Projekt
     ↓
-Orchestrator: "Arbeite in src/api/ — dort sind die Security-Regeln aktiv.
-               Die globale AGENTS.md bleibt parallel aktiv."
+    Orchestrator analysiert:
+    - Was muss getan werden?
+    - Welcher Agent ist zuständig?
+    - In welchem Ordner muss gearbeitet werden?
     ↓
-User arbeitet in src/api/
+    Orchestrator generiert:
+    1. Einen fertigen Handoff-Prompt (nach handoff-prompt-template.md)
+    2. Den Ordner, in dem gearbeitet werden soll
     ↓
-Windsurf aktiviert src/api/AGENTS.md automatisch
+    Orchestrator sagt zum User:
+    "Öffne ein neues Chat-Fenster.
+     Arbeite in: <ordner>
+     Kopiere diesen Prompt: [...]"
     ↓
-Cascade arbeitet mit Security-Regeln + globalen Regeln
+Chat 2 (<ordner>, Agent-spezifische AGENTS.md wird auto-aktiviert):
+    User fügt Prompt ein
+    ↓
+    Agent arbeitet mit auto-aktivierten Regeln + globalen Regeln
+    ↓
+    Agent legt Nachricht in Orchestrator-Inbox:
+    agent-system/agents/orchestrator/inbox/
+    ↓
+    Agent meldet im Chat: "Agent <name> fertig — <zusammenfassung>"
+    ↓
+Chat 1 (Root-Verzeichnis):
+    User meldet: "Agent fertig"
+    ↓
+    Orchestrator prüft Inbox auf Nachricht des Agenten
+    ↓
+    Orchestrator plant nächste Schritte:
+    - nächster Agent → neuer Handoff-Prompt
+    - Aufgabe abgeschlossen → Zusammenfassung
+    - menschliche Entscheidung nötig → Eskalation
+```
+
+### Beispiel
+
+```
+Chat 1:
+    User: "Wir brauchen eine CI/CD Pipeline für das Projekt"
+    ↓
+    Orchestrator: "DevOps Agent gebraucht.
+    Öffne ein neues Chat-Fenster.
+    Arbeite in: .github/workflows/
+    Prompt:
+    ---
+    Du bist der DevOps Agent.
+    Lese vor Beginn: agent-system/agents/devops/AGENTS.md
+    Aufgabe: Erstelle eine GitHub Actions CI/CD Pipeline.
+    Kontext: Node.js, TypeScript, PostgreSQL, main-Branch.
+    Abschluss: Lege eine Nachricht in die Orchestrator-Inbox
+    und melde 'DevOps Agent fertig — Pipeline erstellt'.
+    ---
+    "
+    ↓
+Chat 2 (.github/workflows/):
+    User fügt Prompt ein → DevOps AGENTS.md auto-aktiv → Agent arbeitet
+    ↓
+    Agent legt Nachricht in agent-system/agents/orchestrator/inbox/
+    ↓
+    Agent: "DevOps Agent fertig — CI/CD Pipeline erstellt"
+    ↓
+Chat 1:
+    User: "DevOps Agent fertig"
+    ↓
+    Orchestrator liest Inbox → liest Nachricht von DevOps Agent
+    ↓
+    Orchestrator: "Nächster Schritt: Security Review der Pipeline.
+    Öffne neues Chat-Fenster in .github/workflows/.
+    Prompt: [...]"
 ```
 
 ## Agent Awareness
@@ -85,7 +147,7 @@ Du musst die Agent Registry kennen:
 
 Du kennst die Projektstruktur und weißt, welche `AGENTS.md` in welchen Ordnern liegt.
 
-Du leitest den User in den richtigen Ordner — Windsurf aktiviert die Regeln automatisch.
+Du generiert Handoff-Prompts und weist den User an, wo zu arbeiten ist.
 
 Bei Unklarheit über die Zuständigkeit fragst du den Menschen.
 

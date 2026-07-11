@@ -96,9 +96,13 @@ Projekt-Root/
 Der Orchestrator ist im Root `AGENTS.md` immer aktiv. Er:
 
 - analysiert eingehende Aufgaben
-- identifiziert, in welchem Projektordner gearbeitet werden muss
-- weist den User an, in dem entsprechenden Ordner zu arbeiten
-- die dortige `AGENTS.md` wird von Windsurf automatisch aktiviert
+- identifiziert, welcher Agent und welcher Ordner gebraucht wird
+- generiert fertige Handoff-Prompts (nach `agent-system/handoff-prompt-template.md`)
+- weist den User an: neues Chat-Fenster öffnen, Ordner mitgeben, Prompt einfügen
+- prüft Inbox auf Nachrichten von fertiggestellten Agenten
+- plant nächste Schritte
+
+Der Orchestrator steuert keine Agenten direkt. Der User aktiviert Agenten durch Öffnen neuer Chat-Fenster. Agenten kommunizieren untereinander über das Inbox/Outbox-System.
 
 Bei Unklarheit über die Zuständigkeit fragt der aktive Agent den Menschen.
 
