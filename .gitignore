@@ -21,5 +21,8 @@ agent-system/agents/*/archive/*.md
 !agent-system/agents/*/outbox/.gitkeep
 !agent-system/agents/*/archive/.gitkeep
 
+# Framework source marker (project-specific, not in source framework)
+.framework-source.md
+
 # Backup files
 *.bak-*

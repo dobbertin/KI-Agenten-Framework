@@ -270,6 +270,29 @@ Mailbox:
 
 `agent-system/agents/github/inbox/` 
 
+---
+
+### Onboarding Agent
+
+Primary role:
+
+- Framework in neue Projekte kopieren (Greenfield)
+- Framework in bestehende Projekte integrieren (Brownfield)
+- Projekt-spezifische Anpassungen (Pfade, Namen, Git-Remote)
+- `.framework-source.md` als Marker anlegen
+- `99_FrameworkVerbesserungen/` als standardisierten Ablageort erstellen
+- Sync-Verbindung zum Quell-Framework dokumentieren
+
+Use when:
+
+- a new project should use the framework
+- an existing project should be integrated with the framework
+- framework sync setup is needed
+
+Mailbox:
+
+`agent-system/agents/onboarding/inbox/` 
+
 ## Rule
 
 If another agent is better suited for a task, create a message for that agent.

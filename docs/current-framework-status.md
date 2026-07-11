@@ -63,6 +63,7 @@ Andere Agenten senden KnowledgeIngestRequests.
 Alle Agenten mit AGENTS.md definiert:
 
 - Orchestrator Agent
+- Onboarding Agent
 - Architect Agent
 - KI-Governance Agent
 - Knowledge Agent
@@ -152,3 +153,25 @@ KnowledgeIngestRequests aus Agentenkommunikation erzeugen Raw-Source-Snapshots.
 - Skill-Set später um Fachskills erweitern
 - Framework auf Zielprojekte anwenden (z.B. Open Workspace Stack)
 - Masterprompt für Greenfield- und Bestandsprojekte erstellen
+
+## Framework-Onboarding und Sync
+
+Das Framework unterstützt zwei Onboarding-Modi:
+
+- Greenfield: `docs/onboarding-greenfield.md`
+- Brownfield: `docs/onboarding-brownfield.md`
+
+Sync-Mechanismus: `docs/framework-sync.md`
+
+Standardisierter Ablageort in Projekten: `99_FrameworkVerbesserungen/`
+
+Marker-Datei: `.framework-source.md` (Template: `docs/framework-source-template.md`)
+
+Workflows:
+
+- `/project-onboarding`
+- `/framework-sync-back`
+
+Der Onboarding Agent ist für das Setup zuständig.
+
+Der Orchestrator im Quell-Framework ist der zentrale Knotenpunkt für Sync.

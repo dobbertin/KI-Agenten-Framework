@@ -156,6 +156,35 @@ Verbotene aktive Wiki-Ordner im IDE-Root:
 - `domain-wiki`
 - `agent-knowledge-wiki`
 
+## Framework-Onboarding und Sync
+
+Dieses Repository ist das Quell-Framework.
+
+Für die Nutzung in Projekten gilt:
+
+- das Framework wird in ein Projekt kopiert (Greenfield oder Brownfield)
+- das Projekt-Framework wird projekt-spezifisch angepasst (Pfade, Namen, Git-Remote)
+- jede Projekt-Kopie erhält eine `.framework-source.md` als Marker
+- jeder Projekt-Kopie erhält einen standardisierten Ablageort `99_FrameworkVerbesserungen/`
+- Verbesserungen aus Projekten fließen über Governance Change Requests zurück ins Quell-Framework
+- Updates aus dem Quell-Framework können an Projekte verteilt werden
+- jeder Sync-Vorgang erfordert menschliche Freigabe
+
+Dokumentation:
+
+- `docs/onboarding-greenfield.md`
+- `docs/onboarding-brownfield.md`
+- `docs/framework-sync.md`
+
+Workflows:
+
+- `/project-onboarding`
+- `/framework-sync-back`
+
+Der Onboarding Agent ist für das Setup zuständig.
+
+Der Orchestrator im Quell-Framework ist der zentrale Knotenpunkt für Sync.
+
 ## Windsurf Workflows
 
 Ausführbare Windsurf Workflows liegen unter:
@@ -176,6 +205,8 @@ Wichtige Workflows:
 - `/wiki-ingest`
 - `/wiki-query`
 - `/wiki-lint`
+- `/project-onboarding`
+- `/framework-sync-back`
 
 ## Abschlussregel
 
