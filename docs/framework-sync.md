@@ -78,10 +78,17 @@ Agent im Projekt erkennt Verbesserung
     ↓
 Self-Improvement Check: "Betrifft das das Framework?"
     ↓
-Ja → Eintrag in 99_FrameworkVerbesserungen/ erstellen:
+Klassifizieren: Projekt-Verbesserung oder Framework-Verbesserung?
+    ↓
+Framework-Verbesserung → Ja → Eintrag in 99_FrameworkVerbesserungen/ erstellen:
   - GCR in governance-change-requests/ (bei Regel-/Workflow-Änderung)
   - Insight in insights/ (bei Erkenntnis/Pattern)
   - Eintrag in sync-log.md
+    ↓
+Orchestrator informieren: "Framework-Verbesserung vorgeschlagen: <titel>"
+  → Orchestrator informiert Mensch: "Es gibt einen Verbesserungsvorschlag"
+    ↓
+GCR direkt an Governance Agent (parallel zur Orchestrator-Notiz)
     ↓
 Governance Agent im Projekt reviewed: projekt-lokal relevant oder quell-framework-relevant?
     ↓
@@ -101,6 +108,8 @@ sync-log.md in beiden Frameworks aktualisieren
     ↓
 Governance Agent informiert Orchestrator über durchgeführten Sync (zur Dokumentation)
 ```
+
+**Projekt-Verbesserung** (nicht framework-relevant): lokal im Projekt behandeln, kein Sync, kein Eintrag in `99_FrameworkVerbesserungen/`.
 
 ### Was sync-fähig ist
 

@@ -35,7 +35,9 @@ Wenn ein Agent erkennt dass ein anderer Agent handeln muss (Review, Knowledge In
 
 ### Ausnahme: Governance-Kommunikation
 
-Self-Improvement-Vorschläge (GCRs, AgentImprovementRequests, GovernanceReviewRequests) gehen **direkt an die Governance Agent Inbox** — nicht über den Orchestrator. Grund: Self-Improvement ist ein Governance-Prozess, keine operative Aufgabe. Der Orchestrator-as-Hub gilt für Task-Koordination, nicht für Rule-Changes.
+Self-Improvement-Vorschläge (GCRs, AgentImprovementRequests, GovernanceReviewRequests) gehen **direkt an die Governance Agent Inbox** — nicht über den Orchestrator. Grund: Self-Improvement ist ein Governance-Prozess, keine operative Aufgabe.
+
+**Aber**: Der Agent sendet eine kurze Notiz an die Orchestrator-Inbox damit der Orchestrator den Menschen informieren kann: "Framework-Verbesserung vorgeschlagen: <titel>. GCR an Governance Agent gesendet." Der Orchestrator routet nicht — er informiert nur den Menschen.
 
 Details: `agent-system/self-improvement-policy.md`.
 

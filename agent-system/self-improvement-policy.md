@@ -34,20 +34,34 @@ If yes, the agent must document the finding.
 
 ## Required Action
 
-If an improvement affects rules, workflows, `AGENTS.md`, approval policy, preflight, or agent behavior, create a Governance Change Request using:
+If an improvement affects rules, workflows, `AGENTS.md`, approval policy, preflight, or agent behavior, the agent must:
 
-`agent-system/governance-change-request-template.md` 
+1. **Klassifizieren**: Projekt-Verbesserung oder Framework-Verbesserung?
+2. **GCR erstellen** using `agent-system/governance-change-request-template.md`
+3. **Orchestrator informieren** (damit er dem Menschen Bescheid geben kann)
+4. **GCR an Governance Agent** senden (zur Review)
 
-The Governance Change Request must include:
+### Klassifizierung: Projekt vs Framework
 
-- observed problem
-- affected agent or workflow
-- proposed improvement
-- reason
-- risk if changed
-- risk if not changed
-- whether the rule should be global, agent-specific, or workflow-specific
-- required human decision
+| Kriterium | Projekt-Verbesserung | Framework-Verbesserung |
+|---|---|---|
+| Trifft nur dieses Projekt zu? | ✅ | ❌ |
+| Sind projektspezifische Pfade/Abhängigkeiten betroffen? | ✅ | ❌ |
+| Wäre die Verbesserung in anderen Projekten auch nützlich? | ❌ | ✅ |
+| Sind Policies, Workflows, Skills oder AGENTS.md-Struktur betroffen? | ❌ | ✅ |
+| Ist der Self-Improvement-Check "reusable learning for future projects" zutreffend? | ❌ | ✅ |
+
+Bei Framework-Verbesserungen: GCR in `99_FrameworkVerbesserungen/governance-change-requests/` ablegen (im Projekt-Modus).
+
+Bei Projekt-Verbesserungen: lokal im Projekt behandeln, kein Sync nötig.
+
+Bei Unklarheit: als Framework-Verbesserung einstufen — der Governance Agent kann herabstufen.
+
+### Orchestrator-Informationspflicht
+
+Der Agent sendet eine kurze Notiz an die Orchestrator-Inbox: "Framework-Verbesserung vorgeschlagen: <kurz-titel>. GCR an Governance Agent gesendet." Der Orchestrator informiert den Menschen: "Es gibt einen Verbesserungsvorschlag für das Framework. Der Governance Agent prüft ihn."
+
+Der Orchestrator routet nicht — er informiert nur den Menschen. Der GCR geht direkt an den Governance Agent.
 
 ## Knowledge Routing
 
@@ -66,11 +80,14 @@ Typical routing:
 
 The KI-Governance Agent reviews Governance Change Requests.
 
-Self-Improvement-Vorschläge aller Agenten gehen **direkt an die Governance Agent Inbox** — nicht über den Orchestrator. Self-Improvement ist ein Governance-Prozess, keine operative Aufgabe. Der Orchestrator-as-Hub gilt für Task-Koordination, nicht für Rule-Changes.
+Self-Improvement-Vorschläge aller Agenten gehen **direkt an die Governance Agent Inbox** — nicht über den Orchestrator. Der Orchestrator wird **zusätzlich informiert** damit er dem Menschen Bescheid geben kann, aber er routet nicht.
 
 `agent-system/agents/governance/inbox/`
 
-Der KI-Governance Agent bewertet, ob der Vorschlag agentenspezifisch, workflow-spezifisch, global oder Root-AGENTS.md-relevant ist.
+Der KI-Governance Agent bewertet, ob der Vorschlag:
+- **projekt-spezifisch** ist (nur lokal behandeln)
+- **framework-relevant** ist (Sync ins Quell-Framework nötig)
+- agentenspezifisch, workflow-spezifisch, global oder Root-AGENTS.md-relevant ist
 
 The human remains the final decision authority.
 
