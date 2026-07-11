@@ -47,7 +47,7 @@ Die Datei ist Runtime-Zustand und wird nicht committed (über `.gitignore` ausge
 - <entscheidung>: <kontext>, wer entscheidet, Status
 
 ## Decision Log
-- [YYYY-MM-DD] <entscheidung>: <was wurde entschieden und warum>
+- [YYYY-MM-DD] <entscheidung>: <was wurde entschieden und warum> | Quelle: <URL/Datei/Wiki/Message-ID>
 
 ## Warnings & Gotchas
 - <fallstricke, rate limits, bekannte probleme>
@@ -67,7 +67,7 @@ Jede Status-Aktualisierung muss diese fünf Schichten enthalten (best practice a
 
 1. **State Snapshot** — aktueller Stand der Teilschritte (Tabelle)
 2. **Narrative Context** — 3-5 Sätze warum der State so aussieht
-3. **Decision Log** — was wurde entschieden/aufgeschoben und warum
+3. **Decision Log** — was wurde entschieden/aufgeschoben und warum, **mit Quellenangabe** (URL, Datei, Wiki-Seite, Agent-Nachricht-ID)
 4. **Priority Queue** — was die nächste Session zuerst tun soll
 5. **Warnings & Gotchas** — institutionelles Wissen über Fallstricke
 
@@ -75,9 +75,10 @@ Jede Status-Aktualisierung muss diese fünf Schichten enthalten (best practice a
 
 Alle Agenten müssen nach Aufgabenabschluss:
 
-1. **Inbox-Nachricht an Orchestrator** — was wurde getan, was ist offen, was ist blockiert
+1. **Inbox-Nachricht an Orchestrator** — was wurde getan, was ist offen, was ist blockiert, **welche Quellen wurden genutzt**
 2. **Status-Update-Vorschlag** — kurze Zusammenfassung für `session-status.md` in der Inbox-Nachricht
 3. **Offene Entscheidungen** — explizit markieren wenn menschliche Freigabe nötig ist
+4. **Quellen** — externe Recherche (URL), Wiki-Seiten, Dateien, andere Agent-Nachrichten (Message-ID) als Referenz angeben
 
 Der Orchestrator aggregiert die Inbox-Nachrichten und aktualisiert `session-status.md`.
 
