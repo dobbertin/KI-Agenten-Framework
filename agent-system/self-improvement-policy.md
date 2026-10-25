@@ -157,6 +157,26 @@ The human remains the final decision authority.
 
 Only after approval may rules, workflows, or `AGENTS.md` files be changed.
 
+## Definition: Vorbereitung vs. Umsetzung
+
+**Vorbereitung** (vor Freigabe erlaubt):
+- GCR-Dokument erstellen
+- Vorschlag ausarbeiten (Problem, Lösung, Begründung, Risiken)
+- Betroffene Dateien/Agenten identifizieren
+- Risiken bewerten
+- Empfehlung formulieren
+
+**Umsetzung** (nur nach menschlicher Freigabe erlaubt):
+- Dateien erstellen oder ändern
+- AGENTS.md-Dateien erstellen oder ändern
+- Registry aktualisieren
+- Workflows ändern
+- Policies ändern
+- Mailbox-Ordner anlegen
+- Jegliche Schreibaktion, die den Projektzustand verändert
+
+**Regel**: Wenn im GCR "Human Approval Required: Yes" und "Status: Proposed" steht, ist nur Vorbereitung erlaubt. Umsetzung erfordert "Status: Accepted" durch menschliche Freigabe.
+
 ## Feedback-Loop
 
 Nach Bewertung eines GCRs informiert der Governance Agent den ursprünglichen Agenten über die Entscheidung (angenommen / abgelehnt / verschoben). Dies geht über die Orchestrator-Inbox (operativ) oder direkt an die Agent-Inbox (im Quell-Framework). So erfährt der Agent, ob sein Vorschlag wirksam wurde.
