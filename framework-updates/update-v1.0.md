@@ -1,6 +1,6 @@
 # Framework-Update v1.0
 
-- Quell-Stand: Working Tree `D:\Arbeit\KI-Agenten-Framework`, 2026-10-25 (GCR-002–006-Umsetzungswelle, Commit ausstehend — Hash nach Commit nachtragen)
+- Quell-Stand: Commit `79800c5` `D:\Arbeit\KI-Agenten-Framework`, 2026-10-25 (GCR-002–006-Umsetzungswelle)
 - Ziel-Version: v1.0 (erstes versioniertes Paket — Baseline für künftige Sprünge)
 - Erzeugt: 2026-10-25 durch Orchestrator (Owner-Rolle: Update Agent)
 - GCR-Referenzen: GCR-2026-10-25-002, -003, -004, -005, -006 + T-SYNC-001-Pakete A–F (bereits committed)
