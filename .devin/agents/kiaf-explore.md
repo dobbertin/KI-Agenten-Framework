@@ -1,6 +1,7 @@
 ---
 name: kiaf-explore
 description: Recherche-Subagent des KI-Agenten-Frameworks — codebase/policy exploration mit eigener Mailbox (schreibt TaskResult in outbox + Orchestrator-Inbox)
+model: swe-2
 allowed-tools:
   - read
   - grep

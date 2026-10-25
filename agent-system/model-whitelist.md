@@ -25,7 +25,7 @@ Hinweis: Custom Subagents ohne `model:`-Pin laufen auf dem router-gewählten Def
 
 | Modell | Freigegeben von | Datum | Zweck | Status |
 |---|---|---|---|---|
-| — (leer) | | | | |
+| `swe-2` (SWE-2 High) | Mensch | 2026-10-25 | `model:`-Pin für kiaf-explore — Determinismus statt Router-Varianz + belastbare Kostenmessung (M-4c); Hauptmodell, aktuell kostenlos | aktiv |
 
 ## Vorgeschlagene Modelle
 
@@ -36,3 +36,4 @@ Hinweis: Custom Subagents ohne `model:`-Pin laufen auf dem router-gewählten Def
 ## Änderungshistorie
 
 - 2026-10-25: Datei angelegt (Mensch-Anweisung: Whitelist-Regime + Kosteneffizenz-Prinzip); Default = SWE-2 High
+- 2026-10-25: `swe-2` freigegeben (Mensch-Entscheid: Pin gewünscht); `model: swe-2` in kiaf-explore-Profil gesetzt (`.agents/` + `.devin/` Kopie). Hinweis: `swe-2` = Familien-Short-Name, löst auf aktuelles SWE-2 auf; "High" = Reasoning-Level, nicht pinnbar via `model:`.
