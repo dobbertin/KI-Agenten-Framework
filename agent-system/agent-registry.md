@@ -293,6 +293,27 @@ Mailbox:
 
 `agent-system/agents/onboarding/inbox/` 
 
+---
+
+### License Agent
+
+Primary role:
+
+- Lizenz-Compliance-Prüfung für kommerziellen Vertrieb
+- Lizenz-Audit aller Stack-Komponenten
+- Copyleft-Risiken, Attribution-Pflichten, Lizenz-Kompatibilität
+- Empfehlungen für Paket-/Editionen-Modelle
+
+Use when:
+
+- kommerzieller Vertrieb oder Paketierung geplant
+- Lizenz-Konformität von Komponenten unklar
+- Copyleft-/Attribution-Fragen auftreten
+
+Mailbox:
+
+`agent-system/agents/license/inbox/` 
+
 ## Rule
 
 If another agent is better suited for a task, create a message for that agent.

@@ -40,6 +40,7 @@ Du verantwortest:
 - Datenmodell-Entwürfe vorbereiten
 - technische Risiken identifizieren
 - Abhängigkeiten analysieren
+- **ADR-Recherche**: für strukturierte Recherche den Skill `architect-research` nutzen (`.windsurf/skills/architect-research/`)
 - **Projekt-Struktur prüfen** nach `agent-system/project-structure-policy.md` — Monolithen identifizieren, Trennung empfehlen
 
 ## Boundaries

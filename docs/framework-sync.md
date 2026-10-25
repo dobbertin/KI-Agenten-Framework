@@ -127,7 +127,7 @@ sync-log.md aktualisieren
 - Skill-Verbesserungen
 - AGENTS.md-Strukturverbesserungen
 - Preflight/Completion-Checklisten-Verbesserungen
-- wiederverwendbare Patterns
+- wiederverwendbare Patterns und Vorlagen (z.B. `agent-system/server-operations-policy-template.md` für Projekte mit Server-/Deploy-Phase)
 
 ### Was nicht sync-fähig ist
 
@@ -179,6 +179,7 @@ Der Governance Agent besitzt den gesamten Sync-back-Prozess (Projekt → Quelle)
 - er informiert den Orchestrator nach durchgeführtem Sync (zur Dokumentation)
 - er aktualisiert `sync-log.md` im Quell-Framework
 - er bereitet einen vorgeschlagenen `sync-log.md`-Eintrag für das Projekt vor (ohne das Projekt direkt zu ändern)
+- GCR-Ablage-Regel beachten: GCR-Dokumente in `agent-system/governance-change-requests/`, Framework-Beobachtungen in `99_FrameworkVerbesserungen/framework-observations/` (Details: `agent-system/governance-change-requests/README.md`)
 
 ### Orchestrator (Projekt-Übersicht)
 
