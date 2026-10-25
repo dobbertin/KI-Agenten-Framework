@@ -314,6 +314,26 @@ Mailbox:
 
 `agent-system/agents/license/inbox/` 
 
+---
+
+### kiaf-explore (PoC-Subagent, T-POC-001)
+
+Primary role:
+
+- Devin Custom Subagent (Profil `.agents/agents/kiaf-explore.md`)
+- read-only Recherche-Worker, vom Orchestrator per `run_subagent` delegiert
+- eigene Mailbox — schreibt TaskResult selbst (outbox + Orchestrator-Inbox)
+- PoC-Scope: GCR-2026-10-25-001 (Accepted adapt), Design `docs/poc-subagent-orchestrierung-design.md`
+
+Use when:
+
+- risikoarme Recherche-/Konsistenzprüfungs-Tasks an Subagent delegiert werden (PoC)
+- nur vom Orchestrator spawnbar — Orchestrator-as-Hub
+
+Mailbox:
+
+`agent-system/agents/kiaf-explore/inbox/` 
+
 ## Rule
 
 If another agent is better suited for a task, create a message for that agent.

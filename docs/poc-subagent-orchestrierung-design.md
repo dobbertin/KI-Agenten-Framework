@@ -27,7 +27,16 @@ Datei: `.agents/agents/kiaf-explore.md`
 | `max-nesting` | nicht gesetzt | M-3: keine Subagent-Nests |
 | System-Prompt | Identifikation `[kiaf-explore]`, Deutsch, read-only-Grenzen, TaskResult-Entwurf-Format, Open-Questions-Pflicht | M-4e: Framework-Konventionen eingebettet |
 
-## Parallel-Limit (M-3)
+## Modell-Whitelist-Regime (Mensch-Anweisung 2026-10-25)
+
+Neue Governance-Datei: `agent-system/model-whitelist.md`.
+
+- Agenten starten immer mit dem **Default-Modell** — `model:`-Pins im Profil sind erst nach Whitelist-Freigabe erlaubt (Pin im Profil vorerst entfernt).
+- Orchestrator schlägt Modelle **mit Begründung** vor → Mensch entscheidet → Orchestrator trägt freigegebene Modelle in die Whitelist ein und darf sie nutzen.
+- Auswahlprinzip: **Kosteneffizenz** immer beachten (Mensch-Anweisung).
+- **Default = SWE-2 High** (Mensch-Entscheid 2026-10-25: aktuell kostenlos, Hauptmodell). Erster Orchestrator-Vorschlag `swe-1-6-fast` rejected — Whitelist bleibt leer; Profile laufen ohne Pin.
+
+**Modell-Verifikation Phase 1:** `subagent_explore` lief auf dem router-gewählten Default-Subagent-Modell — Devin zeigt das konkrete Modell nicht an (dokumentierte Limitation; Begründung für M-4c-Pin).
 
 Jeder `run_subagent`-Spawn zählt als Agent zum Parallel-Limit (Default: 3). Der Orchestrator protokolliert aktive Subagenten im session-status.md unter "Aktive Agenten".
 
@@ -57,9 +66,18 @@ Ersatz für das entfallende Fenster-Öffnen-Gate. Vor jedem Spawn:
 
 Ein bewusster Negativtest: derselbe `kiaf-explore`-Task (oder Mini-Variante) als **Background-Subagent**. Da `read`/`grep`/`glob` in der Session nicht vorab freigegeben wurden, erwartetes Verhalten laut Devin-Doku: auto-deny der Tool-Calls. Zu dokumentieren: Scheitert der Subagent sauber? Wird der Denial-Grund verständlich gemeldet? Lässt er sich im Foreground resumen?
 
-### Phase 3 (außerhalb dieses GCR)
+### Phase 3 — Direkter Mailbox-Schreibtest (per Mensch-Anweisung freigegeben)
 
-Direkter Mailbox-Schreibtest mit write-fähigem Profil — **erfordert eigenen GCR** (M-2, M-5b).
+**Mensch-Anweisung 2026-10-25:** Subagenten schreiben Mailbox-Nachrichten **selbst** — die orchestrierte Ablage (M-5a) gilt nur für Built-in-Profile ohne Schreibrecht. Jeder gespawnte Framework-Agent bekommt einen eigenen Ordner `agent-system/agents/<name>/` mit `inbox/`, `outbox/`, `archive/` + `AGENTS.md` wie das Framework vorsieht, und hält sich an die Message-Regeln (Zwei-Kopien-Modell, message-template).
+
+Umgesetzte Änderungen:
+
+- `agent-system/agents/kiaf-explore/` angelegt (inbox/outbox/archive/.gitkeep + AGENTS.md)
+- Profil `kiaf-explore`: `allowed-tools` um `write` erweitert — **Write-Disziplin pfad-basiert im System-Prompt** (nur `kiaf-explore/outbox` + `orchestrator/inbox`), da `allowed-tools` tool-granular ist (F-7 bekannt)
+- Registry-Eintrag als PoC-Subagent (18. Agent)
+- TaskAssignment kann künftig optional per Inbox-Nachricht zugestellt werden; Primärauftrag bleibt der Spawn-Prompt
+
+**Governance-Einordnung:** M-5b erforderte „gesondert freigegebenes Profil" — die Mensch-Anweisung ist diese Freigabe. Dokumentiert hier + session-status; im Ergebnisbericht als Mensch-Amendment geführt.
 
 ## Erweiterte Testkriterien (M-4, ergänzt GCR-Testkriterien)
 
