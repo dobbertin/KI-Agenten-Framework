@@ -54,6 +54,18 @@ Conventional Commits: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`
 
 Standard-Branch: `main`. Arbeitsmodell: lokal vorbereiten → Mensch prüft Dateiliste → Mensch freigt Commit → Mensch freigt Push → GitHub Agent unterstützt bei Issue/PR/Release.
 
+### Parallele Agenten
+
+Bei parallelen Agentenarbeiten gilt: **pro Task ein Feature-Branch**.
+
+- Branch-Naming: `feat/T-NNN-<short-topic>`, `fix/T-NNN-<short-topic>`, `docs/T-NNN-<short-topic>`
+- Jeder Agent arbeitet auf seinem Feature-Branch
+- Merge nur nach Code Review und menschlicher Freigabe
+- Bei Konflikt: GitHub Agent unterstützt bei Rebase/Merge-Resolution
+- `main` bleibt stabil — parallele Agenten stören sich nicht gegenseitig
+
+Der Orchestrator koordiniert welche Agenten parallel arbeiten und welche Branches betroffen sind.
+
 ## GitHub-Setup-Empfehlung
 
 Privates Repository, initialer Push nur nach Freigabe, keine Secrets/Wiki-Kopien/Archive, klares README, `.gitignore` verifiziert, später Branch Protection/Rulesets.

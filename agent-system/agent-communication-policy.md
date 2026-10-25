@@ -10,7 +10,7 @@ Agent communication is file-based and traceable.
 
 ## Core Rule: Orchestrator-as-Hub
 
-Der Orchestrator ist der **Single Point of Contact** für alle Agenten. Agenten kommunizieren **nicht direkt untereinander**.
+Der Orchestrator ist der **Single Point of Contact** für alle operativen Agenten-Kommunikation. Agenten kommunizieren **nicht direkt untereinander** — mit einer Ausnahme: Governance-Nachrichten (siehe unten).
 
 Wenn ein Agent erkennt dass ein anderer Agent handeln muss (Review, Knowledge Ingest, Security-Prüfung, etc.), legt er eine Nachricht in der **Orchestrator-Inbox** mit einer Empfehlung. Der Orchestrator entscheidet ob und wann der Ziel-Agent aktiviert wird.
 
@@ -29,9 +29,9 @@ Wenn ein Agent erkennt dass ein anderer Agent handeln muss (Review, Knowledge In
 
 ### Was Agenten nicht dürfen
 
-- Direkt Nachrichten in Inbox eines anderen Agenten legen
+- Direkt Nachrichten in Inbox eines anderen Agenten legen (Ausnahme: Governance Agent)
 - Andere Agenten direkt per Handoff-Prompt aktivieren
-- Den Orchestrator umgehen
+- Den Orchestrator umgehen (Ausnahme: Governance-Kommunikation, siehe unten)
 
 ### Ausnahme: Governance-Kommunikation
 
@@ -110,11 +110,13 @@ Every message must include:
 - source agent
 - target agent
 - created date/time
+- **task ID** (vergeben vom Orchestrator bei Handoff, verbindet alle Nachrichten eines Tasks)
 - context
 - requested action
 - expected output
 - priority
 - related files
+- **affected files** (Dateien die der Agent voraussichtlich ändert — für Konfliktprüfung bei parallelen Agenten)
 - knowledge routing target if applicable
 - approval requirement
 - open questions
@@ -198,9 +200,48 @@ Versioniert werden nur die `.gitkeep`-Dateien der Mailbox-Ordner.
 
 In echten Projekt-Repositories kann projektspezifisch entschieden werden, ob Nachrichten versioniert werden sollen.
 
+## Task-Lifecycle
+
+Jeder Task durchläuft einen definierten Lifecycle. Der Orchestrator vergibt die Task ID und trackt den Status im `session-status.md`.
+
+| Status | Bedeutung |
+|---|---|
+| `pending` | Task erkannt, noch nicht zugewiesen |
+| `assigned` | Handoff-Prompt generiert, wartet auf Agent-Start |
+| `in-progress` | Agent arbeitet am Task |
+| `done` | Task abgeschlossen, Akzeptanzkriterien erfüllt |
+| `blocked` | Task blockiert — Freigabe, Entscheidung oder Klärung nötig |
+| `cancelled` | Task abgebrochen — nicht mehr relevant oder superseded |
+
+Übergänge:
+
+- `pending → assigned`: Orchestrator generiert Handoff-Prompt
+- `assigned → in-progress`: Agent bestätigt Start (siehe Handoff-Prompt-Template)
+- `in-progress → done`: Agent meldet Fertig, Akzeptanzkriterien erfüllt
+- `in-progress → blocked`: Agent meldet Blockade
+- `any → cancelled`: Orchestrator oder Mensch bricht ab
+
+## Duplikate-Regel
+
+Message IDs sind eindeutig. Wenn dieselbe Message ID zweimal in der Inbox liegt, wird das Duplikat erkannt und direkt nach `archive/` verschoben ohne Verarbeitung.
+
+## Retry- und Recovery-Verfahren
+
+Wenn ein Agent fehlschlägt (falscher Output, Abbruch, Fehler):
+
+- **Versuch 1** = Erstversuch (der ursprüngliche Handoff)
+- **Versuch 2 = max. 1 Retry**: Orchestrator generiert neuen Handoff-Prompt mit Hinweis auf den Fehler und ggf. zusätzlichen Kontext
+- **Nach 2 Gesamtversuchen**: Mensch informieren — Task als `blocked` markieren
+
+Der Orchestrator dokumentiert jeden Versuch im `session-status.md` mit Fehlerursache und Versuchs-Nummer.
+
+Ein Retry ist **nicht** zulässig bei:
+- fehlender menschlicher Freigabe (→ stattdessen Freigabe einholen)
+- grundlegendem Missverständnis der Aufgabe (→ Task `cancelled`, neuen Task erstellen)
+
 ## Delivery Model
 
-Alle Nachrichten laufen über den Orchestrator. Der Flow ist:
+Alle operativen Nachrichten laufen über den Orchestrator. Governance-Nachrichten dürfen direkt an den Governance Agent gehen (siehe Abschnitt Ausnahme: Governance-Kommunikation). Der Flow für operative Nachrichten ist:
 
 1. **Agent → Orchestrator**: Agent schreibt Nachricht in eigene Outbox + Kopie in Orchestrator-Inbox.
 2. **Orchestrator verarbeitet**: liest Inbox, entscheidet über Routing, erstellt Handoff-Prompt für User.
@@ -217,6 +258,6 @@ Kein `done/`-Ordner.
 
 If another agent needs to act, write a message.
 
-Für die operative Umsetzung nutze den Skill `@agent-message-routing`.
+Für die operative Umsetzung nutze den Skill `agent-message-routing` über die in der aktiven Plattform unterstützte Aufrufsyntax (Windsurf/Cascade: `@agent-message-routing`, Devin: `/agent-message-routing` oder Skill-Auswahl).
 
 Dieser Skill unterstützt Source-Outbox, Target-Inbox, Message ID, Inbox-Verarbeitung, Archive und Backfill.

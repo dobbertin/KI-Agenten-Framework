@@ -2,7 +2,7 @@
 
 ## Description
 
-Create a structured message for another agent using `@agent-message-routing`.
+Create a structured message for another agent using the `agent-message-routing` skill (Aufruf je nach Plattform: `@agent-message-routing` oder `/agent-message-routing`).
 
 Invocation:
 
@@ -12,7 +12,7 @@ Invocation:
 
 Use when another agent must act, review, decide, ingest knowledge, resolve a conflict, or continue work.
 
-Use `@agent-message-routing` to ensure correct delivery model and Message ID handling.
+Use the `agent-message-routing` skill (Aufruf je nach Plattform) to ensure correct delivery model and Message ID handling.
 
 ## Steps
 

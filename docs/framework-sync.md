@@ -177,7 +177,8 @@ Der Governance Agent besitzt den gesamten Sync-back-Prozess (Projekt → Quelle)
 - er formuliert Empfehlungen und holt menschliche Freigabe
 - er wendet genehmigte Änderungen im Quell-Framework an
 - er informiert den Orchestrator nach durchgeführtem Sync (zur Dokumentation)
-- er aktualisiert `sync-log.md` in beiden Frameworks
+- er aktualisiert `sync-log.md` im Quell-Framework
+- er bereitet einen vorgeschlagenen `sync-log.md`-Eintrag für das Projekt vor (ohne das Projekt direkt zu ändern)
 
 ### Orchestrator (Projekt-Übersicht)
 

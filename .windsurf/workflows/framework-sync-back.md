@@ -37,13 +37,12 @@ Ask the human:
 
 Check the project's `99_FrameworkVerbesserungen/`:
 
-- `governance-change-requests/` — pending GCRs
-- `insights/` — pending insights
+- `framework-observations/` — documented framework improvements
 - `sync-log.md` — sync history
 
 ### 4. Triage
 
-For each GCR or insight:
+For each framework observation:
 
 - read the content
 - evaluate: is it valid?
@@ -63,37 +62,40 @@ Route to Knowledge Agent if durable learning is identified:
 
 For approved changes:
 
-- update the source framework
+- update the source framework only
 - commit with message referencing the project and sync
 - update `sync-log.md` in the source framework
 
 ### 6. Notify project
 
-Create a message for the project's Orchestrator or relevant agent:
+Prepare a proposed sync-log entry and notification message for the project:
 
 - what was applied
 - what was rejected
 - what needs further discussion
 
+**Do not modify the project directly.** The notification is prepared for the human to transfer manually.
+
 ### 7. Update sync logs
 
-Update `sync-log.md` in both:
+Update `sync-log.md` in the source framework.
 
-- the project's `99_FrameworkVerbesserungen/sync-log.md`
-- the source framework's records
+For the project: prepare a proposed entry only — do not modify the project's `sync-log.md` directly.
 
 ## Completion criteria
 
 Sync-back is complete when:
 
 - all GCRs/insights triaged
-- applicable changes applied after human approval
-- project notified
-- sync logs updated in both directions
+- applicable changes applied to the source framework after human approval
+- project notification prepared (not applied)
+- sync-log updated in the source framework
+- proposed sync-log entry for the project documented
 
 ## Safety
 
 - never apply framework changes without human approval
 - never auto-merge project-specific rules into the source framework
-- never modify the project during sync-back
+- never modify the project during sync-back — only the source framework is edited
+- for the project: only prepare proposed notifications and sync-log entries
 - always preserve project-specific adaptations

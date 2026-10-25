@@ -18,7 +18,7 @@ GitHub:
 
 Letzter Commit:
 
-`2c7f573 feat: orchestrator-as-hub model — QS-triggers, workflow-chains, task-queue, agent communication via orchestrator only`
+`316876a feat: add workspace self-organization rule to all 11 operational agents — reference project-structure-policy, clarify orchestrator provides start folder`
 
 ## Architektur
 
@@ -120,21 +120,31 @@ Aktuell vorhanden:
 - `/governance-check-agent-consistency`
 - `/governance-triage-insight`
 - `/governance-review-agent-improvement`
-- `/governance-check-instruction-budget`
+- `/github-initial-setup-plan`
+- `/github-issue-plan`
+- `/github-pr-prep`
+- `/github-release-prep`
+- `/wiki-routing-review`
+- `/wiki-update-from-decision`
 
 ## Zentrale Skills
 
-Aktuell vorhanden:
+Aktuell vorhanden (plattformneutral, Aufrufsyntax je nach Plattform — siehe `docs/platform-compatibility.md`):
 
-- `@preflight-safety`
-- `@wiki-maintenance`
-- `@governance-review`
-- `@github-hygiene`
-- `@agent-message-routing`
+- `preflight-safety`
+- `wiki-maintenance`
+- `governance-review`
+- `github-hygiene`
+- `agent-message-routing`
+
+Aufruf:
+
+- Windsurf/Cascade: `@skill-name`
+- Devin: `/skill-name` oder Skill-Auswahl
 
 ## AGENTS.md Scoping-Modell
 
-Windsurf aktiviert `AGENTS.md` automatisch basierend auf dem Speicherort:
+Windsurf/Cascade und Devin aktivieren `AGENTS.md` automatisch basierend auf dem Speicherort:
 
 - Root `AGENTS.md`: immer aktiv (global + Orchestrator)
 - `<ordner>/AGENTS.md`: automatisch aktiv bei Arbeit in diesem Ordner
@@ -153,7 +163,7 @@ Bei Projekt-Onboarding kopiert der Onboarding Agent die passenden Agent-Regeln a
 Der Orchestrator ist der **Single Point of Contact** für alle Agenten. Agenten kommunizieren nicht direkt untereinander.
 
 - **Operative Kommunikation** (Tasks, QS-Trigger, Workflow-Chains) → via Orchestrator
-- **Governance-Kommunikation** (GCRs, Self-Improvement) → direkt an Governance Agent (Ausnahme)
+- **Governance-Kommunikation** (GCRs, Self-Improvement) → direkt an Governance Agent (Ausnahme, Orchestrator erhält informative Notiz)
 
 ### QS-Trigger
 
@@ -213,7 +223,7 @@ Verbesserung erkannt?
               Feedback-Loop: Governance Agent informiert ursprünglichen Agenten
 ```
 
-Im Projekt-Modus: GCRs in `99_FrameworkVerbesserungen/governance-change-requests/`, Sync ins Quell-Framework.
+Im Projekt-Modus: Framework-Beobachtungen in `99_FrameworkVerbesserungen/framework-observations/`, menschlicher Transfer ins Quell-Framework nach Projektabschluss.
 
 ## Messaging
 
@@ -270,4 +280,4 @@ Workflows:
 
 Der Onboarding Agent ist für das Setup zuständig.
 
-Der Orchestrator im Quell-Framework ist der zentrale Knotenpunkt für Sync.
+Der Governance Agent besitzt den Sync-Back-Prozess. Der Orchestrator informiert den Menschen über anstehende Framework-Verbesserungen.

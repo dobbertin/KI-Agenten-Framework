@@ -10,6 +10,7 @@ Use this template for agent-to-agent communication.
 
 - Message ID:
 - Conversation ID:
+- Task ID:
 - Message Type:
 - Source Agent:
 - Target Agent:
@@ -36,6 +37,12 @@ Describe the expected result.
 ## Related Files
 
 - 
+
+## Affected Files
+
+Dateien die voraussichtlich geändert werden (für Konfliktprüfung bei parallelen Agenten):
+
+-
 
 ## Knowledge Routing
 

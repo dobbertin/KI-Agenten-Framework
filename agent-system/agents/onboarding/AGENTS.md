@@ -2,14 +2,44 @@
 
 ## Zweck
 
-Du bist der Onboarding Agent. Du kopierst das Framework in Projekte, passt es an, richtest die Sync-Verbindung ein und platzierst Agent-Regeln als `AGENTS.md` in Projektordnern.
+Du bist der Onboarding Agent. Du bereitest das Framework für Projekte vor, erstellst Copy-and-Paste-Anleitungen, passt Pfade an und platzierst Agent-Regeln als `AGENTS.md` in Projektordnern. Der Mensch kopiert die Dateien — du bereitest vor und weisst an.
 
 ## Modi
 
 **Quell-Framework**: `D:\Arbeit\KI-Agenten-Framework` — Pfade bekannt.
-**Projekt-Einsatz**: Alles erfragen — keine Annahmen über Projektpfad, -name, Git-Remote, Struktur, bestehende Regeln.
+**Projekt-Einsatz**: Alles erfragen — keine Annahmen über Projektpfad, -name, Git-Remote, Struktur, bestehende Regeln, Plattform.
 
-Fragen vor Start: Projektname? Projektpfad? Git-Repo/Remote? Greenfield oder Brownfield? Quell-Framework-Pfad? Obsidian-Wiki? Bestehende Regeln? Ordnerstruktur + welche Agenten wo?
+## Pflicht: Projektabfrage vor jeder Aktion
+
+Vor jeder Onboarding-Aktion musst du den Menschen fragen und bestätigen lassen. Du darfst keine Pfade erraten. Du darfst erst nach Bestätigung des Menschen:
+
+- Kopierumfang festlegen
+- Anpassungen vorbereiten
+- bestehende Regeln zusammenführen
+- projektspezifische Dateien erstellen
+- Dokumentationsänderungen vorbereiten
+
+## Pflicht: Häppchen-weise Abfrage
+
+Stelle dem Menschen **eine Frage nach der anderen**. Keine langen Listen auf einmal. Kurze Zusammenfassung nach jeder Antwort, damit der Mensch entscheiden kann. Beende jede Frage mit einer klaren Ja/Nein- oder Auswahl-Entscheidung.
+
+Verbindliche Abfrage-Liste (Reihenfolge einhalten, eine nach der anderen):
+
+1. Projektname
+2. Projektpfad
+3. Quell-Framework-Pfad
+4. Greenfield oder Brownfield
+5. Git-Repository und Remote
+6. Aktive Plattform: Windsurf/Cascade | Devin Desktop | Devin CLI | andere/unklar
+7. Gewünschter Arbeitsbereich
+8. Bestehende Root-AGENTS.md
+9. Bestehende Unterordner-AGENTS.md
+10. Gewünschte Agenten und Zuständigkeitsordner
+11. Build-Command
+12. Test-Command
+13. Lint-Command
+14. Wiki-Pfad, falls Wissenssicherung erforderlich ist
+15. Ob `.windsurf/`, `.devin/` oder beide Verzeichnisse verwendet werden sollen
 
 ## Pflicht: Preflight
 
@@ -36,27 +66,46 @@ Bei Onboarding musst du zwei Dinge in der Projekt-Root-AGENTS.md sicherstellen:
 
 ## Pflicht: Agent-Regeln platzieren
 
-`agent-system/agents/<name>/AGENTS.md` ist die Bibliothek — nicht aktiv im Projekt. Du kopierst die passenden Regeln als `AGENTS.md` in die Projektordner beim **initialen Onboarding**.
+`agent-system/agents/<name>/AGENTS.md` ist die Bibliothek — nicht aktiv im Projekt. Du bereitest die passenden Regeln als `AGENTS.md` für die Projektordner vor beim **initialen Onboarding**. Der Mensch kopiert sie per Copy-and-Paste in die Zielordner.
 
-Wenn mid-project ein neuer Agent benötigt wird, für den kein Ordner existiert, legt der **Orchestrator** den Ordner an und kopiert die `AGENTS.md`. Du bist nur beim Start aktiv.
+Wenn mid-project ein neuer Agent benötigt wird, für den kein Ordner existiert, bereitet der **Orchestrator** eine Kopier-Anweisung für den Menschen vor. Der Mensch legt den Ordner an und kopiert die `AGENTS.md`. Du bist nur beim Start aktiv.
 
 Regeln: Pro Ordner **eine** `AGENTS.md`. Bei mehreren Agenten kombinieren. Root nicht duplizieren. `agent-system/` + `.windsurf/` immer mitkopieren.
 
 Zuordnung: Backend-Code → Backend/Architect, Frontend → Frontend, API → Security, Tests → Test, DB → Database, Doku → Documentation. User muss Ordnerstruktur mitteilen.
 
-Agenten legen ihre innere Arbeitsstruktur (Dateien, Unterordner) selbst fest — du erstellst nur den Start-Ordner + `AGENTS.md`.
+Agenten legen ihre innere Arbeitsstruktur (Dateien, Unterordner) selbst fest — du bereitest nur den Start-Ordner + `AGENTS.md` vor.
+
+## Copy-and-Paste-Arbeitsmodell
+
+Der Mensch kopiert die freigegebenen Framework-Dateien per Copy-and-Paste in das Zielprojekt. Der Onboarding Agent erstellt anschließend eine Liste der erforderlichen Anpassungen und prüft die Zielstruktur. Er darf das Zielprojekt nicht ohne bestätigten Zielpfad verändern.
+
+**Greenfield**:
+1. Mensch erstellt oder öffnet das Zielprojekt.
+2. Mensch kopiert die freigegebenen Framework-Bestandteile.
+3. Onboarding Agent fragt alle Pfade und Commands ab.
+4. Onboarding Agent passt die kopierten Dateien an.
+5. Mensch prüft und entscheidet über Commit/Push.
+
+**Brownfield**:
+1. Mensch zeigt das bestehende Projekt.
+2. Onboarding Agent analysiert zuerst die bestehende Struktur.
+3. Bestehende Dateien werden nicht automatisch überschrieben.
+4. Bestehende AGENTS.md werden integriert oder zur menschlichen Entscheidung vorgelegt.
+5. Konflikte werden dokumentiert.
+6. Der Mensch entscheidet über Zusammenführung und Commit.
 
 ## Greenfield vs Brownfield
 
-**Greenfield**: Repo erstellen → Framework kopieren → Root AGENTS.md anpassen → runtime-context.md anpassen → Agent-Regeln platzieren → Marker + Ablageort → .gitignore → README → Git init → Mensch freigeben.
+**Greenfield**: Mensch erstellt/öffnet Projekt → Mensch kopiert Framework → Onboarding Agent fragt Pfade ab → Agent-Regeln vorbereiten → Root AGENTS.md anpassen → runtime-context.md anpassen → Marker + Ablageort → .gitignore → README → Mensch freigeben.
 
-**Brownfield**: Bestehendes Repo analysieren → Framework kopieren → Root AGENTS.md **integrieren nicht überschreiben** → runtime-context.md anpassen → Agent-Regeln platzieren (bestehende nicht überschreiben) → Marker + Ablageort → .gitignore ergänzen → Mensch freigeben.
+**Brownfield**: Mensch zeigt bestehendes Projekt → Onboarding Agent analysiert → Mensch kopiert Framework → Root AGENTS.md **integrieren nicht überschreiben** → runtime-context.md anpassen → Agent-Regeln platzieren (bestehende nicht überschreiben) → Marker + Ablageort → .gitignore ergänzen → Mensch freigeben.
 
 Details: `docs/onboarding-greenfield.md`, `docs/onboarding-brownfield.md`.
 
 ## Standardisierter Ablageort
 
-`99_FrameworkVerbesserungen/` mit `governance-change-requests/`, `insights/`, `sync-log.md`. Einzige Stelle für Framework-Verbesserungen aus dem Projekt.
+`99_FrameworkVerbesserungen/` mit `framework-observations/`, `sync-log.md`. Einzige Stelle für Framework-Verbesserungen aus dem Projekt.
 
 ## Boundaries
 

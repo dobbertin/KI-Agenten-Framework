@@ -39,9 +39,11 @@ Geeigneter Workflow:
 Vorgehen:
 
 1. Zielagent bestimmen.
-2. In Windsurf den Workflow starten:
+2. In der aktiven Plattform den Workflow manuell starten (sofern die Plattform Workflows unterstützt):
 
 `/agent-process-inbox`
+
+Bei Plattformen ohne Workflow-Unterstützung (z.B. Devin CLI): die Schritte aus dem Workflow als Skill oder manuelle Anleitung ausführen.
 
 3. Aktiven Agenten benennen.
 4. Konkrete Nachricht benennen, falls bekannt.
@@ -116,15 +118,11 @@ Geeignete Workflows:
 Vorgehen:
 
 1. Governance Agent prüfen lassen.
-2. Workflow starten:
-
-`/governance-check-instruction-budget`
-
-3. Prüfen:
+2. Prüfen nach `agent-system/instruction-budget-policy.md`:
    - Zielgrenze überschritten?
    - harte Grenze überschritten?
    - Auslagerung in Policy, Workflow, Skill, docs oder Wiki sinnvoll?
-4. Bei harter Grenze oder Root-Relevanz menschlich entscheiden.
+3. Bei harter Grenze oder Root-Relevanz menschlich entscheiden.
 
 ## Wenn Git oder GitHub betroffen ist
 
@@ -142,8 +140,8 @@ Vorgehen:
 
 Geeignete Workflows und Skills:
 
-- `/github-repo-audit`
-- `@github-hygiene`
+- `/github-repo-audit` (Workflow — manuell aktivieren)
+- `github-hygiene` (Skill — Aufruf je nach Plattform: `@github-hygiene` oder `/github-hygiene`)
 
 ## Wenn Unsicherheit besteht
 
@@ -191,7 +189,7 @@ Beim Senden einer Agent-zu-Agent-Nachricht gilt:
 Wenn nur Target-Inbox/Archive existiert, aber keine Source-Outbox, ist die Nachricht unvollständig dokumentiert.
 Der Governance Agent kann Backfill oder Korrektur vorschlagen.
 
-Nutze `@agent-message-routing` für:
+Nutze den Skill `agent-message-routing` (Aufruf je nach Plattform: `@agent-message-routing` oder `/agent-message-routing`) für:
 - korrektes Zustellmodell
 - Message ID-Regeln
 - Backfill-Outbox-Prozedur
@@ -216,5 +214,4 @@ Häufige Trigger:
 - `/wiki-ingest`
 - `/governance-review-request`
 - `/governance-lint-rules`
-- `/governance-check-instruction-budget`
 - `/github-repo-audit`

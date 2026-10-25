@@ -2,7 +2,7 @@
 
 ## Description
 
-Process messages from an agent inbox using `@agent-message-routing`.
+Process messages from an agent inbox using the `agent-message-routing` skill (Aufruf je nach Plattform: `@agent-message-routing` oder `/agent-message-routing`).
 
 Invocation:
 
@@ -12,9 +12,9 @@ Invocation:
 
 Use before an agent starts work or when checking assigned tasks.
 
-Use `@agent-message-routing` to ensure correct delivery model and Message ID handling.
+Use the `agent-message-routing` skill (Aufruf je nach Plattform) to ensure correct delivery model and Message ID handling.
 
-If a historical message lacks a Source-Outbox entry, use `backfill-outbox-procedure.md` from `@agent-message-routing`.
+If a historical message lacks a Source-Outbox entry, use `backfill-outbox-procedure.md` from the `agent-message-routing` skill.
 
 ## Steps
 
@@ -50,7 +50,7 @@ Wenn ein Nicht-Knowledge-Agent eine KnowledgeIngestRequest verarbeitet oder erze
 Er muss die Nachricht an den Knowledge Agent senden.
 
 1. Aktiver Agent muss der Knowledge Agent sein oder an den Knowledge Agent übergeben werden.
-2. Nutze den Skill `@wiki-maintenance`.
+2. Nutze den Skill `wiki-maintenance` (Aufruf je nach Plattform: `@wiki-maintenance` oder `/wiki-maintenance`).
 3. Führe `.windsurf/skills/wiki-maintenance/ingest-procedure.md` aus.
 4. Erstelle eine unveränderte Quellkopie im passenden Obsidian `raw/sources/agent-messages/` (für verarbeitete Agenten-Nachrichten) oder `raw/inbox/` (für neue Quellen).
 5. Aktualisiere die passende Wiki-Seite unter `wiki/`.

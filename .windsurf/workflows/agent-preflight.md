@@ -38,7 +38,7 @@ Use before:
 
 5. Verify Git top-level is:
 
-`d:/NextCloud_ITConsulting/Arbeit/IT Consulting Dobbertin/Projekte/KI-Agenten-Framework`
+`D:\Arbeit\KI-Agenten-Framework`
 
 6. Verify the operation does not target the parent repository:
 

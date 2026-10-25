@@ -25,19 +25,19 @@ Explizite Freigabe erforderlich für: Architektur, Scope, Security/DSGVO, neue A
 
 ## Pflicht: Agent-Aktivierung
 
-Windsurf aktiviert `AGENTS.md` automatisch nach Speicherort:
+`AGENTS.md` ist der plattformübergreifende Mechanismus für automatisch aktive Regeln. Windsurf/Cascade und Devin laden `AGENTS.md` automatisch nach Speicherort:
 
 - **Root `AGENTS.md`**: immer aktiv (always-on)
 - **`<verzeichnis>/AGENTS.md`**: aktiv bei Arbeit in diesem Verzeichnis
 - **`agent-system/agents/<name>/AGENTS.md`**: Bibliothek (Vorlagen, nicht aktiv im Projekt)
 
-Bei Projekt-Onboarding kopiert der Onboarding Agent die passenden Agent-Regeln als `AGENTS.md` in die Arbeitsordner. Details: `docs/architecture.md`.
+Bei Projekt-Onboarding bereitet der Onboarding Agent die passenden Agent-Regeln als `AGENTS.md` für die Arbeitsordner vor. Der Mensch kopiert die freigegebenen Framework-Dateien per Copy-and-Paste in das Zielprojekt. Details: `docs/architecture.md`.
 
 ### Orchestrator-Rolle
 
 Der Orchestrator ist über die Root `AGENTS.md` immer aktiv. Er analysiert Aufgaben, identifiziert Agent + Ordner, generiert Handoff-Prompts (nach `agent-system/handoff-prompt-template.md`), weist den User an (neues Chat-Fenster, Ordner, Prompt) und prüft die Inbox auf Nachrichten von fertiggestellten Agenten.
 
-Der Orchestrator steuert keine Agenten direkt. Der User aktiviert Agenten durch Öffnen neuer Chat-Fenster. Agenten kommunizieren über Inbox/Outbox.
+Der Orchestrator steuert keine Agenten direkt. Der User aktiviert Agenten durch Öffnen neuer Chat-Fenster oder manuellen Start. Agenten kommunizieren über Inbox/Outbox.
 
 ## Pflicht: Agent-Identifikation
 
@@ -63,7 +63,9 @@ Wiki: `D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 ## Pflicht: Agentenkommunikation
 
-Der Orchestrator ist der **Single Point of Contact**. Agenten kommunizieren nicht direkt untereinander. Wenn ein anderer Agent handeln/prüfen/entscheiden soll → strukturierte Nachricht mit Empfehlung an **Orchestrator-Inbox**. Der Orchestrator entscheidet und routet.
+Der Orchestrator ist der **Single Point of Contact** für die gesamte operative Kommunikation. Agenten kommunizieren nicht direkt untereinander. Wenn ein anderer Agent handeln/prüfen/entscheiden soll → strukturierte Nachricht mit Empfehlung an **Orchestrator-Inbox**. Der Orchestrator entscheidet und routet. Der Mensch bleibt die zentrale Brücke zwischen den Chat-Fenstern und aktiviert jeden Agenten manuell.
+
+**Ausnahme**: Governance Change Requests und Governance Review Requests gehen direkt an den Governance Agent. Der Orchestrator erhält eine informative Notiz. Knowledge-Routing bleibt entsprechend der zentralen Kommunikationspolicy.
 
 Regeln: `agent-system/agent-communication-policy.md` + `agent-system/message-template.md`. Registry: `agent-system/agent-registry.md`.
 
@@ -101,9 +103,11 @@ Projekt-Strukturen folgen Prinzipien, nicht fixen Vorlagen. Logische Trennung na
 
 Regeln: `agent-system/project-structure-policy.md`.
 
-## Windsurf Workflows
+## Workflows und Skills
 
-Ausführbare Workflows unter `.windsurf/workflows/`, manuell per Slash Command. Skills unter `.windsurf/skills/`.
+**Workflows** unter `.windsurf/workflows/` sind manuell gestartete Ablaufketten. Sie werden nicht automatisch ausgeführt. Der User muss einen Workflow aktiv selbst starten (z.B. per Slash Command `/workflow-name`). Ein Agent darf einen Workflow nur empfehlen oder den User zur Aktivierung auffordern — er darf nicht behaupten, ein Workflow sei ausgeführt worden, wenn der User ihn nicht gestartet hat.
+
+**Skills** unter `.windsurf/skills/` enthalten wiederverwendbare Fähigkeiten und längere Prozeduren. Sie werden bei Erkennung, explizitem Aufruf oder Mention geladen — nicht als dauerhaft vollständig geladener Regelkontext. Die Aufrufsyntax unterscheidet sich je nach Plattform (siehe `docs/platform-compatibility.md`). Details: `agent-system/skill-policy.md`.
 
 ## Abschlussregel
 

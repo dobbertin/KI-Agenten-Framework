@@ -139,7 +139,7 @@ If yes, follow `agent-system/knowledge-preservation-policy.md`.
 - Haben beide dieselbe Message ID?
 - Wurde die verarbeitete Target-Inbox-Nachricht nach `archive/` verschoben?
 - Bleibt die Source-Outbox als Sendenachweis erhalten?
-- Wurde `@agent-message-routing` genutzt oder berücksichtigt?
+- Wurde der Skill `agent-message-routing` genutzt oder berücksichtigt (Aufruf je nach Plattform: `@agent-message-routing` oder `/agent-message-routing`)?
 
 ### 14. Self-Improvement Check
 

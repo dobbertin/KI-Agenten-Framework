@@ -36,9 +36,9 @@ Die Datei ist Runtime-Zustand und wird nicht committed (über `.gitignore` ausge
 
 ## Teilschritte
 
-| # | Schritt | Agent | Status | Modus | Ordner | Datum |
-|---|---------|-------|--------|-------|--------|-------|
-| 1 | <schritt> | <agent> | done/in-progress/pending/blocked | sequential/parallel | <ordner> | YYYY-MM-DD |
+| # | Task ID | Schritt | Agent | Status | Modus | Ordner | Datum |
+|---|---------|---------|-------|--------|-------|--------|-------|
+| 1 | T-001 | <schritt> | <agent> | pending/assigned/in-progress/done/blocked/cancelled | sequential/parallel | <ordner> | YYYY-MM-DD |
 
 ## Aktive Agenten
 - <Agent-Name>: <was er gerade tut> (seit YYYY-MM-DD HH:MM)
@@ -87,6 +87,35 @@ Der Orchestrator aggregiert die Inbox-Nachrichten und aktualisiert `session-stat
 **Warm Start**: Session-Start mit `session-status.md` → Orchestrator kennt Aufgabe, Teilschritte, offene Entscheidungen, nächste Schritte. Sofort produktiv.
 
 **Cold Start**: Keine `session-status.md` vorhanden → Orchestrator fragt User nach Aufgabenbeschreibung, erstellt neue Status-Datei.
+
+## Task-Lifecycle
+
+Der Orchestrator vergibt Task IDs (`T-NNN`) und trackt den Task-Status in der Teilschritte-Tabelle.
+
+| Status | Bedeutung |
+|---|---|
+| `pending` | Task erkannt, noch nicht zugewiesen |
+| `assigned` | Handoff-Prompt generiert, wartet auf Agent-Start |
+| `in-progress` | Agent arbeitet am Task |
+| `done` | Task abgeschlossen, Akzeptanzkriterien erfüllt |
+| `blocked` | Task blockiert — Freigabe, Entscheidung oder Klärung nötig |
+| `cancelled` | Task abgebrochen — nicht mehr relevant oder superseded |
+
+Details: `agent-system/agent-communication-policy.md` Abschnitt Task-Lifecycle.
+
+## Audit-Log
+
+Der Orchestrator dokumentiert im `session-status.md` pro Agent-Run:
+
+- Agent-Name
+- Task ID
+- Start-Zeit
+- Ende-Zeit
+- Ergebnis (done/blocked/cancelled)
+- betroffene Dateien
+- Retry-Nummer (falls zutreffend)
+
+Dies ermöglicht Nachverfolgbarkeit von Agentenläufen über Sessions hinweg.
 
 ## Konfliktauflösung
 

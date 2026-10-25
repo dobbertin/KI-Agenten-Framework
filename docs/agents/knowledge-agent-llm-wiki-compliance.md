@@ -53,7 +53,7 @@ Bewertung:
 
 - `agent-system/agents/knowledge/AGENTS.md` beschreibt die Rolle — vorhanden
 - Ingest, Query und Lint sind definiert — ja, über Workflows und Skills
-- `@wiki-maintenance` Skill enthält `ingest-procedure.md` — ja
+- `wiki-maintenance` Skill enthält `ingest-procedure.md` — ja (Aufruf je nach Plattform: `@wiki-maintenance` oder `/wiki-maintenance`)
 - `/wiki-ingest`, `/wiki-query`, `/wiki-lint` Workflows — vorhanden
 - Obsidian-Schreibhoheit ist dokumentiert — ja
 
@@ -103,7 +103,7 @@ Bewertung:
 - `/wiki-ingest` — vorhanden
 - `/wiki-query` — vorhanden
 - `/wiki-lint` — vorhanden
-- `@wiki-maintenance` unterstützt Ingest — ja
+- `wiki-maintenance` unterstützt Ingest — ja (Aufruf je nach Plattform)
 - Nur der Knowledge Agent darf Obsidian schreiben — ja (durch `obsidian-write-policy.md` verankert)
 
 Status: **Erfüllt**

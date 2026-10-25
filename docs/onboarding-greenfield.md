@@ -10,6 +10,28 @@ Diese Anleitung beschreibt, wie das KI-Agenten-Framework in ein neues Projekt in
 - Projekt-Repo existiert oder wird erstellt
 - Mensch hat Freigabe erteilt
 
+## Pflicht: Projektabfrage vor Start
+
+Vor jeder Onboarding-Aktion muss der Onboarding Agent den Menschen fragen und bestätigen lassen. Keine Pfade erraten. Fragen häppchen-weise stellen — eine Frage nach der anderen, mit kurzer Zusammenfassung nach jeder Antwort. Verbindliche Abfrage-Liste:
+
+1. Projektname
+2. Projektpfad
+3. Quell-Framework-Pfad
+4. Greenfield oder Brownfield
+5. Git-Repository und Remote
+6. Aktive Plattform: Windsurf/Cascade | Devin Desktop | Devin CLI | andere/unklar
+7. Gewünschter Arbeitsbereich
+8. Bestehende Root-AGENTS.md
+9. Bestehende Unterordner-AGENTS.md
+10. Gewünschte Agenten und Zuständigkeitsordner
+11. Build-Command
+12. Test-Command
+13. Lint-Command
+14. Wiki-Pfad, falls Wissenssicherung erforderlich ist
+15. Ob `.windsurf/`, `.devin/` oder beide Verzeichnisse verwendet werden sollen
+
+Erst nach Bestätigung aller Punkte darf mit dem Onboarding begonnen werden.
+
 ## Schritte
 
 ### 1. Projekt-Repo vorbereiten
@@ -19,13 +41,16 @@ Projekt-Verzeichnis erstellen oder lokalisieren
 git init (falls noch nicht vorhanden)
 ```
 
-### 2. Framework kopieren
+### 2. Framework kopieren (Copy-and-Paste durch den Menschen)
+
+Der Mensch kopiert die freigegebenen Framework-Bestandteile per Copy-and-Paste in das Zielprojekt. Der Onboarding Agent erstellt eine Liste der erforderlichen Dateien und prüft die Zielstruktur. Er darf das Zielprojekt nicht ohne bestätigten Zielpfad verändern.
 
 Folgende Dateien und Ordner aus dem Quell-Framework kopieren:
 
 - `AGENTS.md`
 - `agent-system/` (komplett)
 - `.windsurf/` (komplett)
+- `docs/platform-compatibility.md` (plattformneutrale Kompatibilitätsdokumentation — wird von Root AGENTS.md und skill-policy.md referenziert)
 - `.gitignore` (ergänzen, nicht überschreiben falls vorhanden)
 
 Nicht kopieren:
@@ -33,7 +58,7 @@ Nicht kopieren:
 - `_archive/`
 - `.git/`
 - `.bak-*` Dateien
-- `docs/` (nur Framework-interne Doku, projekt-spezifische Doku wird neu erstellt)
+- `docs/` (nur Framework-interne Doku, projekt-spezifische Doku wird neu erstellt — Ausnahme: `docs/platform-compatibility.md`)
 
 ### 3. Projekt-spezifische Anpassungen
 
@@ -44,6 +69,12 @@ Nicht kopieren:
 - Git-Remote eintragen
 - `git -C` Befehl auf Projektpfad anpassen
 - Projekt-spezifische Regeln ergänzen falls nötig
+- **Build-, Test- und Lint-Commands** als copy-pastbare Code-Blöcke eintragen (z.B. `npm test`, `pnpm build`, `pytest -v`). Den User danach fragen — ohne Test-Commands ist die AGENTS.md unvollständig.
+- Verweis auf `docs/project-map.md` aufnehmen (nicht den Baum einbetten — sprengt das Zeilen-Limit)
+
+#### `docs/project-map.md` erstellen
+
+ASCII-Baum der Projektstruktur erstellen und in `docs/project-map.md` ablegen. Root-AGENTS.md verweist darauf.
 
 #### `agent-system/runtime-context.md`
 
@@ -55,9 +86,13 @@ Nicht kopieren:
 
 - `git -C` Befehl auf Projektpfad anpassen
 
+#### Pfad-Verifikation
+
+Nach allen Anpassungen prüfen: keine Quell-Framework-Pfade (`D:\Arbeit\KI-Agenten-Framework`) mehr in kopierten Dateien. Ausnahme: `.framework-source.md` dokumentiert bewusst den Quell-Pfad.
+
 ### 4. Agent-Regeln in Projektordner platzieren
 
-Windsurf aktiviert `AGENTS.md` automatisch basierend auf dem Speicherort.
+Die aktive Plattform (Windsurf/Cascade, Devin Desktop, Devin CLI) aktiviert `AGENTS.md` automatisch basierend auf dem Speicherort.
 
 Die Agent-Bibliothek in `agent-system/agents/<name>/AGENTS.md` ist nicht aktiv im Projekt.
 
@@ -104,14 +139,12 @@ Framework-Version: <git commit hash des Quell-Frameworks>
 
 ```
 99_FrameworkVerbesserungen/
-  governance-change-requests/
-    .gitkeep
-  insights/
+  framework-observations/
     .gitkeep
   sync-log.md
 ```
 
-### 6. `.gitignore` ergänzen
+### 7. `.gitignore` ergänzen
 
 Folgende Einträge sicherstellen:
 
@@ -134,11 +167,11 @@ agent-system/agents/*/archive/*.md
 _archive/
 ```
 
-### 7. README erstellen
+### 8. README erstellen
 
 Projekt-spezifische `README.md` erstellen, die das Projekt und die Framework-Nutzung beschreibt.
 
-### 8. Ersten Commit vorbereiten
+### 9. Ersten Commit vorbereiten
 
 - `git status` prüfen
 - keine Secrets, keine `.env`, keine Wiki-Kopien
@@ -147,18 +180,23 @@ Projekt-spezifische `README.md` erstellen, die das Projekt und die Framework-Nut
 
 ## Nach dem Onboarding
 
-- Onboarding Agent informiert den Orchestrator im Quell-Framework
+- Onboarding Agent bereitet eine Benachrichtigung für den Orchestrator im Quell-Framework vor (keine automatische Änderung des Quell-Frameworks — nur vorbereitete Nachricht oder manueller Übertragungsschritt)
 - `99_FrameworkVerbesserungen/sync-log.md` mit Erst-Eintrag starten
 - Projekt kann mit den Framework-Agenten arbeiten
+- Zustellnachweis der Quell-Framework-Benachrichtigung als offene Aufgabe dokumentieren
 
 ## Verifikation
 
 Nach dem Onboarding prüfen:
 
 - `AGENTS.md` existiert und enthält Projektpfade
+- `AGENTS.md` enthält Build-, Test- und Lint-Commands
+- `AGENTS.md` verweist auf `docs/project-map.md`
+- `docs/project-map.md` existiert mit Projektstruktur-Baum
 - `agent-system/` existiert mit allen Agenten
 - `.windsurf/` existiert mit Workflows und Skills
 - `.framework-source.md` existiert
 - `99_FrameworkVerbesserungen/` existiert mit Unterordnern
 - `.gitignore` enthält Framework-Einträge
+- Keine Quell-Framework-Pfade in kopierten Dateien (außer `.framework-source.md`)
 - `git status` ist clean nach Commit

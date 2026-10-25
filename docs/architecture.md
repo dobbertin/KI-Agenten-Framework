@@ -4,7 +4,7 @@
 
 Das KI-Agenten-Framework ist ein dateibasiertes Framework für KI-gestützte Softwareentwicklung.
 
-Es soll wiederverwendbar, nachvollziehbar und kompatibel mit agentischen Coding-Umgebungen wie Windsurf/Cascade und ähnlichen Systemen sein.
+Es soll wiederverwendbar, nachvollziehbar und kompatibel mit agentischen Coding-Umgebungen wie Windsurf/Cascade und Devin sein.
 
 ## Trennung von Wissen und Produkt
 
@@ -64,11 +64,8 @@ Erlaubte aktive Hauptbereiche sind:
 
 - `AGENTS.md`
 - `agent-system/`
-- `workflows/`
-- `skills/`
-- `templates/`
-- `prompts/`
-- `scripts/`
+- `.windsurf/workflows/`
+- `.windsurf/skills/`
 - `docs/`
 - `README.md`
 
@@ -103,10 +100,10 @@ Das Framework hat zwei Betriebsmodi:
 
 ## AGENTS.md Scoping-Modell
 
-Windsurf aktiviert `AGENTS.md`-Dateien automatisch basierend auf ihrem Speicherort:
+Windsurf/Cascade und Devin aktivieren `AGENTS.md`-Dateien automatisch basierend auf ihrem Speicherort:
 
 - **Root `AGENTS.md`**: immer aktiv (always-on) — globale Regeln + Orchestrator
-- **`<verzeichnis>/AGENTS.md`**: automatisch aktiv, wenn Cascade in diesem Verzeichnis arbeitet
+- **`<verzeichnis>/AGENTS.md`**: automatisch aktiv, wenn die Plattform in diesem Verzeichnis arbeitet
 
 ### Agent-Bibliothek vs Projekt-Einsatz
 
@@ -140,16 +137,38 @@ Der Orchestrator ist über die Root `AGENTS.md` immer aktiv. Er:
 - prüft Inbox auf Nachrichten von fertiggestellten Agenten
 - plant nächste Schritte
 
-Der Orchestrator steuert keine Agenten direkt. Der User aktiviert Agenten durch Öffnen neuer Chat-Fenster. Agenten kommunizieren untereinander über das Inbox/Outbox-System.
+Der Orchestrator steuert keine Agenten direkt. Der User aktiviert Agenten durch Öffnen neuer Chat-Fenster oder manuellen Start. Agenten erzeugen strukturierte Nachrichten für den vorgesehenen Empfänger. Der Mensch aktiviert Folgeagenten in separaten Chats und bleibt die zentrale Brücke zwischen den Agenten. Operative Routing-Entscheidungen liegen beim Orchestrator. Governance-Nachrichten (GCRs, Self-Improvement-Vorschläge) dürfen direkt an den Governance Agent gehen — der Orchestrator wird informativ benachrichtigt. Der Mensch bleibt finale Entscheidungsinstanz.
+
+### Mensch als zentrale Steuerungsinstanz
+
+Der Mensch ist die Brücke zwischen den Chat-Fenstern. Agenten können sich nicht selbst aktivieren. Der Orchestrator erzeugt nur Handoffs und Empfehlungen. Der Orchestrator startet keine Agenten und öffnet keine Chats selbst. Agenten dürfen keine selbstständigen Workflow-Chains ausführen. Workflow-Chains sind lediglich Planungs- und Empfehlungsvorschläge für den Menschen.
+
+Verbindlicher Ablauf:
+
+1. Mensch beschreibt die Aufgabe im Orchestrator-Chat.
+2. Orchestrator analysiert die Aufgabe.
+3. Orchestrator identifiziert Agent und Arbeitsordner.
+4. Orchestrator erstellt einen Handoff-Prompt.
+5. Orchestrator nennt dem Menschen: Zielordner, Zielagent, Handoff-Prompt, eventuell notwendigen Workflow.
+6. Mensch öffnet ein neues Chat-Fenster oder startet den Agenten manuell.
+7. Mensch kopiert den Handoff-Prompt in den neuen Chat.
+8. Agent arbeitet gemäß den aktivierten AGENTS.md-Regeln.
+9. Agent erstellt bei Bedarf eine strukturierte Nachricht.
+10. Mensch meldet dem Orchestrator, dass der Agent fertig ist.
+11. Orchestrator prüft Ergebnis und Inbox.
+12. Mensch entscheidet über nächste Schritte, QS, Commit, Push oder Abbruch.
 
 ### Multi-Chat-Workflow
 
 ```
-Chat 1 (Root): Orchestrator analysiert → generiert Handoff-Prompt → "Öffne Chat 2 in <ordner>"
+Chat 1 (Root): Mensch beschreibt Aufgabe → Orchestrator analysiert, generiert Handoff-Prompt
+    → "Öffne neues Chat-Fenster. Arbeite in: <ordner>. Prompt: [...]"
     ↓
-Chat 2 (<ordner>): User fügt Prompt ein → AGENTS.md auto-aktiv → Agent arbeitet → legt Nachricht in Orchestrator-Inbox
+Chat 2 (<ordner>): Mensch fügt Prompt ein → AGENTS.md auto-aktiv → Agent arbeitet
+    → legt Nachricht in Orchestrator-Inbox → meldet: "[<Agent-Name>] fertig"
     ↓
-Chat 1 (Root): User "Agent fertig" → Orchestrator liest Inbox → plant nächsten Schritt
+Chat 1 (Root): Mensch "Agent fertig" → Orchestrator liest Inbox → plant nächste Schritte
+    → Mensch entscheidet über nächste Schritte, QS, Commit, Push oder Abbruch
 ```
 
 ## Agent Registry und Research/Escalation
@@ -180,7 +199,7 @@ Details are defined in `agent-system/self-improvement-policy.md`.
 
 The KI-Governance Agent triages insights from other agents, evaluates root relevance, and notifies affected agents via inbox messages.
 
-The framework also uses Windsurf Skills under `.windsurf/skills/` for reusable capabilities with supporting resources. See `agent-system/skill-policy.md`.
+The framework also uses Skills under `.windsurf/skills/` for reusable capabilities with supporting resources. Skills werden bei Erkennung, explizitem Aufruf oder Mention geladen — nicht als dauerhaft geladener Regelkontext. Die Aufrufsyntax unterscheidet sich je nach Plattform (siehe `docs/platform-compatibility.md`). See `agent-system/skill-policy.md`.
 
 ## Mandatory Knowledge Preservation
 

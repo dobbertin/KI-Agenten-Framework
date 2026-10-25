@@ -32,12 +32,25 @@ Read `agent-system/runtime-context.md` and `agent-system/preflight-checklist.md`
 
 ### 3. Identify project
 
-Ask the human:
+Ask the human and confirm all of the following before proceeding. Do not guess any paths. Ask one question at a time — no long lists at once. Provide a short summary after each answer so the human can decide.
 
-- project name
-- project path
-- GitHub remote (if any)
-- onboarding type (greenfield or brownfield)
+1. Project name
+2. Project path
+3. Source framework path
+4. Onboarding type (greenfield or brownfield)
+5. Git repository and remote
+6. Active platform: Windsurf/Cascade | Devin Desktop | Devin CLI | other/unknown
+7. Desired workspace
+8. Existing root AGENTS.md
+9. Existing subfolder AGENTS.md files
+10. Desired agents and responsibility folders
+11. Build command
+12. Test command
+13. Lint command
+14. Wiki path (if knowledge preservation is needed)
+15. Whether to use `.windsurf/`, `.devin/`, or both directories
+
+Only after the human confirms all points may onboarding proceed.
 
 ### 4. Execute onboarding
 
@@ -48,11 +61,14 @@ Follow the appropriate guide:
 
 ### 5. Copy framework files
 
+The human copies the approved framework files via copy-and-paste into the target project. The onboarding agent prepares the file list and verifies the target structure. The agent must not modify the target project without a confirmed target path.
+
 Copy from source framework:
 
 - `agent-system/` (complete)
 - `.windsurf/` (complete)
 - `AGENTS.md` (template)
+- `docs/platform-compatibility.md` (referenced by Root AGENTS.md and skill-policy.md)
 
 ### 6. Adapt project-specific paths
 
@@ -63,7 +79,18 @@ Update in all copied files:
 - `preflight-checklist.md`
 - GitHub URL
 
-### 7. Create marker file
+### 7. Create project map and commands
+
+- Create `docs/project-map.md` with ASCII tree of project structure
+- Ask human for build, test, and lint commands
+- Enter commands as copy-pasteable code blocks in Root `AGENTS.md`
+- Add reference to `docs/project-map.md` in Root `AGENTS.md`
+
+### 8. Verify no source framework paths remaining
+
+Check all copied files for `D:\Arbeit\KI-Agenten-Framework` — only `.framework-source.md` should contain it.
+
+### 9. Create marker file
 
 Create `.framework-source.md` with:
 
@@ -71,50 +98,55 @@ Create `.framework-source.md` with:
 - onboarding date
 - framework version (git commit hash)
 
-### 8. Create sync folder
+### 10. Create sync folder
 
 Create `99_FrameworkVerbesserungen/` with:
 
-- `governance-change-requests/.gitkeep`
-- `insights/.gitkeep`
+- `framework-observations/.gitkeep`
 - `sync-log.md` with first entry
 
-### 9. Update .gitignore
+### 11. Update .gitignore
 
 Add framework entries to project `.gitignore`.
 
-### 10. Verify
+### 12. Verify
 
 Check:
 
 - all paths updated
-- no source framework paths remaining
+- no source framework paths remaining (except `.framework-source.md`)
+- `docs/project-map.md` exists
+- build/test/lint commands in Root `AGENTS.md`
 - `.framework-source.md` exists
 - `99_FrameworkVerbesserungen/` exists
 - `.gitignore` has framework entries
 
-### 11. Prepare commit
+### 13. Prepare commit
 
 Run `git status`, verify no secrets, ask human for commit approval.
 
-### 12. Notify source framework
+### 14. Notify source framework
 
-Create a message for the Orchestrator Agent in the source framework:
+Prepare a notification message for the Orchestrator Agent in the source framework. Do not modify the source framework directly — prepare the message for manual transfer.
 
 `agent-system/agents/orchestrator/inbox/`
 
 Include: project name, path, onboarding date, framework version.
+Document delivery confirmation as an open task.
 
 ## Completion criteria
 
 Onboarding is complete when:
 
 - framework files copied and adapted
+- `docs/project-map.md` created
+- build/test/lint commands in Root `AGENTS.md`
+- no source framework paths remaining (except `.framework-source.md`)
 - `.framework-source.md` created
 - `99_FrameworkVerbesserungen/` created
 - `.gitignore` updated
 - commit prepared and human-approved
-- source framework notified
+- source framework notification prepared (not applied)
 
 ## Safety
 

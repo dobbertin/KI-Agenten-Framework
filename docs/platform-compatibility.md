@@ -1,0 +1,167 @@
+# Plattform-Kompatibilität
+
+## Zweck
+
+Dieses Dokument beschreibt, wie das KI-Agenten-Framework mit verschiedenen agentischen Coding-Umgebungen zusammenarbeitet. Es dokumentiert die Unterschiede zwischen Windsurf/Cascade, Devin Desktop und Devin CLI.
+
+## Regelhierarchie (plattformneutral)
+
+### AGENTS.md
+
+`AGENTS.md` ist der plattformübergreifende Mechanismus für automatisch aktive Regeln. Alle drei Plattformen laden `AGENTS.md` automatisch nach Speicherort:
+
+- **Root `AGENTS.md`**: immer aktiv (always-on)
+- **`<verzeichnis>/AGENTS.md`**: aktiv bei Arbeit in diesem Verzeichnis (glob-basiert)
+- **`agent-system/agents/<name>/AGENTS.md`**: Bibliothek (Vorlagen, nicht automatisch aktiv im Projekt)
+
+### Skills
+
+Skills enthalten wiederverwendbare Fähigkeiten und längere Prozeduren. Sie werden bei Erkennung, explizitem Aufruf oder Mention geladen — nicht als dauerhaft vollständig geladener Regelkontext.
+
+Progressive Disclosure: Nur `name` und `description` aus dem YAML-Frontmatter sind dem Modell standardmäßig sichtbar. Der volle `SKILL.md`-Inhalt wird erst bei Aufruf geladen.
+
+### Workflows
+
+Workflows sind manuell gestartete Ablaufketten. Sie werden **nicht** automatisch ausgeführt. Der User muss einen Workflow aktiv selbst starten (z.B. per Slash Command `/workflow-name`).
+
+Ein Agent darf einen Workflow nur empfehlen oder den User zur Aktivierung auffordern — er darf nicht behaupten, ein Workflow sei ausgeführt worden, wenn der User ihn nicht gestartet hat.
+
+## Kompatibilitätsmatrix
+
+| Funktion | Windsurf/Cascade | Devin Desktop | Devin CLI |
+|---|---|---|---|
+| Root `AGENTS.md` | automatisch (always-on) | automatisch (always-on) | automatisch (always-on) |
+| Unterordner-`AGENTS.md` | automatisch nach Scope (glob) | automatisch nach Scope (glob) | automatisch nach Scope (lazy discovery) |
+| `.windsurf/skills/` | unterstützt (Workspace Scope) | unterstützt (Workspace Scope, fallback von `.windsurf/` zu `.devin/`) | unterstützt (liest `.windsurf/skills/` und `.devin/skills/`) |
+| Skill-Aufruf | `@skill-name` (Mention) oder automatische Erkennung | `@skill-name` (Mention) oder automatische Erkennung | `/skill-name` (Slash Command) oder automatische Erkennung |
+| `.windsurf/workflows/` | entdeckt (Workspace + Global) | entdeckt (Workspace + Global + System) | nicht voraussetzen — Devin CLI importiert Windsurf-Workflows nicht als Skills |
+| Workflow-Aktivierung | manuell per `/workflow-name` | manuell per `/workflow-name` | nicht voraussetzen |
+| Automatische Workflow-Ausführung | nein | nein | nein |
+| `.devin/` Verzeichnis | nicht verwendet | bevorzugt (precedence over `.windsurf/`) | bevorzugt |
+
+## Plattform-spezifische Details
+
+### Windsurf/Cascade
+
+- Skills liegen in `.windsurf/skills/<name>/SKILL.md`
+- Globale Skills: `~/.codeium/windsurf/skills/`
+- Workflows liegen in `.windsurf/workflows/<name>.md`
+- Globale Workflows: `~/.codeium/windsurf/global_workflows/`
+- Skill-Frontmatter: `name` (required), `description` (required)
+- Skill-Aufruf: `@skill-name` oder automatische Erkennung (progressive disclosure)
+- Workflow-Aufruf: `/workflow-name` (manuell)
+- AGENTS.md: Root = always-on, Subdirectory = glob-basiert
+
+Quellen:
+- https://docs.windsurf.com/windsurf/cascade/agents-md
+- https://docs.windsurf.com/windsurf/cascade/skills
+- https://docs.windsurf.com/windsurf/cascade/workflows
+
+### Devin Desktop
+
+- Verwendet dieselben Cascade-Engines wie Windsurf/Cascade
+- `.devin/` ist das bevorzugte Verzeichnis (precedence over `.windsurf/`)
+- `.windsurf/` wird als Fallback gelesen (Backward Compatibility)
+- Skills: `.windsurf/skills/` oder `.devin/skills/` — beide werden gescannt
+- Workflows: `.windsurf/workflows/` oder `.devin/workflows/` — beide werden gescannt
+- Skill-Aufruf: `@skill-name` oder automatische Erkennung (progressive disclosure)
+- Workflow-Aufruf: `/workflow-name` (manuell)
+- AGENTS.md: identisch zu Windsurf/Cascade
+- Zusätzlich: `.agents/skills/` und `~/.agents/skills/` werden gescannt
+
+Quellen:
+- https://docs.devin.ai/desktop/cascade/agents-md
+- https://docs.devin.ai/desktop/cascade/skills
+- https://docs.devin.ai/desktop/cascade/workflows
+- https://docs.devin.ai/desktop/cascade/memories
+
+### Devin CLI
+
+- Liest AGENTS.md, AGENTS.local.md, AGENT.md und `.windsurfrules` als always-on Rules
+- Subdirectory-AGENTS.md: lazy discovery bei Dateizugriff in diesem Verzeichnis
+- Skills: liest `.windsurf/skills/`, `.devin/skills/`, `.agents/skills/`, `.claude/skills/`, `.cursor/skills/`, `.github/skills/`, `.codex/skills/`, `.cognition/skills/`
+- Skill-Aufruf: `/skill-name` (Slash Command) oder automatische Erkennung
+- Skill-Frontmatter: `name`, `description`, `argument-hint`, `model`, `subagent`, `allowed-tools`, `triggers`
+- Workflows: Windsurf-Workflows (`.windsurf/workflows/`) werden **nicht** als Skills importiert
+- Workflow-Aktivierung: nicht voraussetzen — Devin CLI hat kein direktes Äquivalent zu Windsurf-Workflows
+- Kann Windsurf-Konfiguration importieren (Rules, Skills, MCP servers)
+
+Quellen:
+- https://docs.devin.ai/cli/extensibility/rules
+- https://docs.devin.ai/cli/extensibility/skills/overview
+- https://docs.devin.ai/cli/extensibility/skills/creating-skills
+- https://docs.devin.ai/cli/extensibility/configuration
+- https://docs.devin.ai/cli/reference/configuration/read-config-from
+
+## Framework-Konsequenzen
+
+### Was plattformneutral funktioniert
+
+- **AGENTS.md**: Alle Plattformen laden Root- und Subdirectory-AGENTS.md automatisch
+- **Skills in `.windsurf/skills/`**: Alle Plattformen erkennen dieses Verzeichnis
+- **SKILL.md-Format**: YAML-Frontmatter mit `name` und `description` wird von allen Plattformen unterstützt
+- **Policies in `agent-system/`**: Werden über AGENTS.md-Verweise geladen, plattformunabhängig
+
+### Was plattformspezifisch ist
+
+- **Skill-Aufrufsyntax**: Windsurf/Cascade und Devin Desktop verwenden `@skill-name`, Devin CLI verwendet `/skill-name`
+- **Workflows**: Windsurf/Cascade und Devin Desktop unterstützen `.windsurf/workflows/` mit `/workflow-name`. Devin CLI importiert diese nicht — Workflows dürfen für Devin CLI nicht vorausgesetzt werden.
+- **Globale Skills/Workflows**: Unterschiedliche Pfade je Plattform
+
+### Framework-Strategie
+
+Das Framework verwendet `.windsurf/` als primäres Verzeichnis. Das wird von allen drei Plattformen gelesen (Devin Desktop und CLI als Fallback/Compat). Bei Devin-spezifischen Projekten kann `.devin/` als bevorzugtes Verzeichnis verwendet werden.
+
+## Skill-Aufrufsyntax im Framework
+
+Skills werden im Framework plattformneutral dokumentiert. Die konkrete Aufrufsyntax wird in Dateien angegeben:
+
+```
+Windsurf/Cascade: `@skill-name`
+Devin Desktop: `@skill-name`
+Devin CLI: `/skill-name` oder Skill-Auswahl
+```
+
+In Policies und AGENTS.md-Dateien wird die allgemeine Form verwendet: "Nutze den Skill `skill-name` über die in der aktiven Plattform unterstützte Aufrufsyntax."
+
+## Workflow-Hinweis-Regel
+
+Wenn ein Workflow notwendig oder empfohlen ist, muss der User ausdrücklich informiert werden:
+
+**Pflicht-Workflow** (muss manuell aktiviert werden):
+```
+Der folgende Workflow muss manuell aktiviert werden:
+`/workflow-name`
+
+Bitte führe den Workflow im aktuellen Chat aus und bestätige danach den Abschluss.
+Der Workflow gilt nicht als ausgeführt, solange du ihn nicht manuell gestartet hast.
+```
+
+**Optional empfohlen**:
+```
+Empfohlener Workflow:
+`/workflow-name`
+
+Die Aktivierung ist optional. Der Workflow wurde noch nicht ausgeführt.
+```
+
+Ein Agent darf niemals aus der bloßen Existenz einer Workflow-Datei schließen, dass der Workflow ausgeführt wurde.
+
+## Menschliche Steuerung bleibt verbindlich
+
+Unabhängig von der Plattform gilt:
+
+- **AGENTS.md** ist der gemeinsame automatische Regelmechanismus — alle Plattformen laden ihn automatisch.
+- **Skills** werden je nach Plattform automatisch erkannt oder manuell aufgerufen.
+- **Workflows** sind manuell — keine Plattform führt sie automatisch aus.
+- **Devin CLI** darf nicht als Workflow-kompatibel vorausgesetzt werden.
+- Der Mensch bleibt auch bei Devin für Agentenaktivierung und Workflow-Start verantwortlich.
+- Keine Formulierung darf suggerieren, dass Devin den gesamten Multi-Chat-Prozess selbstständig orchestriert.
+- `.windsurf/` darf als gemeinsamer Framework-Standard verwendet werden.
+- `.devin/` kann für ein reines Devin-Projekt optional zusätzlich oder bevorzugt verwendet werden.
+
+## Offene Plattformfragen
+
+1. **Devin CLI Workflow-Äquivalent**: Devin CLI importiert Windsurf-Workflows nicht. Bei reinem Devin-CLI-Einsatz müssen Workflow-Schritte als Skill oder manuelle Anweisung formuliert werden.
+2. **Devin Desktop `.devin/` Migration**: Devin Desktop bevorzugt `.devin/` über `.windsurf/`. Bei reinen Devin-Projekten sollte `.devin/` verwendet werden. Das Framework verwendet `.windsurf/` als plattformübergreifenden Standard.
+3. **Skill-Frontmatter-Erweiterungen**: Devin CLI unterstützt erweiterte Frontmatter-Felder (`triggers`, `allowed-tools`, `subagent`). Windsurf/Cascade ignoriert diese sicher. Das Framework verwendet nur `name` und `description` als gemeinsamen Nenner.

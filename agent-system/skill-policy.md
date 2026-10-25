@@ -2,9 +2,9 @@
 
 ## Zweck
 
-Diese Policy definiert, wann und wie Windsurf Skills im KI-Agenten-Framework verwendet werden.
+Diese Policy definiert, wann und wie Skills im KI-Agenten-Framework verwendet werden.
 
-Skills sind produktive Framework-Artefakte und liegen im Produkt-Repository.
+Skills sind produktive Framework-Artefakte und liegen im Produkt-Repository. Sie sind plattformneutral definiert — die Aufrufsyntax unterscheidet sich je nach Plattform (siehe `docs/platform-compatibility.md`).
 
 Workspace Skills liegen unter:
 
@@ -17,6 +17,8 @@ Jeder Skill benötigt:
 ## Grundregel
 
 Nutze Skills für wiederverwendbare Fähigkeiten, die aus mehr als nur einer kurzen Regel bestehen und unterstützende Dateien, Checklisten, Templates oder Beispiele benötigen.
+
+Skills werden nur bei Erkennung, explizitem Aufruf oder Mention vollständig geladen. Sie sind kein dauerhaft vollständig geladener Regelkontext.
 
 ## Abgrenzung
 
@@ -40,11 +42,17 @@ Beispiel:
 
 ### Skills
 
-Nutzen für wiederverwendbare Fähigkeiten, die Cascade automatisch erkennen oder per `@mention` nutzen kann.
+Nutzen für wiederverwendbare Fähigkeiten, die bei Erkennung, explizitem Aufruf oder Mention geladen werden.
+
+Aufrufsyntax je nach Plattform:
+
+- Windsurf/Cascade: `@skill-name` (Mention)
+- Devin: `/skill-name` oder Skill-Auswahl
 
 Beispiel:
 
-`@preflight-safety`
+Windsurf/Cascade: `@preflight-safety`
+Devin: `/preflight-safety` oder Skill-Auswahl
 
 ## Skill-Struktur
 
