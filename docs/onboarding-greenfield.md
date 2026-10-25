@@ -29,6 +29,7 @@ Vor jeder Onboarding-Aktion muss der Onboarding Agent den Menschen fragen und be
 13. Lint-Command
 14. Wiki-Pfad, falls Wissenssicherung erforderlich ist
 15. Ob `.windsurf/`, `.devin/` oder beide Verzeichnisse verwendet werden sollen
+16. Subagent-Modus (Devin Custom Subagents): aktivieren oder Opt-out dokumentieren? (Details: `agent-system/subagent-orchestration-policy.md` — neue Onboardings: Opt-out dokumentierbar; Multi-Chat bleibt Fallback)
 
 Erst nach Bestätigung aller Punkte darf mit dem Onboarding begonnen werden.
 
@@ -52,6 +53,7 @@ Folgende Dateien und Ordner aus dem Quell-Framework kopieren:
 - `.windsurf/` (komplett)
 - `docs/platform-compatibility.md` (plattformneutrale Kompatibilitätsdokumentation — wird von Root AGENTS.md und skill-policy.md referenziert)
 - `.gitignore` (ergänzen, nicht überschreiben falls vorhanden)
+- `.agents/agents/` + `.devin/agents/` (Subagent-Profile — nur wenn Subagent-Modus aktiv, siehe Abfrage Punkt 16; bei Opt-out weglassen und Opt-out in der Root-AGENTS.md dokumentieren)
 
 Nicht kopieren:
 
@@ -199,6 +201,7 @@ Projekt-spezifische `README.md` erstellen, die das Projekt und die Framework-Nut
 - `99_FrameworkVerbesserungen/sync-log.md` mit Erst-Eintrag starten
 - Projekt kann mit den Framework-Agenten arbeiten
 - Zustellnachweis der Quell-Framework-Benachrichtigung als offene Aufgabe dokumentieren
+- **Hinweis Update-Mechanismus**: `agent-system/` enthält bereits den Update Agent (`agent-system/agents/update/` + Mailbox) und `framework-update-prompt-template.md`. Künftige Framework-Updates laufen über versionierte Pakete (`framework-updates/` im Quell-Repo) + Trigger-Prompt → Update Agent (Details: `docs/framework-sync.md`, Standardweg Quelle → Projekt).
 
 ## Verifikation
 

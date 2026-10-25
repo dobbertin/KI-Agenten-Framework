@@ -35,6 +35,10 @@ Describe exactly what the target agent should do.
 
 Describe the expected result.
 
+## Ergebnis / Findings (optional)
+
+Optionaler Abschnitt für Ergebnis-Meldungen (z.B. `TaskResult`): Findings, Belege, Abweichungen — mit Datei-/Zeilen-Referenzen wo möglich.
+
 ## Related Files
 
 - 

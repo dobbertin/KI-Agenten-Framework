@@ -114,6 +114,7 @@ Der Orchestrator dokumentiert im `session-status.md` pro Agent-Run:
 - Ergebnis (done/blocked/cancelled)
 - betroffene Dateien
 - Retry-Nummer (falls zutreffend)
+- Subagent-Spawns: Spawn-Log-Einträge (Profil, fg/bg, Modus, Verifikations-Spawn-Kennzeichnung) — Details `agent-system/subagent-orchestration-policy.md`
 
 Dies ermöglicht Nachverfolgbarkeit von Agentenläufen über Sessions hinweg.
 

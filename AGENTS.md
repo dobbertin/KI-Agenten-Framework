@@ -11,7 +11,7 @@ Detailregeln liegen in `agent-system/` (Policies, Templates, Registry, Communica
 
 **Quell-Framework** (dieses Repo): Agenten arbeiten direkt im Chat. Der Orchestrator ist aktiv, aber der Multi-Chat-Workflow ist optional. Framework-Verbesserungen haben Vorrang. Direkte Bearbeitung von Policies, AGENTS.md, Workflows erlaubt.
 
-**Projekt-Einsatz** (Onboarding-Kopie): Der Multi-Chat-Workflow ist verpflichtend. Agenten werden über Handoff-Prompts in separaten Chat-Fenstern aktiviert. Kommunikation läuft über Inbox/Outbox. Framework-Verbesserungen laufen über `99_FrameworkVerbesserungen/`.
+**Projekt-Einsatz** (Onboarding-Kopie): Der Multi-Chat-Workflow ist der verbindliche Fallback. In Devin gilt Subagent-First bei Profil-Match (`run_subagent`, Inbox-First — Opt-in für Bestandsprojekte, Opt-out dokumentierbar bei Neu-Onboardings; `agent-system/subagent-orchestration-policy.md`). Agenten werden über `run_subagent` oder Handoff-Prompts in separaten Chat-Fenstern aktiviert. Kommunikation läuft über Inbox/Outbox. Framework-Verbesserungen laufen über `99_FrameworkVerbesserungen/`.
 
 ## Sprache
 
@@ -37,7 +37,7 @@ Bei Projekt-Onboarding bereitet der Onboarding Agent die passenden Agent-Regeln 
 
 Der Orchestrator ist über die Root `AGENTS.md` immer aktiv. Er analysiert Aufgaben, identifiziert Agent + Ordner, generiert Handoff-Prompts (nach `agent-system/handoff-prompt-template.md`), weist den User an (neues Chat-Fenster, Ordner, Prompt) und prüft die Inbox auf Nachrichten von fertiggestellten Agenten.
 
-Der Orchestrator steuert keine Agenten direkt. Der User aktiviert Agenten durch Öffnen neuer Chat-Fenster oder manuellen Start. Agenten kommunizieren über Inbox/Outbox.
+Der Orchestrator aktiviert Agenten in Devin über registrierte Subagent-Profile (`run_subagent` — Default bei Profil-Match, Inbox-First) oder über Handoff-Prompts (Multi-Chat, Fallback). Regeln: `agent-system/subagent-orchestration-policy.md`. Der User aktiviert Agenten im Multi-Chat-Fallback durch Öffnen neuer Chat-Fenster oder manuellen Start. Agenten kommunizieren über Inbox/Outbox.
 
 ## Pflicht: Agent-Identifikation
 
@@ -63,7 +63,7 @@ Wiki: `D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 ## Pflicht: Agentenkommunikation
 
-Der Orchestrator ist der **Single Point of Contact** für die gesamte operative Kommunikation. Agenten kommunizieren nicht direkt untereinander. Wenn ein anderer Agent handeln/prüfen/entscheiden soll → strukturierte Nachricht mit Empfehlung an **Orchestrator-Inbox**. Der Orchestrator entscheidet und routet. Der Mensch bleibt die zentrale Brücke zwischen den Chat-Fenstern und aktiviert jeden Agenten manuell.
+Der Orchestrator ist der **Single Point of Contact** für die gesamte operative Kommunikation. Agenten kommunizieren nicht direkt untereinander. Wenn ein anderer Agent handeln/prüfen/entscheiden soll → strukturierte Nachricht mit Empfehlung an **Orchestrator-Inbox**. Der Orchestrator entscheidet und routet. Der Mensch bleibt die zentrale Brücke zwischen den Chat-Fenstern und aktiviert Agenten im Multi-Chat-Fallback manuell; Subagent-Spawns via `run_subagent` (Devin-Default bei Profil-Match) folgen `agent-system/subagent-orchestration-policy.md`.
 
 **Ausnahme**: Governance Change Requests und Governance Review Requests gehen direkt an den Governance Agent. Der Orchestrator erhält eine informative Notiz. Knowledge-Routing bleibt entsprechend der zentralen Kommunikationspolicy.
 

@@ -12,7 +12,7 @@ GitHub: https://github.com/dobbertin/KI-Agenten-Framework
 
 Datum: YYYY-MM-DD
 
-Framework-Version: <git commit hash>
+Framework-Version: <vX.Y | git commit hash> — Installations-Marker; wird vom Update Agent nach jedem erfolgreichem Update-Lauf auf die neue Version gesetzt (GCR-2026-10-25-006)
 
 Onboarding-Typ: greenfield | brownfield
 

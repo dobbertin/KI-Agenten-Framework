@@ -93,7 +93,7 @@ Das Framework hat zwei Betriebsmodi:
 - Self-Improvement läuft direkt über Governance Change Requests
 
 **Projekt-Einsatz** (Onboarding-Kopie in Zielprojekt):
-- Multi-Chat-Workflow ist verpflichtend — Agenten werden über Handoff-Prompts in separaten Chat-Fenstern aktiviert
+- Multi-Chat-Workflow ist der verbindliche Fallback — in Devin gilt Subagent-First bei Profil-Match (`run_subagent`, Inbox-First — Opt-in für Bestandsprojekte, Opt-out dokumentierbar bei Neu-Onboardings); Agenten werden über `run_subagent` oder Handoff-Prompts in separaten Chat-Fenstern aktiviert (`agent-system/subagent-orchestration-policy.md`)
 - Kommunikation läuft ausschließlich über Inbox/Outbox
 - Framework-Verbesserungen laufen über `99_FrameworkVerbesserungen/` und werden ins Quell-Framework zurückgesynced
 - Agent-Regeln werden als `AGENTS.md` in Projektordner kopiert (nicht aus `agent-system/agents/` geladen)
@@ -137,11 +137,11 @@ Der Orchestrator ist über die Root `AGENTS.md` immer aktiv. Er:
 - prüft Inbox auf Nachrichten von fertiggestellten Agenten
 - plant nächste Schritte
 
-Der Orchestrator steuert keine Agenten direkt. Der User aktiviert Agenten durch Öffnen neuer Chat-Fenster oder manuellen Start. Agenten erzeugen strukturierte Nachrichten für den vorgesehenen Empfänger. Der Mensch aktiviert Folgeagenten in separaten Chats und bleibt die zentrale Brücke zwischen den Agenten. Operative Routing-Entscheidungen liegen beim Orchestrator. Governance-Nachrichten (GCRs, Self-Improvement-Vorschläge) dürfen direkt an den Governance Agent gehen — der Orchestrator wird informativ benachrichtigt. Der Mensch bleibt finale Entscheidungsinstanz.
+Der Orchestrator aktiviert Agenten in Devin per Subagent-Spawn (`run_subagent`, Default bei Profil-Match, Inbox-First) oder über Handoff-Prompts (Multi-Chat, Fallback — Regeln `agent-system/subagent-orchestration-policy.md`). Agenten erzeugen strukturierte Nachrichten für den vorgesehenen Empfänger. Der Mensch aktiviert Folgeagenten in separaten Chats und bleibt die zentrale Brücke zwischen den Agenten. Operative Routing-Entscheidungen liegen beim Orchestrator. Governance-Nachrichten (GCRs, Self-Improvement-Vorschläge) dürfen direkt an den Governance Agent gehen — der Orchestrator wird informativ benachrichtigt. Der Mensch bleibt finale Entscheidungsinstanz.
 
 ### Mensch als zentrale Steuerungsinstanz
 
-Der Mensch ist die Brücke zwischen den Chat-Fenstern. Agenten können sich nicht selbst aktivieren. Der Orchestrator erzeugt nur Handoffs und Empfehlungen. Der Orchestrator startet keine Agenten und öffnet keine Chats selbst. Agenten dürfen keine selbstständigen Workflow-Chains ausführen. Workflow-Chains sind lediglich Planungs- und Empfehlungsvorschläge für den Menschen.
+Der Mensch ist die Brücke zwischen den Chat-Fenstern. Agenten können sich nicht selbst aktivieren. Der Orchestrator erzeugt nur Handoffs und Empfehlungen. Im Multi-Chat-Modus startet der Orchestrator keine Agenten und öffnet keine Chats selbst; Subagent-Spawns via `run_subagent` sind dagegen delegierte Orchestrator-Aufgabe (Transparenz-Protokoll in `agent-system/subagent-orchestration-policy.md`). Agenten dürfen keine selbstständigen Workflow-Chains ausführen. Workflow-Chains sind lediglich Planungs- und Empfehlungsvorschläge für den Menschen.
 
 Verbindlicher Ablauf:
 
@@ -157,6 +157,8 @@ Verbindlicher Ablauf:
 10. Mensch meldet dem Orchestrator, dass der Agent fertig ist.
 11. Orchestrator prüft Ergebnis und Inbox.
 12. Mensch entscheidet über nächste Schritte, QS, Commit, Push oder Abbruch.
+
+Hinweis: Im Subagent-Modus (Devin-Default bei Profil-Match) entfallen die Schritte 6–7 — der Orchestrator schreibt zuvor die TaskAssignment in die Ziel-Inbox (Inbox-First) und spawnt via `run_subagent`; die Parent-Session läuft weiter, kein Chat-Fenster und kein Orchestrator-Session-Handoff nötig. Details: `agent-system/subagent-orchestration-policy.md`.
 
 ### Multi-Chat-Workflow
 

@@ -1,5 +1,13 @@
 # Framework Sync-Log
 
+## 2026-10-25 quelle-zu-projekt | GCR-002/003-Umsetzung → OWS Sync-Kandidat
+
+- Source: D:\Arbeit\KI-Agenten-Framework
+- Target: D:\Arbeit\Open Workspace Stack
+- Action: Sync-Kandidat registriert — GCR-002 Messaging-Fixes (TaskAssignment/TaskResult-Kanonik, Verifikations-Doppelregel, optionales Findings-Feld, github-README) + GCR-003 Subagent-Orchestrierung (neue Policy, Profile `.agents/`+`.devin/`, kiaf-explore-Agent, model-whitelist)
+- Status: ausstehend — erfordert menschliche Freigabe + OWS-seitige Umsetzung (OWS-GCR-Prozess)
+- Notes: Subagent-Modus für OWS = Opt-in (A-5): OWS-Root-AGENTS.md deklariert „Multi-Chat-Workflow verpflichtend" — Übernahme nur mit expliziter Freigabe im OWS-Projekt; Multi-Chat bleibt Fallback. devin ≥ v3000.11.1 nötig für write-fähige Profile.
+
 ## 2026-10-25 projekt-zu-quelle | OWS Sync-back (T-SYNC-001)
 
 - Source: D:\Arbeit\Open Workspace Stack (Onboarding 2026-07-12, Quell-Stand 316876a)

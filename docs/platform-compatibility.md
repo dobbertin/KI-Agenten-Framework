@@ -93,6 +93,17 @@ Quellen:
 - https://docs.devin.ai/cli/extensibility/configuration
 - https://docs.devin.ai/cli/reference/configuration/read-config-from
 
+### Devin Custom Subagents (Devin-only, Subagent-First)
+
+Devin Desktop/CLI unterstützt Custom Subagent-Profile, die der Orchestrator per `run_subagent`-Tool spawnen kann (Foreground/Background). Profil = Markdown-Datei mit YAML-Frontmatter (`name`, `description`, `model`, `allowed-tools`, `max-nesting`) + System-Prompt-Body.
+
+- **Ablage**: `.agents/agents/` = kanonisch, `.devin/agents/` = gespiegelte Kopie (Devin-Discovery). Beide Pfade werden im Betrieb aufgenommen (verifiziert in T-POC-001).
+- **Mindestversion**: `write`-Grant via `allowed-tools` erfordert devin ≥ v3000.11.1 (darunter: orchestrierter Fallback ohne eigene Mailbox-Schreibung).
+- **Aufnahme**: Profile werden bei Session-Start entdeckt — neue/geänderte Profile brauchen eine neue Devin-Session.
+- **Windsurf/Cascade**: kein Äquivalent — dort bleibt der Multi-Chat-Workflow der einzige Aktivierungsweg.
+
+Verbindliche Betriebsregeln (Subagent-First-Default in Devin, Inbox-First-Ablauf, Fallback-Katalog, Profil-Governance, QS-Pflicht, Projekt-Modus): `agent-system/subagent-orchestration-policy.md`.
+
 ## Framework-Konsequenzen
 
 ### Was plattformneutral funktioniert
@@ -155,7 +166,7 @@ Unabhängig von der Plattform gilt:
 - **Skills** werden je nach Plattform automatisch erkannt oder manuell aufgerufen.
 - **Workflows** sind manuell — keine Plattform führt sie automatisch aus.
 - **Devin CLI** darf nicht als Workflow-kompatibel vorausgesetzt werden.
-- Der Mensch bleibt auch bei Devin für Agentenaktivierung und Workflow-Start verantwortlich.
+- Der Mensch bleibt für Workflow-Start und Agentenaktivierung im Multi-Chat-Fallback verantwortlich; Subagent-Spawns via `run_subagent` (Devin-Default bei Profil-Match) sind delegierte Orchestrator-Aufgabe (siehe Abschnitt „Devin Custom Subagents").
 - Keine Formulierung darf suggerieren, dass Devin den gesamten Multi-Chat-Prozess selbstständig orchestriert.
 - `.windsurf/` darf als gemeinsamer Framework-Standard verwendet werden.
 - `.devin/` kann für ein reines Devin-Projekt optional zusätzlich oder bevorzugt verwendet werden.

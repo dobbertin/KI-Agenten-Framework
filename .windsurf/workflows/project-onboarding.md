@@ -49,6 +49,7 @@ Ask the human and confirm all of the following before proceeding. Do not guess a
 13. Lint command
 14. Wiki path (if knowledge preservation is needed)
 15. Whether to use `.windsurf/`, `.devin/`, or both directories
+16. Subagent mode (Devin Custom Subagents): enable or document opt-out? (see `agent-system/subagent-orchestration-policy.md` — new onboardings: opt-out documentable; Multi-Chat remains fallback)
 
 Only after the human confirms all points may onboarding proceed.
 
@@ -69,6 +70,7 @@ Copy from source framework:
 - `.windsurf/` (complete)
 - `AGENTS.md` (template)
 - `docs/platform-compatibility.md` (referenced by Root AGENTS.md and skill-policy.md)
+- `.agents/agents/` + `.devin/agents/` (subagent profiles — only if subagent mode is active, see question 16; on opt-out, omit and document the opt-out in the Root AGENTS.md)
 
 ### 6. Adapt project-specific paths
 

@@ -37,7 +37,7 @@ Das Produkt-Repository enthält:
 - `agent-system/` (Policies, Templates, Agent-Bibliothek)
 - Agentenspezifische `AGENTS.md` (Bibliothek unter `agent-system/agents/<name>/`)
 - `handoff-prompt-template.md` (Orchestrator→Agent Handoff)
-- Policies (12 Dateien)
+- Policies (13 Dateien)
 - Workflows (25 unter `.windsurf/workflows/`)
 - Skills (5 unter `.windsurf/skills/`)
 - Dokumentation (`docs/`)
@@ -78,6 +78,7 @@ Alle Agenten mit AGENTS.md definiert:
 - Test Agent
 - DevOps Agent
 - GitHub Agent
+- kiaf-explore Subagent (Devin-Profil)
 
 ## Zentrale Policies
 
@@ -96,6 +97,7 @@ Aktuell vorhanden:
 - Insight Evaluation Policy
 - Session Continuity Policy
 - Project Structure Policy
+- Subagent Orchestration Policy
 
 ## Zentrale Workflows
 
@@ -156,7 +158,7 @@ Bei Projekt-Onboarding kopiert der Onboarding Agent die passenden Agent-Regeln a
 
 **Quell-Framework** (dieses Repo): Agenten arbeiten direkt im Chat. Multi-Chat optional. Framework-Verbesserungen haben Vorrang. Direkte Bearbeitung von Policies, AGENTS.md, Workflows erlaubt.
 
-**Projekt-Einsatz** (Onboarding-Kopie): Multi-Chat verpflichtend. Agenten über Handoff-Prompts in separaten Chat-Fenstern. Kommunikation über Inbox/Outbox. Verbesserungen über `99_FrameworkVerbesserungen/`.
+**Projekt-Einsatz** (Onboarding-Kopie): Multi-Chat verbindlicher Fallback; in Devin Subagent-First bei Profil-Match (`run_subagent`, Inbox-First — Opt-in für Bestandsprojekte, Opt-out dokumentierbar bei Neu-Onboardings; `agent-system/subagent-orchestration-policy.md`). Agenten über `run_subagent` oder Handoff-Prompts in separaten Chat-Fenstern. Kommunikation über Inbox/Outbox. Verbesserungen über `99_FrameworkVerbesserungen/`.
 
 ## Orchestrator-as-Hub
 
@@ -188,6 +190,8 @@ Chat 1 (Root): Orchestrator → Handoff-Prompt → "Öffne Chat 2 in <ordner>"
 Chat 2 (<ordner>): User fügt Prompt ein → AGENTS.md auto-aktiv → Agent arbeitet → Abschlussmeldung an Orchestrator-Inbox
 Chat 1 (Root): User "Agent fertig" → Orchestrator liest Inbox → QS-Trigger prüfen → nächster Schritt
 ```
+
+Default in Devin (bei Profil-Match): Der Orchestrator schreibt die TaskAssignment in die Ziel-Inbox (Inbox-First) und aktiviert das registrierte `kiaf-`-Profil per `run_subagent` — TaskResults landen ebenfalls in der Orchestrator-Inbox (Zwei-Kopien-Modell). Multi-Chat bleibt der dokumentierte Fallback. Regeln: `agent-system/subagent-orchestration-policy.md`.
 
 ## Agent-Identifikation
 

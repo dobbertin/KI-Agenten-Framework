@@ -30,6 +30,7 @@ For product repository changes:
 - active wiki folders must not be recreated
 - `_archive/` must not be modified unless explicitly requested
 - backups must be created before replacing files
+- bei Änderung an `.agents/agents/` oder `.devin/agents/`: Identität beider Profil-Kopien per diff verifizieren (Drift-Check, `agent-system/subagent-orchestration-policy.md`)
 
 ## Git Operation Preflight
 

@@ -61,7 +61,8 @@ Path pattern:
 
 Use these message types:
 
-- `TaskRequest` 
+- `TaskAssignment` (Auftrag an einen Agenten — kanonisch; `TaskRequest` ist deprecated Alias, nur in historischen Nachrichten/Archiven)
+- `TaskResult` (Ergebnis-Meldung eines Agenten)
 - `KnowledgeIngestRequest` 
 - `DecisionRequest` 
 - `ReviewRequest` 
@@ -215,7 +216,7 @@ Jeder Task durchläuft einen definierten Lifecycle. Der Orchestrator vergibt die
 
 Übergänge:
 
-- `pending → assigned`: Orchestrator generiert Handoff-Prompt
+- `pending → assigned`: Orchestrator generiert Handoff-Prompt (Multi-Chat-Fallback) oder — Devin-Default bei Profil-Match — schreibt die Inbox-TaskAssignment und startet den Subagent-Spawn via `run_subagent` (`agent-system/subagent-orchestration-policy.md`)
 - `assigned → in-progress`: Agent bestätigt Start (siehe Handoff-Prompt-Template)
 - `in-progress → done`: Agent meldet Fertig, Akzeptanzkriterien erfüllt
 - `in-progress → blocked`: Agent meldet Blockade
@@ -252,9 +253,14 @@ Alle operativen Nachrichten laufen über den Orchestrator. Governance-Nachrichte
 Beide Dateien (Source-Outbox + Target-Inbox) müssen dieselbe Message-ID enthalten.
 Verarbeitete Inbox-Nachrichten werden nach `archive/` verschoben.
 
-**Verifikationspflicht:** Vor Aushändigung eines Handoff-Prompts verifiziert der Orchestrator per Datei-Listing, dass die Target-Inbox-Kopie physisch existiert. Pflicht für alle Nachrichten mit Handlungspflicht — bei einem Batch für alle Zustellkopien; bei Info-Notizen stichprobenartig.
+**Verifikationspflicht (doppelt angelegt):**
+
+1. **Source Agent:** verifiziert per Datei-Listing, dass die eigene Target-Inbox-Zustellkopie physisch existiert — immer bei Nachrichten mit Handlungspflicht, bei Info-Notizen stichprobenartig. Schreib-Erfolg allein gilt nicht als Zustellnachweis.
+2. **Orchestrator:** verifiziert zusätzlich vor Aushändigung von Handoff-Prompts alle Zustellkopien des Batchs per Datei-Listing.
 
 **Fehlerfall fehlende Target-Inbox-Kopie:** Arbeiten auf Basis der Source-Outbox-Datei ist erlaubt; die Abweichung muss im TaskResult gemeldet werden. Der Orchestrator stellt die Kopie nach. Details: `.windsurf/skills/agent-message-routing/delivery-model.md`.
+
+**Subagent-Tasks (Inbox-First):** Der Orchestrator schreibt die TaskAssignment vor dem Spawn in die Ziel-Inbox (Zwei-Kopien, Delivery-Check); der minimale Spawn-Prompt verweist nur darauf. Subagent-TaskResults folgen demselben Zwei-Kopien-Modell (Source-Outbox + Orchestrator-Inbox). Der Orchestrator archiviert die verarbeitete Ziel-Inbox-TaskAssignment nach TaskResult-Eingang. Sonderregeln (Verifikations-Spawns, M-5a-Fallback, QS-Pflicht): `agent-system/subagent-orchestration-policy.md`.
 
 Kein `done/`-Ordner.
 

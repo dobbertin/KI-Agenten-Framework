@@ -32,12 +32,10 @@ Beim Verarbeiten gilt:
 
 ## Verifikation beim Senden
 
-Beim Senden gilt zusätzlich:
+Die Verifikationspflicht ist doppelt angelegt:
 
-1. Der Source Agent verifiziert per Datei-Listing, dass die Target-Inbox-Datei physisch existiert. Schreib-Erfolg allein gilt nicht als Zustellnachweis.
-2. Pflicht für TaskAssignments und alle Nachrichten mit Handlungspflicht — immer vor Aushändigung des Handoff-Prompts.
-3. Bei einem Handoff-Batch müssen alle Zustellkopien des Batchs verifiziert sein, bevor irgendein Prompt des Batchs ausgehändigt wird.
-4. Bei Info-Notizen ohne Handlungspflicht genügt ein stichprobenartiger Check.
+1. **Source Agent:** verifiziert per Datei-Listing, dass die Target-Inbox-Datei physisch existiert. Schreib-Erfolg allein gilt nicht als Zustellnachweis. Pflicht für TaskAssignments und alle Nachrichten mit Handlungspflicht; bei Info-Notizen ohne Handlungspflicht genügt ein stichprobenartiger Check.
+2. **Orchestrator:** verifiziert zusätzlich vor Aushändigung eines Handoff-Prompts per Datei-Listing, dass die Target-Inbox-Kopie physisch existiert. Bei einem Handoff-Batch müssen alle Zustellkopien des Batchs verifiziert sein, bevor irgendein Prompt des Batchs ausgehändigt wird.
 
 ## Fehlerfall: fehlende Target-Inbox-Kopie
 

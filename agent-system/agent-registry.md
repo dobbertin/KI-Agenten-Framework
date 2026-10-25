@@ -295,6 +295,26 @@ Mailbox:
 
 ---
 
+### Update Agent
+
+Primary role:
+
+- Framework-Updates in onboardeten Projekten ausführen (Quelle → Projekt)
+- versionierte Update-Pakete `framework-updates/update-vX.Y.md` erzeugen (quellseitig)
+- `agent-system/framework-update-prompt-template.md` pflegen
+- Vier-Klassen-Manifest anwenden (add/replace/merge/preserve), sync-log schreiben
+
+Use when:
+
+- ein versioniertes Framework-Update in ein Projekt eingespielt werden soll
+- ein Update-Paket oder Trigger-Prompt für ein Zielprojekt erzeugt werden soll
+
+Mailbox:
+
+`agent-system/agents/update/inbox/` 
+
+---
+
 ### License Agent
 
 Primary role:
@@ -316,23 +336,27 @@ Mailbox:
 
 ---
 
-### kiaf-explore (PoC-Subagent, T-POC-001)
+### kiaf-explore (Subagent)
 
 Primary role:
 
 - Devin Custom Subagent (Profil `.agents/agents/kiaf-explore.md`)
 - read-only Recherche-Worker, vom Orchestrator per `run_subagent` delegiert
 - eigene Mailbox — schreibt TaskResult selbst (outbox + Orchestrator-Inbox)
-- PoC-Scope: GCR-2026-10-25-001 (Accepted adapt), Design `docs/poc-subagent-orchestrierung-design.md`
+- regulärer Subagent: Adoption GCR-2026-10-25-003 (Accepted adapt); historisch PoC T-POC-001 / GCR-001, Design `docs/poc-subagent-orchestrierung-design.md`
 
 Use when:
 
-- risikoarme Recherche-/Konsistenzprüfungs-Tasks an Subagent delegiert werden (PoC)
+- risikoarme Recherche-/Konsistenzprüfungs-Tasks an Subagent delegiert werden
 - nur vom Orchestrator spawnbar — Orchestrator-as-Hub
 
 Mailbox:
 
 `agent-system/agents/kiaf-explore/inbox/` 
+
+## Subagent-Profile (`kiaf-*`)
+
+Subagent-Profile (Devin Custom Subagents) erhalten einen Registry-Eintrag und eine eigene Mailbox wie Fachagenten. Ablage: `.agents/agents/` (kanonisch) + `.devin/agents/` (gespiegelte Kopie). Aktivierung nur durch den Orchestrator via `run_subagent`. Regeln: `agent-system/subagent-orchestration-policy.md`.
 
 ## Rule
 

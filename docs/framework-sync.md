@@ -62,6 +62,8 @@ Format:
 - Notes:
 ```
 
+Bei `quelle-zu-projekt` den Update-Stand/Fassung vermerken (z.B. `update-v1.0.md`, Quell-Commit) — im Feld Action.
+
 Richtung: `projekt-zu-quelle` oder `quelle-zu-projekt`
 
 ## Sync: Projekt → Quell-Framework
@@ -138,6 +140,16 @@ sync-log.md aktualisieren
 
 ## Sync: Quell-Framework → Projekt
 
+### Standardweg: versioniertes Update-Paket + Trigger-Prompt
+
+Der Standardweg ist der Framework-Update-Mechanismus (GCR-2026-10-25-006): versionierte Pakete `framework-updates/update-vX.Y.md` im Quell-Repo (committed, Target-State-Manifest, kumulatives Changelog) + kurzer Trigger-Prompt, den der Mensch in den Orchestrator-Chat des Zielprojekts einfügt. Der Ziel-Orchestrator aktiviert den **Update Agent** (TaskAssignment an `agent-system/agents/update/inbox/`), der Paket + Quell-Dateien direkt liest und das Vier-Klassen-Manifest anwendet (`add` / `replace` nur nach Ist-Stand-Diff / `merge` substitutions-aware / `preserve`).
+
+- **Versionssprung-Regel**: immer das neueste Paket einspielen — das Target-State-Manifest deckt alle Zwischenversionen ab, kein Zwischenpaket nötig. Ist-Version liest der Update Agent aus `.framework-source.md`.
+- **Opt-in-Disziplin**: Opt-in-Features (z.B. Subagent-Modus) kommen als Entscheidungs-Briefing im Paket, nie als Manifest-Eintrag — Anwendung erst nach Opt-in-Freigabe.
+- **Ausweichweg**: Ist das Quell-Repo vom Zielprojekt nicht lesbar, wird der Paket-Inhalt in den Trigger-Prompt eingebettet.
+
+Template + Details: `agent-system/framework-update-prompt-template.md`. Owner: Update Agent (`agent-system/agents/update/`).
+
 ### Auslöser
 
 Das Quell-Framework wurde verbessert und ein aktives Projekt soll profitieren.
@@ -149,20 +161,29 @@ Quell-Framework wurde aktualisiert (Commit/Tag)
     ↓
 Mensch entscheidet: Update an Projekt X verteilen?
     ↓
-Bei Freigabe: gezielte Dateien aus Quell-Framework kopieren
-  - nur geänderte Dateien
-  - projekt-spezifische Anpassungen preservation
-  - Pfade nicht überschreiben
+Update Agent erzeugt/prüft versioniertes Paket + Trigger-Prompt (quellseitig)
     ↓
-sync-log.md im Projekt aktualisieren
+Mensch fügt Trigger-Prompt im Orchestrator-Chat des Zielprojekts ein
     ↓
-Mensch im Projekt freigeben lassen für Commit
+Ziel-Orchestrator erzeugt TaskAssignment → Update Agent wendet Manifest an
+  - add / replace (nur nach Ist-Stand-Diff) / merge / preserve
+  - projekt-spezifische Anpassungen bleiben erhalten
+  - Framework-Version in .framework-source.md wird gesetzt
+    ↓
+sync-log.md im Projekt aktualisieren (Zwei-Seiten-Log)
+    ↓
+Ziel-Orchestrator holt Commit-Freigabe beim Menschen ein
 ```
+
+### Ausweichweg: manuelles Copy-Paste
+
+Dokumentierter Ausweichweg (z.B. wenn der Update-Agent-Mechanismus im Projekt nicht verfügbar ist): gezielte Dateien aus dem Quell-Framework kopieren — nur geänderte Dateien, projekt-spezifische Anpassungen schonen, Pfade nicht überschreiben, sync-log pflegen, Commit-Freigabe einholen.
 
 ### Vorsicht
 
 - projekt-spezifische Anpassungen dürfen nicht überschrieben werden
-- `runtime-context.md`, `AGENTS.md`, `.framework-source.md` nicht überschreiben
+- `runtime-context.md`, `AGENTS.md`, `.framework-source.md` nicht überschreiben (bei `.framework-source.md` nur `Framework-Version` nach erfolgreichem Lauf setzen)
+- Nie-Liste beachten (B-6-2): Quell-GCRs, Mailbox-Runtime, `session-status.md`, Projekt-`docs/` (außer explizit gelistet), projekt-instantiierte Policies
 - nur Framework-Strukturdateien (Policies, Workflows, Skills, Agent-Definitionen) updaten
 - nach Update Verifikation durchführen
 
@@ -180,6 +201,14 @@ Der Governance Agent besitzt den gesamten Sync-back-Prozess (Projekt → Quelle)
 - er aktualisiert `sync-log.md` im Quell-Framework
 - er bereitet einen vorgeschlagenen `sync-log.md`-Eintrag für das Projekt vor (ohne das Projekt direkt zu ändern)
 - GCR-Ablage-Regel beachten: GCR-Dokumente in `agent-system/governance-change-requests/`, Framework-Beobachtungen in `99_FrameworkVerbesserungen/framework-observations/` (Details: `agent-system/governance-change-requests/README.md`)
+
+### Update Agent (Sync-Ausführung Quelle → Projekt)
+
+Der Update Agent besitzt den Update-Mechanismus Quelle → Projekt (GCR-2026-10-25-006, B-6-3):
+
+- er pflegt `agent-system/framework-update-prompt-template.md` und erzeugt versionierte Pakete in `framework-updates/` (quellseitig)
+- er führt Updates projektseitig aus: Manifest abarbeiten, Ist-Stand-Diffs, Preservation/Substitution, `Framework-Version` setzen, sync-log-Eintrag
+- er informiert den Orchestrator per TaskResult; regelhaltige Paket-Inhalte meldet er dem Governance Agent (Notiz, Review optional)
 
 ### Orchestrator (Projekt-Übersicht)
 

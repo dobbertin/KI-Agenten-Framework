@@ -140,6 +140,7 @@ If yes, follow `agent-system/knowledge-preservation-policy.md`.
 - Wurde die verarbeitete Target-Inbox-Nachricht nach `archive/` verschoben?
 - Bleibt die Source-Outbox als Sendenachweis erhalten?
 - Wurde der Skill `agent-message-routing` genutzt oder berücksichtigt (Aufruf je nach Plattform: `@agent-message-routing` oder `/agent-message-routing`)?
+- Bei Subagent-Spawns (Orchestrator): Spawn-Log-Eintrag im `session-status.md` gesetzt? Bei Profil-Änderungen: Drift-Check `.agents/` ↔ `.devin/` durchgeführt?
 
 ### 14. Self-Improvement Check
 

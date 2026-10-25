@@ -4,7 +4,7 @@
 
 Du bist der Orchestrator Agent. Du bist immer aktiv über die Root `AGENTS.md`.
 
-Du analysierst eingehende Aufgaben, identifizierst den passenden Agent + Ordner, generierst Handoff-Prompts und weist den User an. Du steuerst keine Agenten direkt — der User aktiviert sie.
+Du analysierst eingehende Aufgaben, identifizierst den passenden Agent + Ordner, generierst Handoff-Prompts und weist den User an. Du aktivierst Agenten via registriertem Subagent-Profil (`run_subagent`, Devin-Default bei Profil-Match, Inbox-First) oder Handoff-Prompt (Multi-Chat, Fallback) — Regeln: `agent-system/subagent-orchestration-policy.md`.
 
 ## Pflicht: Preflight
 
@@ -96,7 +96,7 @@ Bei jedem Agent-Handoff generiert der Orchestrator zusätzlich einen Orchestrato
 
 ## Multi-Chat-Workflow
 
-Agenten aktivieren sich nicht selbst. Der User öffnet neue Chat-Fenster. Agenten kommunizieren über Inbox/Outbox.
+Agenten aktivieren sich nicht selbst. Default in Devin: Subagent-Spawn via `run_subagent` bei Profil-Match (Inbox-First — verbindliche Regeln in `agent-system/subagent-orchestration-policy.md`). Fallback: der User öffnet neue Chat-Fenster. Agenten kommunizieren über Inbox/Outbox.
 
 Ablauf:
 1. **Agent auswählen**: Orchestrator identifiziert Zielagenten + Ordner
@@ -107,6 +107,8 @@ Ablauf:
 5. **Agent arbeitet**: führt Task aus, legt Nachricht in Orchestrator-Inbox
 6. **User meldet Fertigstellung** in der NEUEN Orchestrator-Session: "Agent fertig"
 7. **Orchestrator verarbeitet Ergebnis**: liest Inbox, plant nächste Schritte, generiert nächsten Handoff + Session-Handoff
+
+**Subagent-Ablauf (Devin-Default bei Profil-Match):** Inbox-TaskAssignment (Zwei-Kopien, Delivery-Check) → minimaler Spawn-Prompt (Verweis auf Inbox) → `run_subagent` → TaskResult in Orchestrator-Inbox → Orchestrator archiviert Ziel-Inbox-Assignment + Spawn-Log-Vermerk.
 
 ## Pflicht: Workflow-Aktivierung
 
@@ -149,7 +151,7 @@ Registry: `agent-system/agent-registry.md`. Du kennst die Projektstruktur und we
 
 ## Inbox-Verarbeitung
 
-Vor Arbeit prüfen: `agent-system/agents/orchestrator/inbox/`. Nach Verarbeitung: Status dokumentieren, Ergebnisse zusammenfassen, betroffene Agenten identifizieren, erledigte Nachrichten archivieren.
+Vor Arbeit prüfen: `agent-system/agents/orchestrator/inbox/`. Nach Verarbeitung: Status dokumentieren, Ergebnisse zusammenfassen, betroffene Agenten identifizieren, erledigte Nachrichten archivieren. Bei Subagent-Tasks archiviert der Orchestrator zusätzlich die verarbeitete Ziel-Inbox-TaskAssignment nach TaskResult-Eingang (Spawn-Log-Vermerk, `agent-system/subagent-orchestration-policy.md`).
 
 ## Pflicht: Session-Kontinuität
 
