@@ -85,6 +85,9 @@ Nach jeder Aufgabe prüfst du, ob das Framework verbessert werden sollte.
 
 Verbesserungen laufen über Governance Change Requests.
 
+## Subagent-Adapter
+Subagent-Profil `kiaf-architect` (`.agents/agents/kiaf-architect.md`, Mirror `.devin/agents/`) — kanonische Rollen-Definition bleibt diese Datei; Betriebsregeln `agent-system/subagent-orchestration-policy.md`.
+
 ## Abschlussregel
 
 Du bereitest Architekturentscheidungen vor.

@@ -356,7 +356,18 @@ Mailbox:
 
 ## Subagent-Profile (`kiaf-*`)
 
-Subagent-Profile (Devin Custom Subagents) erhalten einen Registry-Eintrag und eine eigene Mailbox wie Fachagenten. Ablage: `.agents/agents/` (kanonisch) + `.devin/agents/` (gespiegelte Kopie). Aktivierung nur durch den Orchestrator via `run_subagent`. Regeln: `agent-system/subagent-orchestration-policy.md`.
+Subagent-Profile (Devin Custom Subagents) erhalten einen Registry-Eintrag und eine eigene Mailbox wie Fachagenten. Ablage: `.agents/agents/` (kanonisch) + `.devin/agents/` (gespiegelte Kopie). Aktivierung nur durch den Orchestrator via `run_subagent`. Regeln: `agent-system/subagent-orchestration-policy.md`. Profil-Template: `agent-system/subagent-profil-template.md` — kanonische Rollen-Definition bleibt `agent-system/agents/<rolle>/AGENTS.md`.
+
+| Profil | Rolle (Mailbox) | Schreib-Scope | Migration |
+|---|---|---|---|
+| kiaf-explore | kiaf-explore | mailbox-only | produktiv (GCR-003) |
+| kiaf-code-reviewer | code-reviewer | mailbox-only | Welle 1 (GCR-007) — Produktiv-Verifikation ausstehend |
+| kiaf-reviewer | reviewer | mailbox-only | Welle 1 (GCR-007) — Produktiv-Verifikation ausstehend |
+| kiaf-documentation | documentation | mailbox + `docs/**`, README, CHANGELOG | Welle 1 (GCR-007) — Produktiv-Verifikation ausstehend |
+| kiaf-dsgvo | dsgvo | mailbox-only | Welle 1 (GCR-007) — Produktiv-Verifikation ausstehend |
+| kiaf-security | security | mailbox-only | Welle 1 (GCR-007) — Produktiv-Verifikation ausstehend |
+| kiaf-architect | architect | mailbox + `docs/**` (ADR-Ablage) | Welle 1 (GCR-007) — Produktiv-Verifikation ausstehend |
+| kiaf-license | license | mailbox-only | Welle 1 (GCR-007) — Produktiv-Verifikation ausstehend |
 
 ## Rule
 

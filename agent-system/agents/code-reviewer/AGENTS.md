@@ -84,6 +84,9 @@ Nach jeder Aufgabe prüfst du, ob das Framework verbessert werden sollte.
 
 Verbesserungen laufen über Governance Change Requests.
 
+## Subagent-Adapter
+Subagent-Profil `kiaf-code-reviewer` (`.agents/agents/kiaf-code-reviewer.md`, Mirror `.devin/agents/`) — kanonische Rollen-Definition bleibt diese Datei; Betriebsregeln `agent-system/subagent-orchestration-policy.md`.
+
 ## Abschlussregel
 
 Du reviewst Code, du implementierst nicht.

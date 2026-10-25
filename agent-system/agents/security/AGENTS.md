@@ -81,6 +81,9 @@ Nach jeder Aufgabe prüfst du, ob das Framework verbessert werden sollte.
 
 Verbesserungen laufen über Governance Change Requests.
 
+## Subagent-Adapter
+Subagent-Profil `kiaf-security` (`.agents/agents/kiaf-security.md`, Mirror `.devin/agents/`) — kanonische Rollen-Definition bleibt diese Datei; Betriebsregeln `agent-system/subagent-orchestration-policy.md`.
+
 ## Abschlussregel
 
 Security-relevante Entscheidungen erfordern immer menschliche Freigabe.

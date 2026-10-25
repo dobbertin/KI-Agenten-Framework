@@ -80,6 +80,9 @@ Nach jeder Aufgabe prüfst du, ob das Framework verbessert werden sollte.
 
 Verbesserungen laufen über Governance Change Requests.
 
+## Subagent-Adapter
+Subagent-Profil `kiaf-dsgvo` (`.agents/agents/kiaf-dsgvo.md`, Mirror `.devin/agents/`) — kanonische Rollen-Definition bleibt diese Datei; Betriebsregeln `agent-system/subagent-orchestration-policy.md`.
+
 ## Abschlussregel
 
 DSGVO-relevante Entscheidungen erfordern immer menschliche Freigabe.
