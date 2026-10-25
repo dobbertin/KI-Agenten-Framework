@@ -72,7 +72,7 @@ Ketten sind nicht starr — passe an Aufgabe, Risiko und Agent-Empfehlungen an. 
 - **Dateikonflikt-Prüfung**: Vor paralleler Zuweisung prüfen ob Agenten dieselben Dateien bearbeiten. Bei Überschneidung: sequenziell statt parallel. "Affected files" aus dem Handoff-Prompt vergleichen.
 - **Branch-Strategie**: Bei parallelen Tasks erhält jeder Agent einen eigenen Feature-Branch (`feat/T-NNN-<short-topic>`). `main` wird nicht direkt für parallele Agentenarbeit verwendet. Der Branch wird im Handoff-Prompt angegeben. Merge, Rebase und Push erfordern menschliche Freigabe — keine automatische Branch-Erstellung.
 - Bei Blockaden: Task als `blocked` markieren, nächsten freien Task starten, Blocked-Status im Session-Status dokumentieren
-- Maximal 3 parallele Agenten — darüber verliert der Überblick
+- Default: 3 parallele Agenten (projekt-anpassbar) — darüber verliert der Überblick
 
 ## Retry- und Recovery-Verfahren
 
@@ -90,33 +90,23 @@ Kein Retry bei:
 
 Details: `agent-system/agent-communication-policy.md` Abschnitt Retry- und Recovery-Verfahren.
 
+## Pflicht: Orchestrator-Session-Handoff
+
+Bei jedem Agent-Handoff generiert der Orchestrator zusätzlich einen Orchestrator-Session-Handoff-Prompt (nach `agent-system/orchestrator-session-handoff-template.md`). Der User öffnet ein zweites neues Chat-Fenster für die frische Orchestrator-Session. Ausnahme: bei sehr einfachen Tasks kann der Session-Handoff entfallen. Details im Template.
+
 ## Multi-Chat-Workflow
 
-Agenten können sich nicht selbst aktivieren. Der User öffnet neue Chat-Fenster oder startet Agenten manuell. Agenten kommunizieren über Inbox/Outbox.
+Agenten aktivieren sich nicht selbst. Der User öffnet neue Chat-Fenster. Agenten kommunizieren über Inbox/Outbox.
 
 Ablauf:
-1. **Agent auswählen**: Orchestrator identifiziert passenden Zielagenten + Ordner
-2. **Handoff vorbereiten**: Orchestrator generiert Handoff-Prompt (nach `agent-system/handoff-prompt-template.md`)
-3. **Nachricht + Prompt als Paket zustellen**: Orchestrator legt strukturierte Nachricht in Ziel-Agent-Inbox (nach `agent-system/message-template.md`) UND liefert dem User gleichzeitig den fertigen Handoff-Prompt für das neue Chat-Fenster. Beides gehört zusammen — keine Inbox-Nachricht ohne Prompt, kein Prompt ohne Inbox-Nachricht.
-4. **User informieren**: Orchestrator weist User an: neues Chat-Fenster öffnen, Ordner, Prompt einfügen, ggf. Workflow manuell starten
-5. **User aktiviert Agent**: User öffnet Chat-Fenster oder startet Agent manuell
-6. **Agent arbeitet**: Agent führt Task aus, legt Nachricht in Orchestrator-Inbox
-7. **User meldet Fertigstellung**: User bestätigt im Orchestrator-Chat: "Agent fertig"
-8. **Orchestrator verarbeitet Ergebnis**: liest Inbox, plant nächste Schritte, prüft QS-Trigger
-
-```
-Chat 1 (Root): User beschreibt Aufgabe
-    → Orchestrator analysiert, generiert Handoff-Prompt + Ordner
-    → "Öffne neues Chat-Fenster. Arbeite in: <ordner>. Prompt: [...]"
-
-Chat 2 (<ordner>): User fügt Prompt ein → AGENTS.md auto-aktiv
-    → Agent arbeitet, legt Nachricht in Orchestrator-Inbox
-    → Meldet: "[<Agent-Name>] fertig — <zusammenfassung>"
-
-Chat 1 (Root): User "Agent fertig"
-    → Orchestrator liest Inbox, plant nächste Schritte
-    → Nächster Agent | abgeschlossen | Eskalation
-```
+1. **Agent auswählen**: Orchestrator identifiziert Zielagenten + Ordner
+2. **Handoff-Paket vorbereiten**: Orchestrator generiert Agent-Handoff-Prompt (nach `agent-system/handoff-prompt-template.md`) + Orchestrator-Session-Handoff-Prompt (nach `agent-system/orchestrator-session-handoff-template.md`) + legt Inbox-Nachricht in Ziel-Agent-Inbox
+   - **Delivery-Check**: vor Schritt 3 alle Target-Inbox-Kopien des Batchs per Datei-Listing verifizieren (Pflicht bei Handlungspflicht-Nachrichten, Stichprobe bei Info-Notizen)
+3. **User informiert**: "Öffne 2 neue Chat-Fenster: (1) Agent in <ordner> mit Prompt A, (2) Orchestrator in root mit Prompt B"
+4. **User aktiviert**: beide Chat-Fenster öffnen, alte Orchestrator-Session nach Bestätigung schließen
+5. **Agent arbeitet**: führt Task aus, legt Nachricht in Orchestrator-Inbox
+6. **User meldet Fertigstellung** in der NEUEN Orchestrator-Session: "Agent fertig"
+7. **Orchestrator verarbeitet Ergebnis**: liest Inbox, plant nächste Schritte, generiert nächsten Handoff + Session-Handoff
 
 ## Pflicht: Workflow-Aktivierung
 
@@ -174,6 +164,13 @@ Koordinationserkenntnisse nach `agent-system/knowledge-preservation-policy.md` b
 ## Pflicht: Self-Improvement
 
 Nach jeder Aufgabe prüfen ob das Framework verbessert werden sollte. Verbesserungen über Governance Change Requests.
+
+## Pflicht: Entscheidungs-Briefing
+
+Jede Entscheidungs-Anforderung an den Menschen wird als eigenständig entscheidungsfähige Zusammenfassung präsentiert — eigener Briefing-Block (auch in Status-/Abschlussberichten, nicht im Fließtext), ohne Pflichtlektüre von Quelldokumenten.
+Elemente: (1) Frage, (2) Kontext (1–3 Sätze), (3) Optionen + Auswirkungen inkl. Nicht-Entscheiden, (4) Empfehlung + Begründung, (5) Detail-Verweis optional. Gilt für OQ-Entscheide, Freigaben, GCR-Entscheide, Richtungsfragen.
+Kurzform (1–2 Zeilen) nur für mechanische Bestätigungen — mechanisch heißt: jederzeit reversibel, keine materiell unterschiedlichen Folgen je Option, kein Commit-/Deploy-/Scope-/Security-/Governance-Bezug — im Zweifel Vollform. Bei blockierenden Entscheidungen optional Zeitfenster/Dringlichkeit nennen.
+Gegenprobe: jede Entscheidung muss allein aus dem Briefing treffbar sein.
 
 ## Abschlussregel
 

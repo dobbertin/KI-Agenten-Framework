@@ -9,6 +9,8 @@
 - Conversation ID gesetzt?
 - Source-Outbox-Datei erstellt?
 - Target-Inbox-Datei erstellt?
+- Target-Inbox-Datei per Datei-Listing physisch verifiziert (nicht nur Schreib-Erfolg angenommen)?
+- Bei Handoff-Batch: alle Zustellkopien verifiziert, bevor Prompts ausgehändigt werden?
 - Beide Dateien enthalten dieselbe Message ID?
 - Status der Target-Inbox: new?
 

@@ -252,6 +252,10 @@ Alle operativen Nachrichten laufen über den Orchestrator. Governance-Nachrichte
 Beide Dateien (Source-Outbox + Target-Inbox) müssen dieselbe Message-ID enthalten.
 Verarbeitete Inbox-Nachrichten werden nach `archive/` verschoben.
 
+**Verifikationspflicht:** Vor Aushändigung eines Handoff-Prompts verifiziert der Orchestrator per Datei-Listing, dass die Target-Inbox-Kopie physisch existiert. Pflicht für alle Nachrichten mit Handlungspflicht — bei einem Batch für alle Zustellkopien; bei Info-Notizen stichprobenartig.
+
+**Fehlerfall fehlende Target-Inbox-Kopie:** Arbeiten auf Basis der Source-Outbox-Datei ist erlaubt; die Abweichung muss im TaskResult gemeldet werden. Der Orchestrator stellt die Kopie nach. Details: `.windsurf/skills/agent-message-routing/delivery-model.md`.
+
 Kein `done/`-Ordner.
 
 ## Final Rule

@@ -59,6 +59,8 @@ Der Task ist erst "done" wenn alle Akzeptanzkriterien erfüllt sind.
 
 Für Commits, Pushs und kritische Änderungen: Mensch fragen.
 
+Live-Ops-Freigabe: <none | Ops-Klasse(n)> — optional; nur aktiv in Projekten mit Ops-Klassen-Policy (z.B. `Klasse A`, `A+`); leer/none = keine Live-Ops delegiert.
+
 ## Workflows
 
 ### Muss manuell aktiviert werden
@@ -104,9 +106,9 @@ Erstelle eine GitHub Actions CI/CD Pipeline für das Projekt.
 
 ## Kontext
 
-- Projekt: Open Workspace Stack
+- Projekt: Beispiel-Projekt
 - Tech-Stack: Node.js, TypeScript, PostgreSQL
-- Repo: https://github.com/dobbertin/OpenStack.git
+- Repo: https://github.com/<org>/<repo>.git
 - Hauptbranch: main
 
 ## Arbeitsbereich
@@ -179,3 +181,4 @@ Wenn fertig:
 - Der Abschluss muss eine Chat-Rückmeldung enthalten, damit der User weiß, dass der Agent fertig ist
 - Jede Rückmeldung an den User muss mit dem Agent-Namen in eckigen Klammern beginnen: `[<Agent-Name>]`
 - Dies gilt für alle Chat-Meldungen, nicht nur den Abschluss — der User muss immer wissen, welcher Agent spricht
+- **Orchestrator-Session-Handoff**: Bei jedem Agent-Handoff generiert der Orchestrator zusätzlich einen Orchestrator-Session-Handoff-Prompt (nach `orchestrator-session-handoff-template.md`). Der User öffnet ein neues Chat-Fenster für die frische Orchestrator-Session. Ausnahme: bei sehr einfachen Tasks kann der Session-Handoff entfallen.

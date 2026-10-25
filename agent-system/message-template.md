@@ -18,6 +18,7 @@ Use this template for agent-to-agent communication.
 - Priority: low / medium / high / critical
 - Status: new / in-progress / blocked / done / archived / cancelled / superseded
 - Human Approval Required: yes / no / unclear
+- Live-Ops-Freigabe: (optional; nur TaskAssignments in Projekten mit Ops-Klassen-Policy — z.B. `Klasse A`, `A+`; leer/none = keine Live-Ops delegiert)
 - Source Outbox Path:
 - Target Inbox Path:
 - Related Message ID:
