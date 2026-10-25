@@ -97,7 +97,7 @@ ASCII-Baum der bestehenden Projektstruktur erstellen und in `docs/project-map.md
 
 - `runtime-context.md`: Projektpfade
 - `preflight-checklist.md`: `git -C` Befehl
-- **Pfad-Verifikation**: Nach allen Anpassungen prüfen — keine Quell-Framework-Pfade (`D:\Arbeit\KI-Agenten-Framework`) in kopierten Dateien. Ausnahme: `.framework-source.md` dokumentiert bewusst den Quell-Pfad.
+- **Pfad-Substitutions-Register + Pfad-Verifikation**: wie Greenfield Schritt 3 — verbindliches Substitutions-Register (Repo-Pfad, Wiki-Pfad, Identitätszeile, GitHub-URL, Plattform-Verzeichnis), Whitelist-Kategorien, Verifizierungs-Grep als Abschluss-Pflicht, kein blindes Global-Replace. Details: `docs/onboarding-greenfield.md` Abschnitt „Pfad-Substitutions-Register + Pfad-Verifikation".
 
 ### 6. Agent-Regeln in Projektordner platzieren
 
@@ -145,5 +145,5 @@ Zusätzlich zu Greenfield-Verifikation:
 - bestehende `README.md` ist erhalten
 - `docs/project-map.md` existiert oder wurde ergänzt
 - Build-, Test- und Lint-Commands in Root-AGENTS.md eingetragen
-- Keine Quell-Framework-Pfade in kopierten Dateien (außer `.framework-source.md`)
+- Verifizierungs-Grep ausgeführt: keine Quell-Framework-Referenzen außerhalb der Whitelist
 - `git diff` zeigt nur Framework-Neuzugänge und `.gitignore`-Ergänzungen

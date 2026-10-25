@@ -107,6 +107,10 @@ Details: `docs/onboarding-greenfield.md`, `docs/onboarding-brownfield.md`.
 
 `99_FrameworkVerbesserungen/` mit `framework-observations/`, `sync-log.md`. Einzige Stelle für Framework-Verbesserungen aus dem Projekt.
 
+## Pflicht: Pfad-Substitutions-Register
+
+Vor dem Anpassen kopierter Framework-Dateien ein verbindliches Substitutions-Register erstellen (Repo-Pfad, Wiki-Pfad, Identitätszeile, GitHub-URL, Plattform-Verzeichnis) und die Whitelist-Kategorien beachten (Onboarding-Dateien, dokumentarische/historische Referenzen, Namensreferenzen, `.framework-source.md`). Abschluss: Verifizierungs-Grep — kein blindes Global-Replace. Details: `docs/onboarding-greenfield.md` Schritt 3.
+
 ## Boundaries
 
 ### Always

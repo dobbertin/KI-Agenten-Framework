@@ -86,9 +86,24 @@ ASCII-Baum der Projektstruktur erstellen und in `docs/project-map.md` ablegen. R
 
 - `git -C` Befehl auf Projektpfad anpassen
 
-#### Pfad-Verifikation
+#### Pfad-Substitutions-Register + Pfad-Verifikation
 
-Nach allen Anpassungen prüfen: keine Quell-Framework-Pfade (`D:\Arbeit\KI-Agenten-Framework`) mehr in kopierten Dateien. Ausnahme: `.framework-source.md` dokumentiert bewusst den Quell-Pfad.
+Vor den Anpassungen ein verbindliches Substitutions-Register erstellen — Liste aller zu ersetzenden Strings:
+
+- Quell-Repo-Pfad (`D:\Arbeit\KI-Agenten-Framework` → Projektpfad)
+- Quell-Wiki-Pfad (`D:\Dokumente\Obsidian\KI-Agenten-Framework` → Projekt-Wiki-Pfad)
+- Identitätszeile `…des KI-Agenten-Frameworks` (Pattern „Du bist der X Agent des …" → Projektname)
+- Quell-GitHub-URL (`github.com/dobbertin/KI-Agenten-Framework` → Projekt-Remote)
+- Plattform-Verzeichnis (`.windsurf/` ↔ `.devin/` je nach Zielplattform)
+
+Whitelist-Kategorien (dürfen Quell-Referenzen behalten):
+
+- Onboarding-Dateien (diese Anleitung, `agent-system/agents/onboarding/`, Onboarding-Workflows — referenzieren absichtlich das Quell-Framework)
+- dokumentarische/historische Referenzen (`session-status.md`, `99_FrameworkVerbesserungen/**`, `governance-change-requests/*.md`)
+- Namensreferenzen auf das Framework selbst („KI-Agenten-Framework" als Framework-Name in Policies und Root `AGENTS.md` — fachlich korrekt)
+- `.framework-source.md` (dokumentiert bewusst den Quell-Pfad)
+
+Nach allen Anpassungen: **Verifizierungs-Grep als Abschluss-Pflicht** über alle kopierten Dateien — keine Quell-Referenzen außerhalb der Whitelist. Ersetzungen immer mit Volltext-Lesen je Datei — kein blindes Global-Replace.
 
 ### 4. Agent-Regeln in Projektordner platzieren
 
@@ -198,5 +213,5 @@ Nach dem Onboarding prüfen:
 - `.framework-source.md` existiert
 - `99_FrameworkVerbesserungen/` existiert mit Unterordnern
 - `.gitignore` enthält Framework-Einträge
-- Keine Quell-Framework-Pfade in kopierten Dateien (außer `.framework-source.md`)
+- Verifizierungs-Grep ausgeführt: keine Quell-Framework-Referenzen außerhalb der Whitelist (Register + Whitelist siehe Schritt 3)
 - `git status` ist clean nach Commit

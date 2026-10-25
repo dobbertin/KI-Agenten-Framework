@@ -86,9 +86,19 @@ Update in all copied files:
 - Enter commands as copy-pasteable code blocks in Root `AGENTS.md`
 - Add reference to `docs/project-map.md` in Root `AGENTS.md`
 
-### 8. Verify no source framework paths remaining
+### 8. Pfad-Substitutions-Register + Verifizierungs-Grep
 
-Check all copied files for `D:\Arbeit\KI-Agenten-Framework` — only `.framework-source.md` should contain it.
+Create a binding substitution register before adapting copied files — the list of all strings to replace:
+
+- source repo path → project path
+- source wiki path → project wiki path
+- identity line `…des KI-Agenten-Frameworks` (agent AGENTS.md pattern „Du bist der X Agent des …") → project name
+- source GitHub URL → project remote
+- platform directory (`.windsurf/` ↔ `.devin/` per target platform)
+
+Whitelist categories (may keep source references): onboarding files, documentary/historical references (`session-status.md`, `99_FrameworkVerbesserungen/**`, `governance-change-requests/*.md`), framework name references, `.framework-source.md`.
+
+Then run the verification grep over all copied files — no source framework paths outside the whitelist. No blind global-replace; read each file in full when substituting.
 
 ### 9. Create marker file
 
