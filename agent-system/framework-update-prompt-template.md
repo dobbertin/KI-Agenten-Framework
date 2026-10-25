@@ -30,6 +30,8 @@ Der Mensch fügt **kein** volles Paket in den Zielprojekt-Chat ein. Zweistufig:
 Bitte aktiviere den Update Agent (TaskAssignment an `agent-system/agents/update/inbox/`):
 - Paket: <quell-repo-pfad>\framework-updates\update-v<X.Y>.md
 - Zielversion: v<X.Y> (Ist-Version aus `.framework-source.md` lesen)
+- Modus: normal | dry-run (dry-run = nur Änderungs-Report, keine Schreibzugriffe)
+- Vorbedingung: sauberer Working Tree im Zielprojekt (oder dedizierter Branch)
 - Hinweise: <pilot-/opt-in-hinweise>
 - Bootstrap (nur falls `agent-system/agents/update/` im Projekt fehlt): zuerst AGENTS.md + Mailbox aus `<quell-repo-pfad>\agent-system\agents\update\` anlegen — danach TaskAssignment.
 
@@ -87,13 +89,19 @@ Pfad-Ersetzungen + Plattform-Verzeichnis (`.windsurf/`↔`.devin/`) — per Verw
 
 ## Ablauf (Update Agent)
 
+0. Vorbedingungen prüfen: sauberer Working Tree oder dedizierter Branch — verschmutzter Tree → an Orchestrator melden, nicht mischen
 1. Ist-Stand prüfen (Versions-Prüfung)
 2. Paket + referenzierte Quell-Dateien lesen
 3. Manifest abarbeiten: `add` → anlegen; `replace` → nur nach Ist-Stand-Diff, divergent = Konflikt an Orchestrator melden; `merge` → substitutions-aware; `preserve` → unangetastet
 4. Opt-in-Briefings präsentieren (siehe unten)
 5. `Framework-Version` in `.framework-source.md` setzen
 6. sync-log-Eintrag schreiben (Zwei-Seiten-Log)
-7. TaskResult an Orchestrator-Inbox → Commit-Freigabe durch Mensch
+7. Verifikation: Datei-Listing der Ziele, Substitutions-Grep, Stichproben-Diff merge-Dateien, Konfliktliste
+8. TaskResult an Orchestrator-Inbox → Commit-Freigabe durch Mensch
+
+**Dry-Run-Modus**: Schritte 0–2 + geplanter Aktion-Report je Manifest-Eintrag + Ist-Stand-Diff-Ergebnisse + Konfliktliste als TaskResult — **keine Schreibzugriffe**. Mensch entscheidet danach über den echten Lauf.
+
+**Rollback**: uncommitted → `git restore`/`git clean` auf betroffene Pfade oder Branch löschen; committed (nur mit Freigabe möglich) → `git revert`.
 
 ## Opt-in-Briefings (B-6-6)
 

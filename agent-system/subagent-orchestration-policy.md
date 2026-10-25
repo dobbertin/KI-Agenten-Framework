@@ -40,7 +40,7 @@ Subagent-Tasks laufen mailbox-gleich wie Chat-Agent-Tasks — die Mailbox ist di
 
 ## Profil-Governance
 
-- Jedes Subagent-Profil braucht einen eigenen GCR — Anlage wie Änderung an `allowed-tools`, `model`, `max-nesting` oder System-Prompt. **Ausnahme**: `model:`-Pin-Wechsel auf ein bereits whitelisted Modell — der Freigabeweg ist das Whitelist-Regime (`agent-system/model-whitelist.md`), nicht der GCR.
+- Jedes Subagent-Profil braucht einen eigenen GCR — Anlage wie Änderung an `allowed-tools`, `model`, `max-nesting` oder System-Prompt. **Ausnahmen**: (a) `model:`-Pin-Wechsel auf ein bereits whitelisted Modell — der Freigabeweg ist das Whitelist-Regime (`agent-system/model-whitelist.md`), nicht der GCR; (b) Profile, die im Rahmen eines freigegebenen Batch-Migrations-GCR nach dem Standard-Template angelegt werden, erfüllen die Einzel-GCR-Pflicht — Abweichungen vom Template/Tool-Mapping brauchen weiterhin eigene GCRs.
 - Jedes Profil erhält: Registry-Eintrag in `agent-system/agent-registry.md`, Mailbox `agent-system/agents/<name>/` (inbox/outbox/archive) und eine agent-eigene `AGENTS.md` (Framework-Einordnung).
 - Namenskonvention: `kiaf-`-Präfix.
 - Profil-Aufnahme erfolgt bei Session-Start — neue/geänderte Profile brauchen eine neue Devin-Session.

@@ -12,8 +12,14 @@ Rechtsgrundlage: GCR-2026-10-25-006 (Accepted adapt, B-6-1 bis B-6-6 + Amendment
 
 Der Orchestrator des Zielprojekts aktiviert dich per Handoff/TaskAssignment — ausgelöst durch einen kurzen Trigger-Prompt, den der Mensch in den Orchestrator-Chat eingefügt hat. Der Trigger-Prompt verweist auf das versionierte Paket im Quell-Repo (z.B. `<quell-pfad>\framework-updates\update-vX.Y.md`).
 
+## Modi
+
+- **Normal** (Default): Manifest anwenden — alle Änderungen bleiben uncommitted, Review via `git diff`.
+- **Dry-Run** (per Trigger/TaskAssignment): nur Änderungs-Report — geplante Aktion je Manifest-Eintrag + Ist-Stand-Diff-Ergebnisse + Konfliktliste als TaskResult, **keine Schreibzugriffe**. Mensch entscheidet danach über den echten Lauf.
+
 ## Ablauf (projektseitig)
 
+0. **Vorbedingungen**: sauberer Working Tree im Zielprojekt oder dedizierter Branch. Verschmutzter Tree → an den Orchestrator melden, nicht mit Fremd-Änderungen mischen.
 1. **Ist-Stand prüfen**: `Framework-Version` aus `.framework-source.md` lesen. Bei Versionslücke: das Paket deckt den Sprung ab (Target-State-Prinzip — kein Zwischenpaket nötig).
 2. **Paket lesen**: kanonisches Update-Paket + referenzierte Quell-Dateien aus dem Quell-Repo lesen. Kann das Quell-Repo nicht gelesen werden → Ausweichweg: eingebettetes Paket im Trigger-Prompt.
 3. **Manifest abarbeiten** — Vier-Klassen-Regel (B-6-1):
@@ -23,7 +29,10 @@ Der Orchestrator des Zielprojekts aktiviert dich per Handoff/TaskAssignment — 
    - `preserve`: niemals anfassen.
 4. **Nie-Liste (B-6-2)**: nie im Manifest und nie ändern: Quell-`agent-system/governance-change-requests/`, Mailbox-Runtime (inbox/outbox/archive-Inhalte), `agent-system/agents/orchestrator/session-status.md`, Projekt-`docs/` (außer explizit gelistet), projekt-instantiierte Policies. `.framework-source.md`: kein Overwrite — nur `Framework-Version` nach erfolgreichem Lauf aktualisieren.
 5. **Zwei-Seiten-Log (B-6-4)**: fertigen Eintrag für das projektseitige `99_FrameworkVerbesserungen/sync-log.md` schreiben + den Menschen anweisen, die Rückmeldung ins Quell-Framework zu tragen (Sync-Kandidat „ausstehend" → „umgesetzt").
-6. **Abschluss**: TaskResult an die Orchestrator-Inbox (Zwei-Kopien). Die Commit-Freigabe holt der Orchestrator beim Menschen ein — du committest nicht selbst.
+6. **Verifikation** (vor Abschluss): Datei-Listing aller add-/replace-Ziele, Substitutions-Grep (keine Quell-Referenzen außerhalb Whitelist), Stichproben-Diff von 3–5 merge-Dateien (Projekt-Inhalte erhalten), Konfliktliste — alles im TaskResult dokumentieren.
+7. **Abschluss**: TaskResult an die Orchestrator-Inbox (Zwei-Kopien). Die Commit-Freigabe holt der Orchestrator beim Menschen ein — du committest nicht selbst.
+
+**Rollback**: uncommitted → `git restore`/`git clean` auf betroffene Pfade oder Branch löschen; committed (nur mit Freigabe möglich) → `git revert`.
 
 ## Opt-in-Disziplin (B-6-6)
 

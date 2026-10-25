@@ -21,6 +21,33 @@
 
 Ist-Version aus `.framework-source.md` im Zielprojekt lesen. OWS wurde bei Quell-Stand `316876a` onboardet (vor Versionierung) — dieses Paket ist die v1.0-Baseline und deckt alle Änderungen seit Onboarding ab. Kein Zwischenpaket nötig.
 
+## Vorbedingungen (vor Start prüfen)
+
+- **Working Tree des Zielprojekts sauber** — unverbundene Änderungen vorher committen oder stashen. Andernfalls ist das Rollback verschmutzt (Update-Änderungen mischen sich mit Fremd-Diffs).
+- **Empfohlen: dedizierter Branch** — z.B. `chore/framework-update-v1.0`. Rollback dann = Branch löschen. Passt zum OWS-Branch-Modell (`feat/T-NNN`).
+- **Bootstrap**: `agent-system/agents/update/` muss im Zielprojekt existieren (liegt bereits vor — uncommitted, wird Teil des Update-Commits).
+- **Devin ≥ v3000.11.1** falls Subagent-Modus-Opt-in erwogen wird.
+
+## Modi
+
+- **Normal** (Default): Manifest wird angewendet — alle Änderungen bleiben uncommitted, Review via `git diff`.
+- **Dry-Run** (per Trigger/TaskAssignment aktivierbar): Update Agent erzeugt **nur einen Änderungs-Report** — geplante Aktion je Manifest-Eintrag + Ist-Stand-Diff-Ergebnisse + Konfliktliste — **ohne eine einzige Datei zu schreiben**. Report als TaskResult an Orchestrator-Inbox; Mensch entscheidet danach über den echten Lauf.
+
+## Verifikation (nach Anwendung, vor Commit-Freigabe)
+
+Der Update Agent führt aus und dokumentiert im TaskResult:
+
+1. **Datei-Listing**: alle add-/replace-Ziele existieren; `.gitkeep`-Mailboxen vollständig
+2. **Substitutions-Grep**: keine Quell-Referenzen (`D:\Arbeit\KI-Agenten-Framework`, `Obsidian\KI-Agenten-Framework`, `.windsurf/`) in geänderten Dateien außerhalb der Whitelist
+3. **Stichproben-Diff**: 3–5 merge-Dateien — Projekt-Inhalte nachweislich erhalten
+4. **Konfliktliste**: divergente replace-/merge-Ziele mit Entscheidung
+
+## Rollback
+
+- **Uncommitted** (Normalfall): `git restore <betroffene Pfade>` + `git clean -fd <add-Pfade>` — oder Branch löschen bei dediziertem Branch
+- **Committed** (sollte nicht vorkommen — Commit-Freigabe liegt beim Menschen): `git revert <commit>` bzw. Branch-Reset
+- Bootstrap-Dateien (`agents/update/`) sind harmlos und dürfen bleiben
+
 ## Datei-Manifest (Target-State)
 
 ### Klasse `add` (neu im Ziel anlegen)
