@@ -92,16 +92,32 @@ if (-not (Test-Path "$Source\agent-system\AGENTS.md")) { throw "Quell-Framework 
 Done "Quell-Framework: $Source"
 if (-not (Test-Path $Target)) {
   if ($Type -eq "brownfield") { Warn "Zielpfad existiert nicht — Brownfield erwartet Bestandsprojekt!" }
-  New-Item -ItemType Directory -Path $Target -Force | Out-Null
-  Done "Zielordner angelegt: $Target"
+  if ($DryRun) { Info "Dry-Run: wuerde Zielordner anlegen: $Target" }
+  else { New-Item -ItemType Directory -Path $Target -Force | Out-Null; Done "Zielordner angelegt: $Target" }
 } else { Done "Zielordner existiert: $Target" }
 
 foreach ($existing in @("agent-system",".devin",".windsurf",".agents")) {
-  if (Test-Path "$Target\$existing") { Warn "Ordner '$existing' existiert bereits im Ziel — Inhalte werden NICHT automatisch gemergt!" }
+  if (Test-Path "$Target\$existing") { Warn "Ordner '$existing' existiert bereits im Ziel — gleichnamige Dateien werden ueberschrieben (kein Merge)!" }
+}
+if (Test-Path "$Target\.framework-source.md") {
+  Warn ".framework-source.md vorhanden — Framework ist bereits installiert! Fuer Updates ist der framework-updates/-Weg (Update Agent) vorgesehen, nicht Neu-Installation."
+}
+if (Test-Path "$Target\.git") {
+  $dirty = @(git -C $Target status --porcelain 2>$null)
+  if ($dirty.Count -gt 0) { Warn "Git Working Tree unsauber ($($dirty.Count) Eintraege) — Empfehlung: vorher committen oder stashen" }
+  else { Done "Git-Repository vorhanden und sauber" }
+} elseif ($Type -eq "greenfield") {
+  if (-not $DryRun) { git -C $Target init --quiet | Out-Null; Done "git init ausgefuehrt (Greenfield)" }
+  else { Info "Dry-Run: wuerde 'git init' ausfuehren" }
+} else {
+  Warn "Kein Git-Repository im Ziel — 'git init' manuell nachholen"
 }
 
 $doIt = -not $DryRun
-function Copy($src,$dst) {
+# HINWEIS: Name darf nicht "Copy" sein — "Copy" ist ein Alias fuer
+# Copy-Item und Aliase schlagen Funktionsnamen (die Funktion wuerde nie
+# aufgerufen, der Ordner-Anlege-Schritt entfaellt).
+function CopyFile($src,$dst) {
   if ($doIt) {
     New-Item -ItemType Directory -Path (Split-Path $dst -Parent) -Force | Out-Null
     Copy-Item $src $dst -Force
@@ -109,7 +125,10 @@ function Copy($src,$dst) {
   $script:changes.Add("copy  $src -> $dst")
 }
 function Write-File($path,$content) {
-  if ($doIt) { [IO.File]::WriteAllText($path, $content, [Text.UTF8Encoding]::new($false)) }
+  if ($doIt) {
+    New-Item -ItemType Directory -Path (Split-Path $path -Parent) -Force | Out-Null
+    [IO.File]::WriteAllText($path, $content, [Text.UTF8Encoding]::new($false))
+  }
   $script:changes.Add("write $path")
 }
 function Robo($src,$dst,$extra) {
@@ -125,13 +144,15 @@ function Robo($src,$dst,$extra) {
 Step "Schritt 1: Framework-Dateien kopieren"
 
 Robo "$Source\agent-system" "$Target\agent-system" @("/XD","governance-change-requests","/XF","session-status.md")
-Copy "$Source\agent-system\governance-change-requests\README.md" "$Target\agent-system\governance-change-requests\README.md"
+CopyFile "$Source\agent-system\governance-change-requests\README.md" "$Target\agent-system\governance-change-requests\README.md"
 Done "agent-system/ (ohne Quell-GCRs + session-status)"
 
 # Mailbox-Hygiene: nur .gitkeep behalten
-if ($doIt) {
-  Get-ChildItem "$Target\agent-system\agents" -Recurse -Filter *.md -ErrorAction SilentlyContinue |
-    Where-Object { $_.FullName -match "\\(inbox|outbox|archive)\\" } | Remove-Item -Force
+$mboxFiles = @(Get-ChildItem "$Target\agent-system\agents" -Recurse -Filter *.md -ErrorAction SilentlyContinue |
+  Where-Object { $_.FullName -match "\\(inbox|outbox|archive)\\" })
+if ($mboxFiles.Count -gt 0) {
+  Warn "$($mboxFiles.Count) Mailbox-Dateien gefunden (Quell-Runtime oder Bestand) — werden entfernt"
+  if ($doIt) { $mboxFiles | Remove-Item -Force }
 }
 Done "Mailboxen bereinigt (nur .gitkeep)"
 
@@ -151,11 +172,11 @@ if ($Subagents) {
 }
 
 foreach ($d in @("platform-compatibility.md","onboarding-greenfield.md","onboarding-brownfield.md","framework-sync.md")) {
-  Copy "$Source\docs\$d" "$Target\docs\$d"
+  CopyFile "$Source\docs\$d" "$Target\docs\$d"
 }
 Done "docs/ (4 Framework-Dateien)"
-Copy "$Source\.gitattributes" "$Target\.gitattributes"
-Copy "$Source\scripts\validate-framework.ps1" "$Target\scripts\validate-framework.ps1"
+CopyFile "$Source\.gitattributes" "$Target\.gitattributes"
+CopyFile "$Source\scripts\validate-framework.ps1" "$Target\scripts\validate-framework.ps1"
 Done ".gitattributes + scripts/"
 
 # ---------- Schritt 2: Pfad-Substitution ----------
@@ -182,7 +203,19 @@ if ($Platform -eq "devin") {
 } else {
   Substitute "$Target\agent-system\AGENTS.md"
 }
-Done "runtime-context, preflight-checklist, agent-system/AGENTS.md, validate-framework.ps1"
+# Flaechendeckend: alle uebrigen Framework-Dateien (Agenten-Bibliothek,
+# Subagent-Profile, Workflows, Skills). Ausnahmen:
+# - docs/ (Onboarding-Doku referenziert Quell-Framework absichtlich)
+# - 99_FrameworkVerbesserungen/ + .framework-source.md (projekt-spezifisch)
+# - Root-AGENTS.md (wird in Schritt 3 separat erzeugt/substituiert)
+$alreadyDone = @("$Target\agent-system\runtime-context.md","$Target\agent-system\preflight-checklist.md","$Target\agent-system\AGENTS.md")
+Get-ChildItem $Target -Recurse -Filter *.md -ErrorAction SilentlyContinue |
+  Where-Object {
+    $_.FullName -notlike "$Target\docs\*" -and
+    $_.FullName -notlike "$Target\99_FrameworkVerbesserungen\*" -and
+    $_.FullName -notin ($alreadyDone + "$Target\.framework-source.md" + "$Target\AGENTS.md")
+  } | ForEach-Object { Substitute $_.FullName }
+Done "runtime-context, preflight, agent-system/AGENTS.md, validate-script + alle Agenten/Profile/Workflows"
 
 # ---------- Schritt 3: Root AGENTS.md ----------
 
@@ -236,10 +269,11 @@ if ($WikiPath -ne "keins") { $rest = $rest -replace [regex]::Escape("D:\Dokument
 # Arbeitsmodus-Beschreibung der Quelle entfernen falls im Rest-Bereich (sollte nicht vorkommen)
 
 $targetAgents = "$Target\AGENTS.md"
-if (Test-Path $targetAgents) {
+$agentsExisted = Test-Path $targetAgents
+if ($agentsExisted) {
   # Brownfield-Merge: bestehende Datei behalten, Ergänzungsdatei schreiben
   Write-File "$Target\AGENTS.framework-addition.md" ($header + "`n" + $rest)
-  Warn "AGENTS.md existiert bereits — Ergänzung in 'AGENTS.framework-addition.md' geschrieben. Manuell an eigene AGENTS.md anhängen!"
+  Warn "AGENTS.md existiert bereits — Ergaenzung in 'AGENTS.framework-addition.md' geschrieben. Merge erfolgt durch ersten Orchestrator + Governance Agent (docs/first-orchestrator-prompt.md, T-INIT-001)."
 } else {
   Write-File $targetAgents ($header + "`n" + $rest)
   Done "Root AGENTS.md erstellt"
@@ -323,11 +357,94 @@ if (-not (Test-Path "$Target\docs\project-map.md")) {
   Done "project-map.md erstellt"
 } else { Info "project-map.md existiert bereits — nicht überschrieben" }
 
+# ---------- Schritt 6.5: Erster Orchestrator-Prompt ----------
+
+Step "Schritt 6.5: Erster Orchestrator-Prompt (docs/first-orchestrator-prompt.md)"
+
+$wikiDisplay = if ($WikiPath -ne "keins") { $WikiPath } else { "keins konfiguriert (kann spaeter nachgeruestet werden)" }
+$typeLabel   = if ($Type -eq "greenfield") { "neues Projekt" } else { "Bestandsprojekt" }
+$mergeNote   = if ($agentsExisted) { " + AGENTS.framework-addition.md (Merge ausstehend — siehe T-INIT-001)" } else { "" }
+$mergeStep   = if ($agentsExisted) { "`n4. Starte T-INIT-001 (AGENTS.md-Merge mit Governance) — Details siehe unten" } else { "" }
+
+$mergeTask = ""
+if ($agentsExisted) {
+$mergeTask = @"
+
+## Erster Task (verbindlich): T-INIT-001 — AGENTS.md-Merge mit Governance
+
+**Kontext:** Die bestehende ``AGENTS.md`` wurde beim Onboarding NICHT ueberschrieben. Die Framework-Pflichtregeln liegen in ``AGENTS.framework-addition.md``. Bis zum Merge gelten beide Dateien nebeneinander — bei Konflikten entscheidet der Mensch.
+
+**Vorgehen:**
+
+1. Beide Dateien lesen; Projekt-Regeln vs. Framework-Pflichten abgleichen; Konflikte und Redundanzen listen
+2. Merge-Entwurf erstellen: konsolidierte Root-``AGENTS.md`` (Projekt-Zweck + Build/Test/Lint behalten, Framework-Pflichten integriert, Konflikt-Aufloesung dokumentiert)
+3. ``GovernanceReviewRequest`` mit Merge-Entwurf + Konfliktliste an ``agent-system/agents/governance/inbox/`` legen (Message-ID nach ``agent-system/message-template.md``). AGENTS.md-Aenderung ist governance-relevant — kein Solo-Merge ohne Review.
+4. Nach Governance-Urteil + Mensch-Freigabe: finale ``AGENTS.md`` schreiben, ``AGENTS.framework-addition.md`` entfernen
+5. Ergebnis in ``session-status.md`` dokumentieren
+
+Task-Klasse: governance-aenderung (Ketten-Matrix ``agent-system/agent-workflow-chains.md`` beachten).
+"@
+}
+
+$firstPrompt = @"
+Du bist der Orchestrator Agent des $ProjectName.
+
+Lese vor Beginn:
+- agent-system/agents/orchestrator/AGENTS.md
+- agent-system/runtime-context.md
+- agent-system/preflight-checklist.md
+
+Standardsprache: Deutsch. Jede Rueckmeldung beginnt mit [Orchestrator].
+
+## Projekt
+
+$ProjectName — $typeLabel mit integriertem KI-Agenten-Framework
+Repository: $Target
+Wiki: $wikiDisplay
+Git: git -C "$Target" ...
+Branch: mit ``git -C "$Target" branch --show-current`` pruefen
+
+## Aktueller Stand
+
+Framework-Onboarding frisch abgeschlossen via install-framework.ps1 ($Type, $today).
+Installiert: agent-system/ (Policies, Agenten-Bibliothek, leere Mailboxen), Plattform-Ordner, Subagent-Profile, docs/, 99_FrameworkVerbesserungen/, Root-AGENTS.md$mergeNote.
+``session-status.md`` existiert noch nicht — bei Erststart initial anlegen.
+Selbstpruefung moeglich: ``powershell scripts/validate-framework.ps1``
+$mergeTask
+## Erste Aktion
+
+1. ``agent-system/agents/orchestrator/session-status.md`` initial anlegen (Onboarding-Stand eintragen)
+2. Orchestrator-Inbox pruefen (leer erwartet)
+3. Informiere User ueber den Stand$mergeStep
+
+Bestaetige sofort: "[Orchestrator] Neue Session gestartet — session-status gelesen/angelegt, Inbox geprueft"
+
+## Regeln
+
+- Agent-Identifikation bei jeder Rueckmeldung: [Orchestrator]
+- Git: git -C "$Target" ...
+- Keine GitHub-Schreibaktionen ohne Freigabe
+- Keine Commits ohne Freigabe
+- Orchestrator ist Single Point of Contact fuer operative Kommunikation
+- session-status.md bei jeder Statusaenderung aktualisieren
+- Bei jedem weiteren Agent-Handoff: neuen Orchestrator-Session-Handoff generieren (agent-system/orchestrator-session-handoff-template.md)
+- Handoff-Prompts: Form-Auswahl-Regel + Selbstcheck aus agent-system/handoff-prompt-template.md beachten
+"@
+
+Write-File "$Target\docs\first-orchestrator-prompt.md" ($firstPrompt.TrimEnd() + "`n")
+Done "docs/first-orchestrator-prompt.md erstellt$(if($agentsExisted){' — inkl. T-INIT-001 AGENTS.md-Merge-Task'})"
+
 # ---------- Schritt 7: Verifikation ----------
 
 Step "Schritt 7: Verifikation"
 if ($doIt) {
-  $leftovers = Select-String -Path "$Target\agent-system\*.md","$Target\agent-system\agents\*\AGENTS.md" -Pattern ([regex]::Escape($Source)) -ErrorAction SilentlyContinue
+  $scanFiles = Get-ChildItem $Target -Recurse -Filter *.md -ErrorAction SilentlyContinue |
+    Where-Object {
+      $_.FullName -notlike "$Target\docs\*" -and
+      $_.FullName -notlike "$Target\99_FrameworkVerbesserungen\*" -and
+      $_.FullName -ne "$Target\.framework-source.md"
+    }
+  $leftovers = $scanFiles | Select-String -Pattern ([regex]::Escape($Source)) -ErrorAction SilentlyContinue
   if ($leftovers) {
     Warn "$($leftovers.Count) Quell-Pfad-Referenzen übrig — manuell prüfen:"
     $leftovers | Select-Object -First 10 | ForEach-Object { Info "  $($_.Filename):$($_.LineNumber) $($_.Line.Trim())" }
@@ -353,8 +470,8 @@ if ($script:warnings.Count) {
 Write-Host @"
 
 NÄCHSTE SCHRITTE (manuell):
-  1. $(if(Test-Path "$Target\AGENTS.framework-addition.md"){'AGENTS.framework-addition.md an deine AGENTS.md anhängen, Konflikte dokumentieren'}else{'Root AGENTS.md prüfen (Projektname, Pfade, Build/Test/Lint)'})
+  1. $(if($agentsExisted){'AGENTS.md-Merge NICHT manuell — der erste Orchestrator macht das mit Governance (siehe Punkt 3)'}else{'Root AGENTS.md prüfen (Projektname, Pfade, Build/Test/Lint)'})
   2. cd "$Target" ; git status ; git add . ; git commit -m "chore: KI-Agenten-Framework Onboarding"
-  3. Erster Test: Projekt in Devin/Windsurf öffnen -> "Lies die AGENTS.md und melde dich als Orchestrator."
+  3. Ersten Orchestrator starten: Projekt in Devin/Windsurf öffnen → Inhalt von docs/first-orchestrator-prompt.md als erste Chat-Nachricht einfügen
 Details: INSTALL.md im Quell-Framework.
 "@

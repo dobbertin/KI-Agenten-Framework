@@ -43,8 +43,14 @@ Das Script fragt 8 kurze Fragen (Projektpfad, Name, Greenfield/
 Brownfield, Plattform, Subagents, Wiki, Build/Test/Lint) und macht dann
 **automatisch**: kopieren (mit Ausschlüssen), Pfade ersetzen,
 `.framework-source.md`, `99_FrameworkVerbesserungen/`, `.gitignore`,
-Root-`AGENTS.md` (bei Brownfield als `AGENTS.framework-addition.md`
-zum Anhängen), `docs/project-map.md` + Verifikation.
+Root-`AGENTS.md` (bei Brownfield mit bestehender `AGENTS.md` als
+`AGENTS.framework-addition.md` — Merge übernimmt der erste
+Orchestrator mit dem Governance Agent), `docs/project-map.md`,
+`docs/first-orchestrator-prompt.md` + Verifikation.
+
+Sicherheitsnetze: bei Greenfield `git init`; Warnungen bei bestehender
+Framework-Installation (`.framework-source.md`), unsauberem Git-Stand
+und zu überschreibenden Ordnern.
 
 Mit Parametern ohne Nachfragen:
 
@@ -54,11 +60,14 @@ Mit Parametern ohne Nachfragen:
 
 (`-DryRun` = nur anzeigen, nichts schreiben.)
 
-**Danach nur noch 3 manuelle Schritte** (sagt dir das Script auch):
+**Danach nur noch 2 manuelle Schritte** (sagt dir das Script auch):
 
-1. 🟤 Brownfield mit eigener `AGENTS.md`? → `AGENTS.framework-addition.md` ans Ende deiner `AGENTS.md` hängen
-2. `git add .` + commit
-3. Erster Test (Schritt 8 unten)
+1. `git add .` + commit
+2. **Ersten Orchestrator starten**: Projekt in Devin/Windsurf öffnen →
+   Inhalt von `docs/first-orchestrator-prompt.md` als erste
+   Chat-Nachricht einfügen. 🟤 Brownfield mit eigener `AGENTS.md`?
+   Der Prompt enthält dann automatisch den Merge-Task T-INIT-001
+   (Orchestrator + Governance Agent).
 
 ### 🖐️ Weg C — Komplett manuell
 
