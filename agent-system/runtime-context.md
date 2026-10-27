@@ -102,3 +102,5 @@ Before state-changing actions, agents must verify:
 - forbidden folders are not active
 - Obsidian path exists if wiki work is needed
 - no action targets the parent repository
+
+Orchestrator-Turnus: `agent-system/improvement-backlog.md` reviewen — bei jedem Meilenstein-Gate und bei Session-Start, sobald der älteste Eintrag ≥5 Sessions ohne Review ist (Regel: `agent-system/self-improvement-policy.md`)

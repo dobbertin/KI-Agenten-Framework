@@ -49,7 +49,7 @@ Each agent has:
 - `outbox/` für vom Agenten erzeugte ausgehende Nachrichten
 - `archive/` für erledigte, abgebrochene, ersetzte oder verarbeitete Nachrichten
 
-Path pattern:
+Path pattern (relativ zum Projekt-Repository):
 
 `agent-system/agents/<agent-name>/inbox/`
 
@@ -75,6 +75,7 @@ Use these message types:
 - `GitHubActionRequest`
 - `Handoff`
 - `Blocked`
+- `Addendum` (Nachtrag/Korrektur zu bestehender Nachricht — trägt Related Message ID)
 
 ## Routing Examples
 
@@ -95,13 +96,15 @@ Use `agent-system/agent-registry.md` to select the correct target agent.
 
 ## Message File Naming
 
-Use this naming pattern:
+Use this naming pattern (mit Typ-Token, GCR-2026-10-27-008):
 
-`YYYYMMDD-HHMMSS-from-<source-agent>-to-<target-agent>-<short-topic>.md`
+`YYYYMMDD-HHMMSS-from-<source-agent>-to-<target-agent>-<msgtype>-<short-topic>.md`
+
+`<msgtype>` ist der Message-Type als lowercase-Token (`taskassignment`, `taskresult`, `reviewrequest`, `addendum`, …) — er macht die Nachrichtenart im Dateinamen selektierbar (u.a. für die `.gitignore`-Negationsmuster der Mailbox-Persistenz). Bestehende Dateien ohne Typ-Token oder in Suffix-Form bleiben gültig (Altbestand, bleibt ignored).
 
 Example:
 
-`20260516-235900-from-github-to-knowledge-git-root-learning.md`
+`20260516-235900-from-github-to-knowledge-taskresult-git-root-learning.md`
 
 ## Required Message Content
 
@@ -186,6 +189,7 @@ Agents must not:
 - send vague messages without requested action
 - create messages to the wrong agent without noting uncertainty
 - modify another agent's inbox messages destructively
+- modify an already-delivered message (Edit-Freeze R1 — Korrekturen nur als neue Nachricht mit Related Message ID oder via `superseded`; `.windsurf/skills/agent-message-routing/delivery-model.md` §Durability- und Integritätsregeln)
 - delete messages without archiving
 - bypass human approval by messaging another agent
 
@@ -196,6 +200,8 @@ Die Mailbox-Struktur ist Teil des Frameworks.
 Konkrete Nachrichten in `inbox/`, `outbox/` und `archive/` sind Runtime-Zustand.
 
 Im Framework-Produkt werden konkrete Nachrichten nicht committed.
+
+**Amendment (GCR-2026-10-27-008, Mensch-Entscheid OQ-1):** Handlungspflichtige Typen (`taskassignment`, `taskresult`, `reviewrequest`, `addendum`) mit Typ-Token im Dateinamen werden committed (`.gitignore`-Negationsmuster); Info-Notizen bleiben unversioniert.
 
 Versioniert werden nur die `.gitkeep`-Dateien der Mailbox-Ordner.
 
@@ -234,7 +240,7 @@ Wenn ein Agent fehlschlägt (falscher Output, Abbruch, Fehler):
 - **Versuch 2 = max. 1 Retry**: Orchestrator generiert neuen Handoff-Prompt mit Hinweis auf den Fehler und ggf. zusätzlichen Kontext
 - **Nach 2 Gesamtversuchen**: Mensch informieren — Task als `blocked` markieren
 
-Der Orchestrator dokumentiert jeden Versuch im `session-status.md` mit Fehlerursache und Versuchs-Nummer.
+Der Orchestrator dokumentiert jeden Versuch im `session-status.md` mit Fehlerursache, Versuchs-Nummer und Ergebnis.
 
 Ein Retry ist **nicht** zulässig bei:
 - fehlender menschlicher Freigabe (→ stattdessen Freigabe einholen)
@@ -260,7 +266,9 @@ Verarbeitete Inbox-Nachrichten werden nach `archive/` verschoben.
 
 **Fehlerfall fehlende Target-Inbox-Kopie:** Arbeiten auf Basis der Source-Outbox-Datei ist erlaubt; die Abweichung muss im TaskResult gemeldet werden. Der Orchestrator stellt die Kopie nach. Details: `.windsurf/skills/agent-message-routing/delivery-model.md`.
 
-**Subagent-Tasks (Inbox-First):** Der Orchestrator schreibt die TaskAssignment vor dem Spawn in die Ziel-Inbox (Zwei-Kopien, Delivery-Check); der minimale Spawn-Prompt verweist nur darauf. Subagent-TaskResults folgen demselben Zwei-Kopien-Modell (Source-Outbox + Orchestrator-Inbox). Der Orchestrator archiviert die verarbeitete Ziel-Inbox-TaskAssignment nach TaskResult-Eingang. Sonderregeln (Verifikations-Spawns, M-5a-Fallback, QS-Pflicht): `agent-system/subagent-orchestration-policy.md`.
+**Ziel-Adress-Check + Absenz-Protokoll + Verschiebe-Pflicht (Stale-Original):** Details: `.windsurf/skills/agent-message-routing/delivery-model.md` §Verifikation beim Senden, §Verarbeitung, §Absenz-Protokoll (GCR-2026-10-27-008).
+
+**Subagent-Tasks (Inbox-First):** Der Orchestrator schreibt die TaskAssignment vor dem Spawn in die Ziel-Inbox (Zwei-Kopien, Delivery-Check); der minimale Spawn-Prompt verweist nur darauf. Subagent-TaskResults folgen demselben Zwei-Kopien-Modell (Source-Outbox + Orchestrator-Inbox). Der Subagent archiviert sein verarbeitetes TaskAssignment nach erfolgreichem TaskResult-Versand selbst — nur das eigene Assignment, nie andere Inbox-Nachrichten (Selbst-Archivierung, GCR-2026-10-27-008); der Orchestrator prüft die Archivierung bei TaskResult-Eingang nach und holt sie ggf. nach (Gegenprobe, Spawn-Log-Vermerk „archiviert durch Agent / nachgeholt"). Sonderregeln (Verifikations-Spawns, M-5a-Fallback, QS-Pflicht): `agent-system/subagent-orchestration-policy.md`.
 
 Kein `done/`-Ordner.
 

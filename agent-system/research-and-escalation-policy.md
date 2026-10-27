@@ -68,6 +68,20 @@ External claims must include source references.
 
 Do not store external claims as durable facts until source and uncertainty are documented.
 
+## Fehlversuch-Recherche-Gate (GCR-2026-10-27-008 — adaptiert aus OWS-Live-Betrieb)
+
+After **3 failed solution attempts** on the same problem, structured web research is **mandatory** before starting a 4th attempt.
+
+- "Attempt" = an independent solution approach with verify evidence; typo fixes, transient failures (timeout/network), and identical repetitions without a new approach do not count.
+- Counter scope: **per problem** — attempts count against the same root cause/symptom; splitting the error into sub-issues does not reset the counter.
+- Fixed norm: 3 attempts; override only via explicit declaration in the TaskAssignment.
+- Distinction: a "solution attempt" (intra-task diagnose/fix iteration with verify evidence) is not the orchestrator task retry (`agent-communication-policy.md` §Retry — max. 2 total attempts → `blocked`). Both regimes apply in parallel on different levels; this gate does not replace the task-retry regime.
+- Minimum research scope: upstream/vendor documentation of the affected component **in the deployed version** + relevant issue trackers/changelogs; document sources (URL + retrieval date) — the §External Research Rule stays in force (source duty, no facts without evidence).
+- Counter evidence: list the attempts in the TaskResult (approach → result), plus the research outcome and what it changed.
+- Relation to the escalation chain: the gate complements it — if the problem remains unsolved after research, the chain continues (specialist agent → human). No endless loop.
+- Gate exit: if web research is technically impossible or not available/allowed (condition of §External Research Rule), then: TaskResult with research need to the orchestrator or `blocked` + human — no 4th attempt on an unchanged knowledge base.
+- Scope: all agents with implementation/diagnosis tasks.
+
 ## Human Escalation Rule
 
 The human remains the final decision authority.
@@ -93,6 +107,7 @@ Agents must not:
 - store assumptions as facts
 - use external information without preserving sources
 - continue when the target or authority is unclear
+- repeat the same solution approach beyond the failure-attempt gate (§Fehlversuch-Recherche-Gate) without new information
 
 ## Final Rule
 

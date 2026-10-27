@@ -18,9 +18,9 @@ GitHub:
 
 Letzter Commit:
 
-`bda99a7 feat(gcr): GCR-007 Welle 1 — subagent-profil-template + 7 kiaf-Profile + Adapter-Verweise`
+`810a7f3 chore: repo-cleanup + INSTALL.md + install-script + GCR-008 (accepted adapt)`
 
-(Stand: 2026-10-27 — danach uncommitted: OWS-Sync-back-Aufbereitung + Repo-Cleanup)
+(Stand: 2026-10-27 — danach: GCR-008-Umsetzung Paket A+B)
 
 ## Architektur
 

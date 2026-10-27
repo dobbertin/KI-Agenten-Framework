@@ -185,6 +185,33 @@ Nach Bewertung eines GCRs informiert der Governance Agent den ursprünglichen Ag
 
 Im Projekt-Einsatz sammelt der Governance Agent Dokumentationen über framework-relevante Verbesserungen in `99_FrameworkVerbesserungen/framework-observations/`. Diese werden im Projekt bereits umgesetzt — die Dokumentation ist für den späteren Sync ins Quell-Framework. Der Mensch nimmt sie nach Projektabschluss ins Quell-Framework mit. Details: `docs/framework-sync.md`.
 
+## Wiederkehrende Reibung und Umgebungsfakten (GCR-2026-10-27-008 — adaptiert aus OWS-Live-Betrieb)
+
+### Umgebungsfakten-Routing
+
+Ein **Umgebungsfakt** ist plattform-/werkzeugbezogen, betrifft mehrere oder alle Agenten und ist nicht durch Agentenverhalten änderbar (Beispiele: fehlende Tool-Provisionierung, nicht verfügbarer Container-Daemon, verbindliche Shell-Wahl).
+
+- Umgebungsfakten gehören in `agent-system/runtime-context.md` (Pflichtlektüre aller Agenten) — nicht nur in `session-status.md` (nur Orchestrator-Pflichtlektüre).
+- Projekt-/Task-Fakten bleiben in `session-status.md`.
+- Der erkennende Agent dokumentiert den Fakt im `agent-system/improvement-backlog.md` und empfiehlt den Eintrag in `runtime-context.md` an den Orchestrator; der Orchestrator trägt ihn ein.
+- **Dokumentarisch vs. regelhaft**: ein Fakt-Eintrag in `runtime-context.md` ist dokumentarisch und braucht keinen GCR; Regel-/Struktur-Änderungen an `runtime-context.md` bleiben GCR-pflichtig.
+
+### Beleg-Schwelle und Pflicht-Eskalation
+
+Wiederkehrende Reibungen (Erkenntnis-Typ `RepeatedMistake`, `agent-system/insight-evaluation-policy.md`) werden im `agent-system/improvement-backlog.md` gezählt.
+
+- **Schwelle**: ≥2 dokumentierte Belege in ≥2 Sessions → **Pflicht-Eskalation**: Fix-Ticket oder GCR mit Owner — nicht nur "Kandidat"-Vermerk.
+- **Auslöser (doppelt, Vier-Augen)**: der dokumentierende Agent markiert beim 2. Beleg "Schwelle erreicht" im Backlog; der Orchestrator verifiziert beim Turnus-Review.
+- **Severity-Carve-out**: die Schwelle gilt nicht für kritische/Security-Befunde — diese folgen der bestehenden Eskalations-Kette (`agent-system/research-and-escalation-policy.md`) sofort.
+
+### Improvement-Backlog und Turnus-Review
+
+`agent-system/improvement-backlog.md` ist der feste Zähl-Ort und Träger des Turnus-Reviews (Format und Session-Definition stehen in der Datei).
+
+- **Alle Agenten dürfen Einträge schreiben** — die Datei ist nicht Orchestrator-owned.
+- **Turnus-Review (Orchestrator, ereignisbasiert — kein Kalender-Trigger)**: (a) bei jedem Meilenstein-Gate UND (b) bei Session-Start, sobald der älteste Backlog-Eintrag ≥5 Sessions ohne Review ist.
+- Beim Review verifiziert der Orchestrator Schwellen-Marker, entscheidet Eskalations-Dispositionen (Fix-Ticket, GCR, defer) und dokumentiert das Review im Review-Log des Backlogs bzw. `session-status.md`.
+
 ## Forbidden Behavior
 
 Agents must not:

@@ -10,6 +10,8 @@ Before acting outside its own responsibility, an agent must check this registry 
 
 ## Agents
 
+Jeder Eintrag trägt das Pflichtfeld `chain-role:` — Rollen-Slot der Ketten-Matrix (Definitionen + Besetzungsregeln: `agent-system/agent-workflow-chains.md` §Rollen; Liste = Multi-Role). Singletons (Orchestrator, Governance) sind in Ketten direkt benennbar.
+
 ### Orchestrator Agent
 
 Primary role:
@@ -30,6 +32,8 @@ Use when:
 Mailbox:
 
 `agent-system/agents/orchestrator/inbox/`
+
+chain-role: `koordinator`
 
 ---
 
@@ -52,6 +56,8 @@ Use when:
 Mailbox:
 
 `agent-system/agents/architect/inbox/`
+
+chain-role: `designer`
 
 ---
 
@@ -79,6 +85,8 @@ Mailbox:
 
 `agent-system/agents/governance/inbox/`
 
+chain-role: `governance`
+
 ---
 
 ### Knowledge Agent
@@ -102,6 +110,8 @@ Mailbox:
 
 `agent-system/agents/knowledge/inbox/`
 
+chain-role: `wissen`
+
 ---
 
 ### Frontend Agent
@@ -116,6 +126,8 @@ Primary role:
 Mailbox:
 
 `agent-system/agents/frontend/inbox/`
+
+chain-role: `implementer`
 
 ---
 
@@ -132,6 +144,8 @@ Mailbox:
 
 `agent-system/agents/backend/inbox/`
 
+chain-role: `implementer`
+
 ---
 
 ### Database Agent
@@ -147,6 +161,8 @@ Mailbox:
 
 `agent-system/agents/database/inbox/`
 
+chain-role: `implementer`
+
 ---
 
 ### Reviewer Agent
@@ -159,6 +175,8 @@ Primary role:
 Mailbox:
 
 `agent-system/agents/reviewer/inbox/`
+
+chain-role: `qs-plan-reviewer`
 
 ---
 
@@ -174,6 +192,8 @@ Primary role:
 Mailbox:
 
 `agent-system/agents/code-reviewer/inbox/`
+
+chain-role: `qs-code-reviewer`
 
 ---
 
@@ -191,6 +211,8 @@ Mailbox:
 
 `agent-system/agents/security/inbox/`
 
+chain-role: `qs-security`
+
 ---
 
 ### DSGVO Agent
@@ -207,6 +229,8 @@ Mailbox:
 
 `agent-system/agents/dsgvo/inbox/`
 
+chain-role: `qs-dsgvo`
+
 ---
 
 ### Documentation Agent
@@ -220,6 +244,8 @@ Primary role:
 Mailbox:
 
 `agent-system/agents/documentation/inbox/`
+
+chain-role: `doku`
 
 ---
 
@@ -235,6 +261,8 @@ Primary role:
 Mailbox:
 
 `agent-system/agents/test/inbox/`
+
+chain-role: `tester`
 
 ---
 
@@ -253,6 +281,8 @@ Mailbox:
 
 `agent-system/agents/devops/inbox/`
 
+chain-role: `operator`, `implementer`
+
 ---
 
 ### GitHub Agent
@@ -269,6 +299,8 @@ Primary role:
 Mailbox:
 
 `agent-system/agents/github/inbox/`
+
+chain-role: `operator` (Repo-Ops)
 
 ---
 
@@ -293,6 +325,8 @@ Mailbox:
 
 `agent-system/agents/onboarding/inbox/`
 
+chain-role: `implementer`
+
 ---
 
 ### Update Agent
@@ -312,6 +346,8 @@ Use when:
 Mailbox:
 
 `agent-system/agents/update/inbox/`
+
+chain-role: `implementer`
 
 ---
 
@@ -334,6 +370,8 @@ Mailbox:
 
 `agent-system/agents/license/inbox/`
 
+chain-role: `qs-license`
+
 ---
 
 ### kiaf-explore (Subagent)
@@ -353,6 +391,8 @@ Use when:
 Mailbox:
 
 `agent-system/agents/kiaf-explore/inbox/`
+
+chain-role: `—` (kein Ketten-Slot; read-only Recherche-Profil)
 
 ## Subagent-Profile (`kiaf-*`)
 

@@ -24,6 +24,24 @@ agent-system/agents/orchestrator/session-status.md
 !agent-system/agents/*/outbox/.gitkeep
 !agent-system/agents/*/archive/.gitkeep
 
+# Mailbox-Persistenz (GCR-2026-10-27-008): handlungspflichtige Typen mit Typ-Token im Dateinamen werden committed
+!agent-system/agents/*/inbox/*-taskassignment-*.md
+!agent-system/agents/*/outbox/*-taskassignment-*.md
+!agent-system/agents/*/archive/*-taskassignment-*.md
+!agent-system/agents/*/inbox/*-taskresult-*.md
+!agent-system/agents/*/outbox/*-taskresult-*.md
+!agent-system/agents/*/archive/*-taskresult-*.md
+# Suffix-Form *-taskresult.md (Msgtype am Dateiende) ebenfalls persistieren — Audit-Lücke
+!agent-system/agents/*/inbox/*-taskresult.md
+!agent-system/agents/*/outbox/*-taskresult.md
+!agent-system/agents/*/archive/*-taskresult.md
+!agent-system/agents/*/inbox/*-reviewrequest-*.md
+!agent-system/agents/*/outbox/*-reviewrequest-*.md
+!agent-system/agents/*/archive/*-reviewrequest-*.md
+!agent-system/agents/*/inbox/*-addendum-*.md
+!agent-system/agents/*/outbox/*-addendum-*.md
+!agent-system/agents/*/archive/*-addendum-*.md
+
 # Framework source marker (project-specific, not in source framework)
 .framework-source.md
 

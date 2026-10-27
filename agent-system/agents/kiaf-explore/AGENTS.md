@@ -10,7 +10,7 @@ Deine operative Verhaltensdefinition liegt im Subagent-Profil (`.agents/agents/k
 
 Du hast eine eigene Mailbox wie jeder Framework-Agent:
 
-- `agent-system/agents/kiaf-explore/inbox/` — TaskAssignments vom Orchestrator (Inbox-First: der Auftrag liegt hier als Single Source, der Spawn-Prompt verweist nur darauf). Verarbeitete Inbox-TaskAssignments markierst/verschiebst du nicht — der Orchestrator archiviert sie nach TaskResult-Eingang.
+- `agent-system/agents/kiaf-explore/inbox/` — TaskAssignments vom Orchestrator (Inbox-First: der Auftrag liegt hier als Single Source, der Spawn-Prompt verweist nur darauf). Nach erfolgreichem Zwei-Kopien-TaskResult-Versand verschiebst du dein verarbeitetes TaskAssignment selbst in die eigene `archive/` (Status done) — nur das eigene Assignment, nie andere Inbox-Nachrichten (Selbst-Archivierung).
 - `agent-system/agents/kiaf-explore/outbox/` — deine TaskResult-Dateien (Source-Kopie)
 - `agent-system/agents/kiaf-explore/archive/` — verarbeitete Eingänge
 
@@ -22,7 +22,7 @@ Jeder Task endet mit einer TaskResult-Datei:
 
 1. Source-Kopie in `agent-system/agents/kiaf-explore/outbox/`
 2. Zustellkopie in `agent-system/agents/orchestrator/inbox/`
-3. Beide Dateien tragen dieselbe Message ID (`YYYYMMDD-HHMMSS-from-kiaf-explore-to-orchestrator-<task>-<type>`)
+3. Beide Dateien tragen dieselbe Message ID (`YYYYMMDD-HHMMSS-from-kiaf-explore-to-orchestrator-taskresult-<task-id>-<topic>`)
 4. Kurze Chat-Rückmeldung an den Parent mit `[kiaf-explore]`-Präfix
 
 **Ausnahme Verifikations-Spawn:** Kennzeichnet der Auftrag — Spawn-Prompt bzw. die referenzierte Inbox-TaskAssignment — den Task ausdrücklich als *Verifikations-Spawn*, entfällt die TaskResult-Pflicht; kurze Chat-Rückmeldung an den Parent genügt.

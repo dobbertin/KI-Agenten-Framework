@@ -13,6 +13,7 @@ A task is not complete until this checklist has been considered.
 - Was the requested output created?
 - Is the output complete?
 - Is the output in the requested format?
+- Sind Mensch-Action-Items (falls vorhanden) vollständig spezifiziert? → Format `agent-system/message-template.md` §Mensch-Action-Items: Was / Wie copy-paste-fähig / Warum / Erwartetes Ergebnis / Quittierung (GCR-2026-10-27-008)
 
 ### 2. Assumption Check
 
@@ -114,7 +115,7 @@ Use:
 ### 11. Inbox Lifecycle Check
 
 - Was an inbox message processed during this task?
-- Was it moved to `archive/` after completion?
+- Was it moved to `archive/` after completion — **verschoben, nicht kopiert** (kein verarbeitetes Original darf in `inbox/` zurückbleiben, GCR-2026-10-27-008)?
 - Is it only kept in `inbox/` with status `blocked` if a blocker exists?
 - Were follow-up tasks created as new messages to the target agent inbox?
 - Are there no processed messages left in `inbox/`?
@@ -165,7 +166,14 @@ If yes, create a Governance Change Request or route the learning.
 
 Wenn ja, route die Erkenntnis an den KI-Governance Agent oder erstelle eine Governance Change Request.
 
-### 16. Self-Review
+### 16. Workflow-Ketten-Check
+
+- Trug das TaskAssignment eine `Task-Klasse:`? (fehlend → im TaskResult vermerken; Klassifizierung ist Orchestrator-Pflicht)
+- Wurde das eigene Ketten-Glied aus `agent-system/agent-workflow-chains.md` erfüllt?
+- Wurde das Folge-Glied bzw. eine begründete Ausnahme im TaskResult vermerkt? (Escape-Hatch-Stufen beachten: operative Glieder per session-status-Begründung, Schutz-Glieder nur mit Mensch-Hinweis)
+- `Task-Klasse:`-Echo im TaskResult gesetzt? (optional, zur Verifikation)
+
+### 17. Self-Review
 
 Before finishing, review for:
 

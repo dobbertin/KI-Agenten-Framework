@@ -6,13 +6,15 @@ Message IDs machen Agentenkommunikation nachvollziehbar.
 
 ## Format
 
-Empfohlenes Format:
+Empfohlenes Format (mit Typ-Token, GCR-2026-10-27-008):
 
-`YYYYMMDD-HHMMSS-from-<source-agent>-to-<target-agent>-<short-topic>`
+`YYYYMMDD-HHMMSS-from-<source-agent>-to-<target-agent>-<msgtype>-<short-topic>`
+
+`<msgtype>` ist der Message-Type als lowercase-Token (`taskassignment`, `taskresult`, `reviewrequest`, `addendum`, …) — er macht die Nachrichtenart im Dateinamen selektierbar (u.a. `.gitignore`-Negationsmuster). Altbestand ohne Typ-Token bleibt gültig.
 
 Beispiel:
 
-`20260517-010000-from-governance-to-knowledge-instruction-budget-learning`
+`20260517-010000-from-governance-to-knowledge-taskresult-instruction-budget-learning`
 
 ## Pflichtfelder
 

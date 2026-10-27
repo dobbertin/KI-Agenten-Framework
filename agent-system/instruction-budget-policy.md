@@ -50,6 +50,14 @@ AGENTS.md im selben Commit/PR aktualisieren wie die Code-Änderung, die die Rege
 
 ## Auslagerung
 
+### Pointer-Fähigkeit
+
+Nur „Wie-genau"-Inhalte (Detail, Prozedur, Tabelle, Beispiel) dürfen hinter eine Referenz; „Was-gilt"-Kernregeln bleiben inline in Kurzform. Boundaries und verbindliche Verhaltensgrenzen stehen niemals ausschließlich hinter einer Referenz. Die Inline-Kurzform enthält keine Zahlen oder Parameter, die gegenüber der Referenz driften könnten — die Referenz ist stets SSOT.
+
+### Pointer-Standard
+
+Format `Details: <pfad>` bleibt der Default für Hintergrund- und Vertiefungs-Referenzen. Der Marker `Pflichtlektüre:` kennzeichnet Referenzen, ohne deren Lektüre die Inline-Regel nicht ausführbar ist — Kriterium: Ablauf-/Verfahrens-Referenzen, nicht optionale Hintergrund-Lektüre. Marker sparsam einsetzen.
+
 Wenn eine Datei zu lang wird, prüfe in dieser Reihenfolge:
 
 1. Policy (`agent-system/`)
@@ -68,6 +76,8 @@ Auslagerungsziele:
 
 ## Governance-Prüfung bei Überschreitung
 
+**Hinweis Policies:** Das 200-Zeilen-Limit gilt auch für `agent-system/`-Policies selbst. Aktuelle Überschreitungen — `agent-communication-policy.md` (273 Z.) und `self-improvement-policy.md` (230 Z.) — sind als Auslagerungs-Kandidaten in `agent-system/improvement-backlog.md` registriert (kein Sofort-Umbau; Disposition per Turnus-Review/GCR).
+
 ### AGENTS.md über 150 Zeilen
 
 Der Governance Agent prüft:
@@ -75,6 +85,12 @@ Der Governance Agent prüft:
 - ob Inhalte in Policy, Workflow, Skill, docs oder Wiki ausgelagert werden sollten
 - ob die Überschreitung gerechtfertigt ist
 - ob Konsistenzprobleme entstehen würden
+
+**Pflicht-Audit-Checkliste (ab 150 Zeilen):** Bei jeder Prüfung ab 150 Zeilen ist zwingend eine Auslagerungs-Kandidatenliste zu erstellen. Kandidaten: Tabellen >5 Zeilen, Prozeduren >5 Schritte, Code-/Beispiel-Blöcke, Detail-Duplikate zu Policies.
+
+### AGENTS.md ab 170 Zeilen (Auslagerungs-Sperre)
+
+Ab 170 Zeilen dürfen keine neuen Inhalte mehr inline ergänzt werden (Ausnahme: Boundaries, Identität). Jede Ergänzung erfordert eine gleichzeitige Auslagerung mit Netto ≤0 Zeilen.
 
 ### AGENTS.md über 180 Zeilen (harte Grenze)
 

@@ -40,6 +40,7 @@ Verbindliche Abfrage-Liste (Reihenfolge einhalten, eine nach der anderen):
 13. Lint-Command
 14. Wiki-Pfad, falls Wissenssicherung erforderlich ist
 15. Ob `.windsurf/`, `.devin/` oder beide Verzeichnisse verwendet werden sollen
+16. Subagent-Modus (Devin Custom Subagents): aktivieren oder Opt-out dokumentieren? (Details: `agent-system/subagent-orchestration-policy.md` — neue Onboardings: Opt-out dokumentierbar; Multi-Chat bleibt Fallback)
 
 ## Pflicht: Preflight
 
