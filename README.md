@@ -93,16 +93,21 @@ Mailbox-Ordner gehören zum Framework. Konkrete Nachrichten sind Runtime-Zustand
 
 Der Mensch bleibt die höchste Entscheidungsinstanz. Wenn ein Agent eine Entscheidung, Freigabe oder Klärung benötigt, beschreibt `docs/human-workflows.md` das Vorgehen für typische Situationen.
 
+## Framework in ein Projekt installieren
+
+**Neu hier? → `INSTALL.md`** — Step-by-Step-Anleitung zum Kopieren des Frameworks in ein eigenes Projekt (Greenfield oder Brownfield), ohne Framework-Vorkenntnisse.
+
+Detail-Dokumentation: `docs/onboarding-greenfield.md`, `docs/onboarding-brownfield.md`, `docs/framework-sync.md`.
+
 ## Aktueller Status
 
-- Root `AGENTS.md` ist vorhanden.
-- `agent-system/` ist vorhanden.
+- Root `AGENTS.md` ist vorhanden (Orchestrator immer aktiv).
+- `agent-system/` ist vorhanden (19 Agenten, Policies, Templates, Mailboxen).
+- 8 Subagent-Profile unter `.agents/agents/` + `.devin/agents/` (Devin-Modus, Opt-out dokumentierbar).
+- 25 Workflows + 6 Skills unter `.windsurf/` (plattformneutral dokumentiert, siehe `docs/platform-compatibility.md`).
+- Versionierter Update-Mechanismus: `framework-updates/` + Update Agent.
+- Erstes Live-Projekt onboardet: Open Workspace Stack (seit 2026-07-12).
 - Wiki-Kopien wurden aus dem aktiven IDE-Root entfernt und archiviert.
 - Obsidian ist die kanonische Wissensquelle.
 
-## Nächste Schritte
-
-1. Agentenrollen definieren
-2. Workflows ausarbeiten
-3. Templates finalisieren
-4. Masterprompt für Greenfield- und Bestandsprojekte erstellen
+Detailstand: `docs/current-framework-status.md`. Repo-Check: `scripts/validate-framework.ps1`.

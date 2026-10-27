@@ -6,11 +6,11 @@ Decide where knowledge belongs or review whether existing knowledge is stored in
 
 Invocation:
 
-`/wiki-routing-review` 
+`/wiki-routing-review`
 
 Canonical Obsidian LLM Wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 ## When to use
 
@@ -26,10 +26,10 @@ Use this workflow when knowledge placement is unclear or existing content may be
    - agent/method/engineering-specific
    - operational/process-related
 4. Select the likely target:
-   - `project-wiki` 
-   - `domain-wiki` 
-   - `agent-knowledge-wiki` 
-   - `agent-system` 
+   - `project-wiki`
+   - `domain-wiki`
+   - `agent-knowledge-wiki`
+   - `agent-system`
 5. Check for ambiguity.
 6. If unambiguous, document the routing decision.
 7. If ambiguous, create a handoff to Orchestrator or KI-Governance Agent.

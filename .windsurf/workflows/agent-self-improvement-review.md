@@ -6,7 +6,7 @@ Review whether a task revealed improvements for the agent framework.
 
 Invocation:
 
-`/agent-self-improvement-review` 
+`/agent-self-improvement-review`
 
 ## When to use
 

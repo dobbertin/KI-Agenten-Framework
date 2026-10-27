@@ -41,7 +41,7 @@ Optionaler Abschnitt für Ergebnis-Meldungen (z.B. `TaskResult`): Findings, Bele
 
 ## Related Files
 
-- 
+-
 
 ## Affected Files
 
@@ -66,15 +66,15 @@ List sources, references, logs, files, or observations.
 
 ## Assumptions
 
-- 
+-
 
 ## Open Questions
 
-- 
+-
 
 ## Risks
 
-- 
+-
 
 ## Recommended Next Step
 

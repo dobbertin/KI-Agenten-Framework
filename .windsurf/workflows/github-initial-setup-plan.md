@@ -6,7 +6,7 @@ Prepare a safe plan for initializing and publishing this framework repository to
 
 Invocation:
 
-`/github-initial-setup-plan` 
+`/github-initial-setup-plan`
 
 ## When to use
 
@@ -20,9 +20,9 @@ Use when the user wants to set up GitHub for the framework repository.
 4. If GitHub MCP is available, use it only for read-only inspection unless the user approves write actions.
 5. Recommend repository settings:
    - private repository by default
-   - default branch `main` 
+   - default branch `main`
    - no wiki copies
-   - no `_archive/` 
+   - no `_archive/`
    - no secrets
 6. Propose a repository name.
 7. Propose an initial commit message.
@@ -32,7 +32,7 @@ Use when the user wants to set up GitHub for the framework repository.
 
 ## Recommended initial commit message
 
-`chore: initialize ai agent framework baseline` 
+`chore: initialize ai agent framework baseline`
 
 ## Completion criteria
 

@@ -32,21 +32,21 @@ A task is not complete until this checklist has been considered.
 
 If yes, route the knowledge using:
 
-`agent-system/knowledge-routing.md` 
+`agent-system/knowledge-routing.md`
 
 ### 4. Wiki Check
 
 Check whether updates are needed in:
 
-- `project-wiki` 
-- `domain-wiki` 
-- `agent-knowledge-wiki` 
+- `project-wiki`
+- `domain-wiki`
+- `agent-knowledge-wiki`
 
 If a wiki is updated:
 
 - update relevant pages
-- update `wiki/index.md` 
-- append an entry to `wiki/log.md` 
+- update `wiki/index.md`
+- append an entry to `wiki/log.md`
 - preserve source references
 - mark uncertainty clearly
 
@@ -62,7 +62,7 @@ Create a handoff if:
 
 Use:
 
-`agent-system/handoff-template.md` 
+`agent-system/handoff-template.md`
 
 ### 6. Decision Check
 
@@ -91,7 +91,7 @@ If the task revealed a weakness in rules, workflows, or agent behavior:
 
 Use:
 
-`agent-system/governance-change-request-template.md` 
+`agent-system/governance-change-request-template.md`
 
 ### 9. Agent Awareness and Research Check
 

@@ -6,7 +6,7 @@ Prepare a pull request description and checklist.
 
 Invocation:
 
-`/github-pr-prep` 
+`/github-pr-prep`
 
 ## When to use
 
@@ -24,9 +24,9 @@ Use before creating a pull request or when summarizing a set of changes.
    - scripts
    - templates
 4. Check for forbidden files:
-   - `.env` 
+   - `.env`
    - secrets
-   - `_archive/` 
+   - `_archive/`
    - active wiki folders
 5. Draft PR title.
 6. Draft PR description.

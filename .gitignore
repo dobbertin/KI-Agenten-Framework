@@ -29,3 +29,6 @@ agent-system/agents/orchestrator/session-status.md
 
 # Backup files
 *.bak-*
+
+# Personal IDE workspace configs
+*.code-workspace

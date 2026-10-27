@@ -6,7 +6,7 @@ Process messages from an agent inbox using the `agent-message-routing` skill (Au
 
 Invocation:
 
-`/agent-process-inbox` 
+`/agent-process-inbox`
 
 ## When to use
 
@@ -22,7 +22,7 @@ If a historical message lacks a Source-Outbox entry, use `backfill-outbox-proced
 2. Read `agent-system/agent-communication-policy.md`.
 3. Open the agent inbox:
 
-`agent-system/agents/<agent-name>/inbox/` 
+`agent-system/agents/<agent-name>/inbox/`
 
 4. List messages.
 5. Select the message to process.

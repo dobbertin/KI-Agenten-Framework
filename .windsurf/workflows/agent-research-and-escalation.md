@@ -6,7 +6,7 @@ Resolve uncertainty using the framework research and escalation chain.
 
 Invocation:
 
-`/agent-research-and-escalation` 
+`/agent-research-and-escalation`
 
 ## When to use
 

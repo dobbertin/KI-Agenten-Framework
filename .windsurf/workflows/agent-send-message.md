@@ -6,7 +6,7 @@ Create a structured message for another agent using the `agent-message-routing` 
 
 Invocation:
 
-`/agent-send-message` 
+`/agent-send-message`
 
 ## When to use
 

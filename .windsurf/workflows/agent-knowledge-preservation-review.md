@@ -6,7 +6,7 @@ Review whether a task created durable knowledge that must be preserved.
 
 Invocation:
 
-`/agent-knowledge-preservation-review` 
+`/agent-knowledge-preservation-review`
 
 ## When to use
 
@@ -23,10 +23,10 @@ Use after non-trivial tasks, decisions, reviews, planning sessions, research, fa
    - agent/method/engineering-specific
    - operational/process-related
 5. Decide the target:
-   - `project-wiki` 
-   - `domain-wiki` 
-   - `agent-knowledge-wiki` 
-   - `agent-system` 
+   - `project-wiki`
+   - `domain-wiki`
+   - `agent-knowledge-wiki`
+   - `agent-system`
 6. If the Knowledge Agent should handle it, create a handoff.
 7. If immediate wiki update is appropriate and authorized, recommend `/wiki-ingest`.
 8. If uncertainty exists, document the open question.

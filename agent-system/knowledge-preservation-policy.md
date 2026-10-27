@@ -8,7 +8,7 @@ The KI-Agenten-Framework must not lose relevant knowledge in chat, transient out
 
 The canonical durable knowledge location is the Obsidian LLM Wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 ## Core Rule
 
@@ -54,14 +54,14 @@ If yes, the agent must not leave the knowledge only in chat.
 
 Agents must use:
 
-`agent-system/knowledge-routing.md` 
+`agent-system/knowledge-routing.md`
 
 Routing summary:
 
-- project-specific knowledge -> `project-wiki` 
-- reusable domain knowledge -> `domain-wiki` 
-- reusable agent, engineering, quality, and method knowledge -> `agent-knowledge-wiki` 
-- operational coordination, handoffs, workflows, governance requests -> `agent-system` 
+- project-specific knowledge -> `project-wiki`
+- reusable domain knowledge -> `domain-wiki`
+- reusable agent, engineering, quality, and method knowledge -> `agent-knowledge-wiki`
+- operational coordination, handoffs, workflows, governance requests -> `agent-system`
 
 ## Knowledge Agent Handoff
 
@@ -101,18 +101,18 @@ A handoff to the Knowledge Agent must include:
 
 Use:
 
-`agent-system/handoff-template.md` 
+`agent-system/handoff-template.md`
 
 If uncertainty exists before storing durable knowledge, follow:
 
-`agent-system/research-and-escalation-policy.md` 
+`agent-system/research-and-escalation-policy.md`
 
 ## Index and Log Rule
 
 When wiki content is actually updated:
 
 - update the relevant `wiki/index.md` if pages were created or significantly changed
-- append an entry to the relevant `wiki/log.md` 
+- append an entry to the relevant `wiki/log.md`
 - preserve source references
 - mark assumptions clearly
 

@@ -18,7 +18,9 @@ GitHub:
 
 Letzter Commit:
 
-`316876a feat: add workspace self-organization rule to all 11 operational agents — reference project-structure-policy, clarify orchestrator provides start folder`
+`bda99a7 feat(gcr): GCR-007 Welle 1 — subagent-profil-template + 7 kiaf-Profile + Adapter-Verweise`
+
+(Stand: 2026-10-27 — danach uncommitted: OWS-Sync-back-Aufbereitung + Repo-Cleanup)
 
 ## Architektur
 
@@ -34,12 +36,14 @@ Das Framework trennt:
 Das Produkt-Repository enthält:
 
 - Root `AGENTS.md` (global, immer aktiv)
-- `agent-system/` (Policies, Templates, Agent-Bibliothek)
-- Agentenspezifische `AGENTS.md` (Bibliothek unter `agent-system/agents/<name>/`)
+- `agent-system/` (26 Steuerdateien: Policies, Templates, Checklisten, Registry — plus `agent-system/AGENTS.md`)
+- Agentenspezifische `AGENTS.md` (Bibliothek unter `agent-system/agents/<name>/` — 19 Ordner)
 - `handoff-prompt-template.md` (Orchestrator→Agent Handoff)
-- Policies (13 Dateien)
 - Workflows (25 unter `.windsurf/workflows/`)
-- Skills (5 unter `.windsurf/skills/`)
+- Skills (6 unter `.windsurf/skills/`)
+- Subagent-Profile (8 Paare: `.agents/agents/` kanonisch + `.devin/agents/` Mirror)
+- `framework-updates/` (versionierte Update-Pakete)
+- `scripts/` (u.a. `validate-framework.ps1`)
 - Dokumentation (`docs/`)
 
 ## Obsidian LLM-Wiki
@@ -78,7 +82,11 @@ Alle Agenten mit AGENTS.md definiert:
 - Test Agent
 - DevOps Agent
 - GitHub Agent
+- License Agent
+- Update Agent
 - kiaf-explore Subagent (Devin-Profil)
+
+Subagent-Profile (`.agents/agents/` + `.devin/agents/`, Stand GCR-007 Welle 1): kiaf-explore, kiaf-architect, kiaf-code-reviewer, kiaf-documentation, kiaf-dsgvo, kiaf-license, kiaf-reviewer, kiaf-security
 
 ## Zentrale Policies
 
@@ -98,6 +106,12 @@ Aktuell vorhanden:
 - Session Continuity Policy
 - Project Structure Policy
 - Subagent Orchestration Policy
+- Approval Policy
+- Model Whitelist
+- Server Operations Policy (Template)
+- Knowledge Routing
+
+Templates: message-template, handoff-prompt-template, handoff-template, orchestrator-session-handoff-template, framework-update-prompt-template, governance-change-request-template, subagent-profil-template
 
 ## Zentrale Workflows
 
@@ -138,6 +152,7 @@ Aktuell vorhanden (plattformneutral, Aufrufsyntax je nach Plattform — siehe `d
 - `governance-review`
 - `github-hygiene`
 - `agent-message-routing`
+- `architect-research`
 
 Aufruf:
 
@@ -201,7 +216,7 @@ Jeder Agent muss sich bei jeder Chat-Rückmeldung identifizieren:
 
 ## Three-Tier Boundaries
 
-Alle 16 Agent-AGENTS.md nutzen das `Always / Ask First / Never` Modell:
+Alle 19 Agent-AGENTS.md nutzen das `Always / Ask First / Never` Modell:
 
 - **Always**: Was der Agent immer tun darf (ohne Freigabe)
 - **Ask First**: Was explizite Freigabe erfordert
@@ -259,10 +274,9 @@ Der Onboarding Agent muss bei Projekt-Setup sicherstellen:
 ## Offene Punkte
 
 - Wiki-Lint regelmäßig durchführen
-- Framework auf Zielprojekte anwenden (z.B. Open Workspace Stack)
-- Onboarding Agent im Projekt-Einsatz testen (dynamic querying)
-- Self-Improvement-Schleife in Praxis testen (GCR → Review → Feedback-Loop)
-- QS-Trigger in realer Aufgabe validieren
+- Welle-1-Subagent-Profile produktiv verifizieren (Blocker für Welle 2, T-GOV-017)
+- OWS Sync-back-Paket v1.1 umsetzen (GCR-Bündel, Stand 2026-10-27 in Vorbereitung)
+- Weiteres Brownfield-Onboarding (Install-Anleitung: `INSTALL.md`)
 
 ## Framework-Onboarding und Sync
 

@@ -6,7 +6,7 @@ Verify the active runtime context before any non-trivial file, Git, GitHub, or W
 
 Invocation:
 
-`/agent-preflight` 
+`/agent-preflight`
 
 ## When to use
 
@@ -45,13 +45,13 @@ Use before:
 `D:\Arbeit`
 
 7. Verify forbidden active wiki folders are not present in the product repository root:
-   - `project-wiki` 
-   - `domain-wiki` 
-   - `agent-knowledge-wiki` 
+   - `project-wiki`
+   - `domain-wiki`
+   - `agent-knowledge-wiki`
 
 8. If doing wiki work, verify the target is the Obsidian wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 9. Confirm whether human approval is required.
 10. If any check fails, stop and report.

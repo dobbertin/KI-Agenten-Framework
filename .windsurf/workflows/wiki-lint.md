@@ -6,11 +6,11 @@ Check the health and quality of the canonical Obsidian LLM Wiki.
 
 Invocation:
 
-`/wiki-lint` 
+`/wiki-lint`
 
 Canonical Obsidian LLM Wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 ## When to use
 
@@ -19,9 +19,9 @@ Use this workflow for periodic wiki maintenance or when contradictions, stale co
 ## Steps
 
 1. Select the target wiki:
-   - `project-wiki` 
-   - `domain-wiki` 
-   - `agent-knowledge-wiki` 
+   - `project-wiki`
+   - `domain-wiki`
+   - `agent-knowledge-wiki`
 2. Do not modify files inside `raw/`.
 3. Read `wiki/index.md`.
 4. Compare index entries with actual wiki pages.
@@ -49,7 +49,7 @@ Use this workflow for periodic wiki maintenance or when contradictions, stale co
 
 Use this format in the relevant `wiki/log.md`:
 
-`## [YYYY-MM-DD] lint | <scope>` 
+`## [YYYY-MM-DD] lint | <scope>`
 
 Include:
 

@@ -6,11 +6,11 @@ Answer a question using the canonical Obsidian LLM Wiki.
 
 Invocation:
 
-`/wiki-query` 
+`/wiki-query`
 
 Canonical Obsidian LLM Wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 ## When to use
 
@@ -20,10 +20,10 @@ Use this workflow when a user or agent asks a question that should be answered f
 
 1. Understand the question.
 2. Determine the relevant knowledge area:
-   - `project-wiki` 
-   - `domain-wiki` 
-   - `agent-knowledge-wiki` 
-   - `agent-system` 
+   - `project-wiki`
+   - `domain-wiki`
+   - `agent-knowledge-wiki`
+   - `agent-system`
 3. Read the relevant `wiki/index.md` first.
 4. Identify relevant wiki pages.
 5. Read the relevant pages.

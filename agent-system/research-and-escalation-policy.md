@@ -38,7 +38,7 @@ If the question relates to durable project, domain, or agent knowledge, agents s
 
 Canonical Obsidian LLM Wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 ## Specialist Agent Rule
 

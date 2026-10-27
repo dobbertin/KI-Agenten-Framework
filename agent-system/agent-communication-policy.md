@@ -51,11 +51,11 @@ Each agent has:
 
 Path pattern:
 
-`agent-system/agents/<agent-name>/inbox/` 
+`agent-system/agents/<agent-name>/inbox/`
 
-`agent-system/agents/<agent-name>/outbox/` 
+`agent-system/agents/<agent-name>/outbox/`
 
-`agent-system/agents/<agent-name>/archive/` 
+`agent-system/agents/<agent-name>/archive/`
 
 ## Message Types
 
@@ -63,18 +63,18 @@ Use these message types:
 
 - `TaskAssignment` (Auftrag an einen Agenten — kanonisch; `TaskRequest` ist deprecated Alias, nur in historischen Nachrichten/Archiven)
 - `TaskResult` (Ergebnis-Meldung eines Agenten)
-- `KnowledgeIngestRequest` 
-- `DecisionRequest` 
-- `ReviewRequest` 
-- `RiskReviewRequest` 
-- `SecurityReviewRequest` 
-- `DSGVOReviewRequest` 
+- `KnowledgeIngestRequest`
+- `DecisionRequest`
+- `ReviewRequest`
+- `RiskReviewRequest`
+- `SecurityReviewRequest`
+- `DSGVOReviewRequest`
 - `GovernanceReviewRequest`
 - `InsightReviewRequest`
 - `AgentImprovementRequest`
-- `GitHubActionRequest` 
-- `Handoff` 
-- `Blocked` 
+- `GitHubActionRequest`
+- `Handoff`
+- `Blocked`
 
 ## Routing Examples
 
@@ -97,11 +97,11 @@ Use `agent-system/agent-registry.md` to select the correct target agent.
 
 Use this naming pattern:
 
-`YYYYMMDD-HHMMSS-from-<source-agent>-to-<target-agent>-<short-topic>.md` 
+`YYYYMMDD-HHMMSS-from-<source-agent>-to-<target-agent>-<short-topic>.md`
 
 Example:
 
-`20260516-235900-from-github-to-knowledge-git-root-learning.md` 
+`20260516-235900-from-github-to-knowledge-git-root-learning.md`
 
 ## Required Message Content
 
@@ -125,7 +125,7 @@ Every message must include:
 
 Use:
 
-`agent-system/message-template.md` 
+`agent-system/message-template.md`
 
 ## Knowledge Handoff Rule
 

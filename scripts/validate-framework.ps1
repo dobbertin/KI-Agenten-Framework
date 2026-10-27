@@ -57,7 +57,7 @@ function Check-RegistryVsFolders {
 
   # Extract agent names from registry (### X Agent or ### X-Agent)
   $registryContent = Get-Content $registryPath -Raw
-  $registryAgents = [regex]::Matches($registryContent, '###\s+(.+?)\s+Agent') |
+  $registryAgents = [regex]::Matches($registryContent, '###\s+(.+?)(?:\s+Agent|\s+\(Subagent\))\s*[\r\n]') |
     ForEach-Object { $_.Groups[1].Value.Trim() } |
     ForEach-Object { $_ -replace 'KI-Governance', 'governance' } |
     ForEach-Object { $_ -replace ' ', '-' } |
@@ -273,8 +273,11 @@ function Check-RequiredSections {
   $agentsDir = Join-Path $repoRoot "agent-system\agents"
   $agentFolders = Get-ChildItem $agentsDir -Directory
 
-  # Required section headers (case-insensitive)
-  $requiredSections = @("Boundaries", "Preflight")
+  # Required section headers (case-insensitive; German equivalents accepted)
+  $requiredSections = @(
+    @{ Name = "Boundaries"; Pattern = "(?im)^#+.*(Boundaries|Grenzen)" }
+    @{ Name = "Preflight";  Pattern = "(?im)^#+.*(Preflight|Pflicht)" }
+  )
 
   foreach ($folder in $agentFolders) {
     $agentsMd = Join-Path $folder.FullName "AGENTS.md"
@@ -285,8 +288,8 @@ function Check-RequiredSections {
 
     $content = Get-Content $agentsMd -Raw
     foreach ($section in $requiredSections) {
-      if ($content -notmatch "(?im)^#+.*$section") {
-        Add-Warning "agent-system/agents/$($folder.Name)/AGENTS.md is missing required section: $section"
+      if ($content -notmatch $section.Pattern) {
+        Add-Warning "agent-system/agents/$($folder.Name)/AGENTS.md is missing required section: $($section.Name)"
       }
     }
   }

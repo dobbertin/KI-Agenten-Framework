@@ -6,11 +6,11 @@ Document a decision in the canonical Obsidian LLM Wiki.
 
 Invocation:
 
-`/wiki-update-from-decision` 
+`/wiki-update-from-decision`
 
 Canonical Obsidian LLM Wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 ## When to use
 
@@ -27,10 +27,10 @@ Use this workflow when a decision has been made, proposed, accepted, rejected, o
    - Needs Clarification
 3. Confirm whether human approval exists if required.
 4. Use `agent-system/knowledge-routing.md` to determine the target:
-   - project decision: `project-wiki/wiki/decisions/` 
-   - reusable domain decision: `domain-wiki/wiki/` 
-   - agent/framework method decision: `agent-knowledge-wiki/wiki/` 
-   - governance proposal: `agent-system/governance-change-requests/` 
+   - project decision: `project-wiki/wiki/decisions/`
+   - reusable domain decision: `domain-wiki/wiki/`
+   - agent/framework method decision: `agent-knowledge-wiki/wiki/`
+   - governance proposal: `agent-system/governance-change-requests/`
 5. Read the relevant `wiki/index.md`.
 6. Create or update the decision page.
 7. Include:

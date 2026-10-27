@@ -27,9 +27,9 @@ Purpose:
 Git rules:
 
 - this is the standalone Git repository
-- branch: `main` 
-- remote: `origin` 
-- GitHub URL: `https://github.com/dobbertin/KI-Agenten-Framework` 
+- branch: `main`
+- remote: `origin`
+- GitHub URL: `https://github.com/dobbertin/KI-Agenten-Framework`
 - all Git commands must use:
 
 `git -C "D:\Arbeit\KI-Agenten-Framework" ...`
@@ -38,7 +38,7 @@ Git rules:
 
 Path:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 Purpose:
 
@@ -59,9 +59,9 @@ Wiki rules:
 
 These folders must not exist as active folders in the product repository root:
 
-- `project-wiki` 
-- `domain-wiki` 
-- `agent-knowledge-wiki` 
+- `project-wiki`
+- `domain-wiki`
+- `agent-knowledge-wiki`
 
 They may exist only inside `_archive/`.
 
@@ -77,15 +77,15 @@ Agents must not operate on this repository when working on the KI-Agenten-Framew
 
 Owner:
 
-`dobbertin` 
+`dobbertin`
 
 Repository:
 
-`KI-Agenten-Framework` 
+`KI-Agenten-Framework`
 
 URL:
 
-`https://github.com/dobbertin/KI-Agenten-Framework` 
+`https://github.com/dobbertin/KI-Agenten-Framework`
 
 Visibility:
 

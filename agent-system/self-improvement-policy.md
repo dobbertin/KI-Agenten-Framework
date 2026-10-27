@@ -128,14 +128,14 @@ Bei Framework-Beobachtungen sendet der Agent eine Notiz an die Orchestrator-Inbo
 
 Reusable learnings must be routed according to:
 
-`agent-system/knowledge-routing.md` 
+`agent-system/knowledge-routing.md`
 
 Typical routing:
 
-- project-specific learning -> `project-wiki` 
-- reusable domain learning -> `domain-wiki` 
-- reusable agent/method/engineering learning -> `agent-knowledge-wiki` 
-- operational rule or workflow proposal -> `agent-system` 
+- project-specific learning -> `project-wiki`
+- reusable domain learning -> `domain-wiki`
+- reusable agent/method/engineering learning -> `agent-knowledge-wiki`
+- operational rule or workflow proposal -> `agent-system`
 
 ## Governance Gate
 
@@ -190,8 +190,8 @@ Im Projekt-Einsatz sammelt der Governance Agent Dokumentationen über framework-
 Agents must not:
 
 - silently change global rules
-- silently change their own `AGENTS.md` 
-- silently change another agent's `AGENTS.md` 
+- silently change their own `AGENTS.md`
+- silently change another agent's `AGENTS.md`
 - silently change workflows
 - silently grant themselves additional permissions
 - turn a single unverified observation into a global rule

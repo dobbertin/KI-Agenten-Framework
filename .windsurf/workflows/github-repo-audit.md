@@ -6,7 +6,7 @@ Audit the local repository before any GitHub or Git action.
 
 Invocation:
 
-`/github-repo-audit` 
+`/github-repo-audit`
 
 ## When to use
 
@@ -27,13 +27,13 @@ Use before:
 3. Run or request `git status`.
 4. Check `.gitignore`.
 5. Verify that these folders are not active in the IDE root:
-   - `project-wiki` 
-   - `domain-wiki` 
-   - `agent-knowledge-wiki` 
+   - `project-wiki`
+   - `domain-wiki`
+   - `agent-knowledge-wiki`
 6. Check that `_archive/` is ignored.
 7. Check for suspicious files:
-   - `.env` 
-   - `.env.*` 
+   - `.env`
+   - `.env.*`
    - private keys
    - tokens
    - credentials

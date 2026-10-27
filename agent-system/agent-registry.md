@@ -29,7 +29,7 @@ Use when:
 
 Mailbox:
 
-`agent-system/agents/orchestrator/inbox/` 
+`agent-system/agents/orchestrator/inbox/`
 
 ---
 
@@ -51,7 +51,7 @@ Use when:
 
 Mailbox:
 
-`agent-system/agents/architect/inbox/` 
+`agent-system/agents/architect/inbox/`
 
 ---
 
@@ -77,7 +77,7 @@ Use when:
 
 Mailbox:
 
-`agent-system/agents/governance/inbox/` 
+`agent-system/agents/governance/inbox/`
 
 ---
 
@@ -100,7 +100,7 @@ Use when:
 
 Mailbox:
 
-`agent-system/agents/knowledge/inbox/` 
+`agent-system/agents/knowledge/inbox/`
 
 ---
 
@@ -115,7 +115,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/frontend/inbox/` 
+`agent-system/agents/frontend/inbox/`
 
 ---
 
@@ -130,7 +130,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/backend/inbox/` 
+`agent-system/agents/backend/inbox/`
 
 ---
 
@@ -145,7 +145,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/database/inbox/` 
+`agent-system/agents/database/inbox/`
 
 ---
 
@@ -158,7 +158,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/reviewer/inbox/` 
+`agent-system/agents/reviewer/inbox/`
 
 ---
 
@@ -173,7 +173,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/code-reviewer/inbox/` 
+`agent-system/agents/code-reviewer/inbox/`
 
 ---
 
@@ -189,7 +189,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/security/inbox/` 
+`agent-system/agents/security/inbox/`
 
 ---
 
@@ -205,7 +205,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/dsgvo/inbox/` 
+`agent-system/agents/dsgvo/inbox/`
 
 ---
 
@@ -219,7 +219,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/documentation/inbox/` 
+`agent-system/agents/documentation/inbox/`
 
 ---
 
@@ -234,7 +234,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/test/inbox/` 
+`agent-system/agents/test/inbox/`
 
 ---
 
@@ -251,7 +251,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/devops/inbox/` 
+`agent-system/agents/devops/inbox/`
 
 ---
 
@@ -268,7 +268,7 @@ Primary role:
 
 Mailbox:
 
-`agent-system/agents/github/inbox/` 
+`agent-system/agents/github/inbox/`
 
 ---
 
@@ -291,7 +291,7 @@ Use when:
 
 Mailbox:
 
-`agent-system/agents/onboarding/inbox/` 
+`agent-system/agents/onboarding/inbox/`
 
 ---
 
@@ -311,7 +311,7 @@ Use when:
 
 Mailbox:
 
-`agent-system/agents/update/inbox/` 
+`agent-system/agents/update/inbox/`
 
 ---
 
@@ -332,7 +332,7 @@ Use when:
 
 Mailbox:
 
-`agent-system/agents/license/inbox/` 
+`agent-system/agents/license/inbox/`
 
 ---
 
@@ -352,7 +352,7 @@ Use when:
 
 Mailbox:
 
-`agent-system/agents/kiaf-explore/inbox/` 
+`agent-system/agents/kiaf-explore/inbox/`
 
 ## Subagent-Profile (`kiaf-*`)
 
@@ -375,4 +375,4 @@ If another agent is better suited for a task, create a message for that agent.
 
 Use:
 
-`agent-system/message-template.md` 
+`agent-system/message-template.md`

@@ -6,7 +6,7 @@ Prepare release notes and release readiness checks.
 
 Invocation:
 
-`/github-release-prep` 
+`/github-release-prep`
 
 ## When to use
 

@@ -10,13 +10,13 @@ Er stellt sicher, dass dauerhaft relevantes Wissen nicht im Chat oder in transie
 
 Pfad:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 Dieses Wiki enthält:
 
-- `project-wiki` 
-- `domain-wiki` 
-- `agent-knowledge-wiki` 
+- `project-wiki`
+- `domain-wiki`
+- `agent-knowledge-wiki`
 
 ## Produktrepository
 
@@ -48,14 +48,14 @@ Das Wiki wird auf Widersprüche, veraltete Aussagen, fehlende Quellen, fehlende 
 
 Der Knowledge Agent verwendet:
 
-`agent-system/knowledge-routing.md` 
+`agent-system/knowledge-routing.md`
 
 Grundregel:
 
-- projektspezifisch → `project-wiki` 
-- domänenspezifisch → `domain-wiki` 
-- agenten-/engineeringbezogen → `agent-knowledge-wiki` 
-- operativ/prozessbezogen → `agent-system` 
+- projektspezifisch → `project-wiki`
+- domänenspezifisch → `domain-wiki`
+- agenten-/engineeringbezogen → `agent-knowledge-wiki`
+- operativ/prozessbezogen → `agent-system`
 
 ## Sicherheitsregel
 

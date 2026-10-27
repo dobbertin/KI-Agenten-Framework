@@ -53,16 +53,16 @@ If the impact is unclear, treat it as approval-required.
 
 Use these states for decisions:
 
-- `Proposed` 
-- `Approved` 
-- `Rejected` 
-- `Deferred` 
-- `Needs Clarification` 
+- `Proposed`
+- `Approved`
+- `Rejected`
+- `Deferred`
+- `Needs Clarification`
 
 ## Documentation Requirement
 
 Approval-relevant decisions must be documented in the correct location:
 
-- project decisions: `project-wiki/wiki/decisions/` 
-- risks: `project-wiki/wiki/risks/` 
-- governance changes: `agent-system/governance-change-requests/` 
+- project decisions: `project-wiki/wiki/decisions/`
+- risks: `project-wiki/wiki/risks/`
+- governance changes: `agent-system/governance-change-requests/`

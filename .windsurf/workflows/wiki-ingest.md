@@ -6,11 +6,11 @@ Ingest durable knowledge into the canonical Obsidian LLM Wiki.
 
 Invocation:
 
-`/wiki-ingest` 
+`/wiki-ingest`
 
 Canonical Obsidian LLM Wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+`D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
 ## When to use
 
@@ -21,10 +21,10 @@ Use this workflow when new information from a chat, decision, source, handoff, r
 1. Identify the source of the information.
 2. Decide whether the information is durable and relevant.
 3. Use `agent-system/knowledge-routing.md` to choose the target:
-   - `project-wiki` 
-   - `domain-wiki` 
-   - `agent-knowledge-wiki` 
-   - `agent-system` 
+   - `project-wiki`
+   - `domain-wiki`
+   - `agent-knowledge-wiki`
+   - `agent-system`
 4. Confirm that the target is the Obsidian wiki, not an IDE wiki copy.
 5. Do not modify any file inside a `raw/` folder.
 6. If the source is a KnowledgeIngestRequest from an agent inbox, create an unchanged copy in the target wiki's `raw/inbox/`.
@@ -41,7 +41,7 @@ Use this workflow when new information from a chat, decision, source, handoff, r
 
 Use this format in the relevant `wiki/log.md`:
 
-`## [YYYY-MM-DD] ingest | <title>` 
+`## [YYYY-MM-DD] ingest | <title>`
 
 Include:
 

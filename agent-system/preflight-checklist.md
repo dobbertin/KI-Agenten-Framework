@@ -43,9 +43,9 @@ For all Git commands:
 
 Before Git write actions, verify:
 
-- `rev-parse --show-toplevel` 
-- `branch --show-current` 
-- `status --short` 
+- `rev-parse --show-toplevel`
+- `branch --show-current`
+- `status --short`
 - staged files
 - forbidden file patterns
 
@@ -73,9 +73,9 @@ GitHub write actions require explicit human approval.
 For wiki operations:
 
 - target path must be inside:
-  `D:\Dokumente\Obsidian\KI-Agenten-Framework` 
+  `D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
-- do not modify files inside `raw/` 
+- do not modify files inside `raw/`
 - update `wiki/index.md` when needed
 - update `wiki/log.md` when needed
 - mark assumptions clearly
@@ -99,7 +99,7 @@ Before non-trivial tasks, agents must identify whether the task belongs to anoth
 
 Use:
 
-`agent-system/agent-registry.md` 
+`agent-system/agent-registry.md`
 
 ## Agent Communication Awareness
 
@@ -117,7 +117,7 @@ After completing preflight and the task, agents must evaluate whether the task r
 
 Use:
 
-`agent-system/self-improvement-policy.md` 
+`agent-system/self-improvement-policy.md`
 
 ## Final Rule
 

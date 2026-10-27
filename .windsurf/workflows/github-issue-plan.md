@@ -6,7 +6,7 @@ Plan GitHub issues for upcoming framework work.
 
 Invocation:
 
-`/github-issue-plan` 
+`/github-issue-plan`
 
 ## When to use
 
@@ -32,16 +32,16 @@ Use when framework tasks should be converted into GitHub issues.
 
 ## Suggested labels
 
-- `agent` 
-- `workflow` 
-- `documentation` 
-- `governance` 
-- `security` 
-- `privacy` 
-- `github` 
-- `setup` 
-- `review` 
-- `blocked` 
+- `agent`
+- `workflow`
+- `documentation`
+- `governance`
+- `security`
+- `privacy`
+- `github`
+- `setup`
+- `review`
+- `blocked`
 
 ## Completion criteria
 

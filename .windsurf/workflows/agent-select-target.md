@@ -6,7 +6,7 @@ Select the correct target agent for a task or handoff.
 
 Invocation:
 
-`/agent-select-target` 
+`/agent-select-target`
 
 ## When to use
 

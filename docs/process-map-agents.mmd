@@ -27,6 +27,12 @@ flowchart TD
     B2["Self-Improvement Check\n9 Fragen nach Aufgabe"]
   end
 
+  subgraph Sub["🤖 Subagenten (Devin-Default)"]
+    S1["Inbox-TaskAssignment\n(Zwei-Kopien)"]
+    S2["run_subagent\nkiaf-*-Profil"]
+    S3["TaskResult\nan Orchestrator-Inbox"]
+  end
+
   subgraph QS["🔍 QS-Agenten"]
     R1["Reviewer\nPlan-Review"]
     CR1["Code Reviewer\nCode prüfen"]
@@ -47,7 +53,11 @@ flowchart TD
   M1 --> O1
   O1 --> O2
   O2 --> O3
-  O3 -->|"Öffne Chat in /architect"| M2
+  O3 -->|"Multi-Chat (Fallback):\nÖffne Chat in /architect"| M2
+  O3 -.->|"Devin-Default:\nInbox-First + Spawn"| S1
+  S1 --> S2
+  S2 --> S3
+  S3 --> O4
   M2 --> A1
   A1 -->|"Abschluss an\nOrchestrator-Inbox"| O4
   O4 --> O5

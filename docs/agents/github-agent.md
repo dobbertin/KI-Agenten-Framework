@@ -59,22 +59,22 @@ Schreibende Aktionen benötigen explizite Freigabe.
 
 Nicht committen:
 
-- `.env` 
-- `.env.*` 
+- `.env`
+- `.env.*`
 - Secrets
 - Tokens
 - private keys
-- `_archive/` 
-- `project-wiki/` 
-- `domain-wiki/` 
-- `agent-knowledge-wiki/` 
+- `_archive/`
+- `project-wiki/`
+- `domain-wiki/`
+- `agent-knowledge-wiki/`
 
 ## Windsurf Workflows
 
 Geplante Slash Commands:
 
-- `/github-repo-audit` 
-- `/github-initial-setup-plan` 
-- `/github-issue-plan` 
-- `/github-pr-prep` 
-- `/github-release-prep` 
+- `/github-repo-audit`
+- `/github-initial-setup-plan`
+- `/github-issue-plan`
+- `/github-pr-prep`
+- `/github-release-prep`
