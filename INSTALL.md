@@ -60,6 +60,12 @@ Mit Parametern ohne Nachfragen:
 
 (`-DryRun` = nur anzeigen, nichts schreiben.)
 
+**Sonderfall — Framework-Kopie umgezogen** (z.B. auf andere Maschine,
+dsh-Workspace, OneDrive-Sync): in der Kopie `scripts\install-framework.ps1 -Repair`
+ausführen — das Script liest den eingebetteten Pfad aus
+`runtime-context.md` und substituiert ihn auf den neuen Standort
+(Repo-Root wird aus dem Skriptpfad abgeleitet).
+
 **Danach nur noch 2 manuelle Schritte** (sagt dir das Script auch):
 
 1. `git add .` + commit

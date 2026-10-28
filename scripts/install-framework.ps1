@@ -19,9 +19,17 @@
 .EXAMPLE
   .\scripts\install-framework.ps1 -Target "D:\Projekte\mein-shop" -Type brownfield -Platform devin
 
+.EXAMPLE
+  .\scripts\install-framework.ps1 -Repair
+  # Repariert eingebettete Pfade, wenn die Framework-Kopie umgezogen ist
+  # (Repo-Root aus Skriptpfad; alternativ -Target <pfad>)
+
 .NOTES
   PowerShell 5.1+. Keine externen Abhaengigkeiten.
   -DryRun zeigt nur an, was passieren wuerde.
+  -Repair: fuer umgezogene/synchronisierte Kopien (z.B. andere Maschine,
+  dsh-Workspace) — liest den eingebetteten Pfad aus runtime-context.md
+  und substituiert ihn auf den aktuellen Standort.
 #>
 
 [CmdletBinding(SupportsShouldProcess)]
@@ -37,7 +45,8 @@ param(
   [string]$BuildCmd,
   [string]$TestCmd,
   [string]$LintCmd,
-  [switch]$DryRun
+  [switch]$DryRun,
+  [switch]$Repair
 )
 
 $ErrorActionPreference = "Stop"
@@ -57,6 +66,48 @@ function Ask-YN($prompt, $defaultYes = $true) {
   $a = Read-Host "$prompt [$hint]"
   if ([string]::IsNullOrWhiteSpace($a)) { return $defaultYes }
   return $a -match '^[jJyY]'
+}
+
+# ---------- Repair-Modus: Pfade einer bestehenden Kopie reparieren ----------
+# Anwendungsfall: Framework-Kopie liegt an neuem Standort (z.B. OneDrive-Sync,
+# dsh-Workspace, andere Maschine) — eingebettete Pfade zeigen noch auf den
+# alten Ort. Repo-Root wird aus dem Skriptpfad abgeleitet (Skript liegt in
+# <repo>\scripts\), alternativ via -Target.
+
+if ($Repair) {
+  if (-not $Target) { $Target = (Split-Path $PSScriptRoot -Parent) }
+  Step "REPAIR-Modus — Pfade reparieren in: $Target"
+
+  if (-not (Test-Path "$Target\agent-system\runtime-context.md")) {
+    throw "Kein Framework-Repo gefunden unter $Target (runtime-context.md fehlt)"
+  }
+  $rc = [IO.File]::ReadAllText("$Target\agent-system\runtime-context.md")
+  $m = [regex]::Match($rc, '`([A-Za-z]:[\\/][^`\r\n]+?)`')
+  if (-not $m.Success) { throw "Konnte eingebetteten Repo-Pfad in runtime-context.md nicht finden" }
+  $oldPath = $m.Groups[1].Value
+  Info "Eingebetteter Pfad: $oldPath  ->  neuer Standort: $Target"
+  if ($oldPath -eq $Target) { Done "Pfade bereits korrekt — nichts zu tun"; exit 0 }
+
+  $escOld = [regex]::Escape($oldPath)
+  $oldSlash = $oldPath -replace '\\','/'
+  $escOldSlash = [regex]::Escape($oldSlash)
+  $newSlash = $Target -replace '\\','/'
+  $repaired = 0
+  Get-ChildItem $Target -Recurse -File -Include *.md,*.ps1 -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -notmatch '\\.git\\' -and $_.FullName -notmatch '\\node_modules\\' } |
+    ForEach-Object {
+      $c = [IO.File]::ReadAllText($_.FullName)
+      $n = $c -replace $escOld, $Target
+      $n = $n -replace $escOldSlash, $newSlash
+      if ($n -ne $c) {
+        if (-not $DryRun) { [IO.File]::WriteAllText($_.FullName, $n, [Text.UTF8Encoding]::new($false)) }
+        $script:changes.Add("repair $($_.FullName.Replace("$Target\",''))")
+        $repaired++
+      }
+    }
+  Done "$repaired Datei(en) repariert$(if($DryRun){' (Dry-Run — nichts geschrieben)'})"
+  Write-Host "`nHinweis: runtime-context.md/praktische Pfade zeigen jetzt auf $Target." -ForegroundColor Green
+  exit 0
 }
 
 # ---------- Schritt 0: Abfragen ----------
@@ -221,7 +272,8 @@ foreach ($d in @("platform-compatibility.md","onboarding-greenfield.md","onboard
 Done "docs/ (4 Framework-Dateien)"
 CopyFile "$Source\.gitattributes" "$Target\.gitattributes"
 CopyFile "$Source\scripts\validate-framework.ps1" "$Target\scripts\validate-framework.ps1"
-Done ".gitattributes + scripts/"
+CopyFile "$Source\scripts\install-framework.ps1" "$Target\scripts\install-framework.ps1"
+Done ".gitattributes + scripts/ (inkl. install-framework.ps1 fuer -Repair im Ziel)"
 
 # ---------- Schritt 2: Pfad-Substitution ----------
 
