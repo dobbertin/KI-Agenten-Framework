@@ -34,7 +34,7 @@
 
 [CmdletBinding(SupportsShouldProcess)]
 param(
-  [string]$Source = "D:\Arbeit\KI-Agenten-Framework",
+  [string]$Source = $(if ($PSScriptRoot) { Split-Path $PSScriptRoot -Parent } else { "D:\Arbeit\KI-Agenten-Framework" }),
   [string]$Target,
   [string]$ProjectName,
   [ValidateSet("greenfield","brownfield")][string]$Type,
@@ -278,9 +278,19 @@ Done ".gitattributes + scripts/ (inkl. install-framework.ps1 fuer -Repair im Zie
 # ---------- Schritt 2: Pfad-Substitution ----------
 
 Step "Schritt 2: Pfade anpassen"
-$substitutions = @{
-  [regex]::Escape($Source) = $Target
+# Eingebetteten Quell-Pfad aus der kopierten runtime-context.md lesen —
+# das Paket/die Quelle kann von beliebigem Standort stammen, nicht davon
+# ausgehen, dass $Source dem eingebetteten Pfad entspricht.
+$embeddedPath = $Source
+$rcFile = "$Target\agent-system\runtime-context.md"
+if (Test-Path $rcFile) {
+  $rcm = [regex]::Match([IO.File]::ReadAllText($rcFile), '`([A-Za-z]:[\\/][^`\r\n]+?)`')
+  if ($rcm.Success -and $rcm.Groups[1].Value -ne $Target) { $embeddedPath = $rcm.Groups[1].Value }
 }
+$substitutions = @{ [regex]::Escape($embeddedPath) = $Target }
+if ($Source -ne $embeddedPath) { $substitutions[[regex]::Escape($Source)] = $Target }
+$embSlash = $embeddedPath -replace '\\','/'
+$substitutions[[regex]::Escape($embSlash)] = ($Target -replace '\\','/')
 
 function Substitute($file, [hashtable]$extra = @{}) {
   if (-not (Test-Path $file)) { return }
@@ -364,8 +374,9 @@ $LintCmd
 $srcAgents = [IO.File]::ReadAllText("$Source\AGENTS.md")
 $idx = $srcAgents.IndexOf("## Pflicht: Agent-Aktivierung")
 $rest = $srcAgents.Substring($idx)
-# Pfade in den Pflicht-Blöcken ersetzen
-$rest = $rest -replace [regex]::Escape($Source), $Target
+# Pfade in den Pflicht-Blöcken ersetzen (alle Substitutions-Muster: eingebetteter
+# Pfad + $Source + Slash-Varianten)
+foreach ($k in $substitutions.Keys) { $rest = [regex]::Replace($rest, $k, $substitutions[$k]) }
 if ($WikiPath -ne "keins") { $rest = $rest -replace [regex]::Escape("D:\Dokumente\Obsidian\KI-Agenten-Framework"), $WikiPath }
 # Arbeitsmodus-Beschreibung der Quelle entfernen falls im Rest-Bereich (sollte nicht vorkommen)
 
@@ -643,7 +654,9 @@ if ($doIt) {
       $_.FullName -notlike "$Target\99_FrameworkVerbesserungen\*" -and
       $_.FullName -ne "$Target\.framework-source.md"
     }
-  $leftovers = $scanFiles | Select-String -Pattern ([regex]::Escape($Source)) -ErrorAction SilentlyContinue
+  $leftoverPattern = ([regex]::Escape($embeddedPath))
+  if ($Source -ne $embeddedPath) { $leftoverPattern = "$leftoverPattern|$([regex]::Escape($Source))" }
+  $leftovers = $scanFiles | Select-String -Pattern $leftoverPattern -ErrorAction SilentlyContinue
   if ($leftovers) {
     Warn "$($leftovers.Count) Quell-Pfad-Referenzen übrig — manuell prüfen:"
     $leftovers | Select-Object -First 10 | ForEach-Object { Info "  $($_.Filename):$($_.LineNumber) $($_.Line.Trim())" }
