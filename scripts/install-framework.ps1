@@ -38,7 +38,7 @@ param(
   [string]$Target,
   [string]$ProjectName,
   [ValidateSet("greenfield","brownfield")][string]$Type,
-  [ValidateSet("devin","windsurf","both","copilot","cline","claude","generic")][string]$Platform,
+  [ValidateSet("devin","windsurf","both","copilot","cline","claude","generic","dsh")][string]$Platform,
   [Nullable[bool]]$Subagents = $null,
   [string]$WikiPath,
   [string]$GitHubUrl,
@@ -121,7 +121,7 @@ if (-not $Type) {
   $Type = if ($t -match '^g') { "greenfield" } else { "brownfield" }
 }
 if (-not $Platform) {
-  $p = Ask "Plattform: devin / windsurf / copilot / cline / claude / generic / beides" "devin"
+  $p = Ask "Plattform: devin / windsurf / copilot / cline / claude / dsh / generic / beides" "devin"
   $Platform = switch -Regex ($p) {
     '^b'    { "both"; break }
     '^w'    { "windsurf"; break }
@@ -129,6 +129,7 @@ if (-not $Platform) {
     '^clau' { "claude"; break }
     '^cli'  { "cline"; break }
     '^g'    { "generic"; break }
+    '^dsh|^deep' { "dsh"; break }
     '^d'    { "devin"; break }
     default { Warn "Plattform '$p' unbekannt — verwende 'devin'"; "devin" }
   }
@@ -252,6 +253,13 @@ if ($Platform -eq "generic") {
   Robo "$Source\.windsurf\workflows" "$Target\.windsurf\workflows"  @()
   Done ".agents/skills + .windsurf/workflows (kanonische Referenz — Harness-Mapping via T-INIT-002)"
 }
+if ($Platform -eq "dsh") {
+  # .dsh/skills = dsh-skill-filesystem Prio-100-Root (verifiziert via Live-Test);
+  # .agents/skills = Prio-200-Fallback + Cross-Harness
+  Robo "$Source\.windsurf\skills"    "$Target\.dsh\skills"          @()
+  Robo "$Source\.windsurf\workflows" "$Target\.windsurf\workflows"  @()
+  Done ".dsh/skills (Prio 100) + .windsurf/workflows (Paste-Referenz)"
+}
 if ($Subagents) {
   Robo "$Source\.agents" "$Target\.agents" @()
   $profileMirror = switch ($Platform) {
@@ -336,7 +344,10 @@ $modeBlock = @"
 Subagent-First in Devin bei Profil-Match (``run_subagent``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``); der Multi-Chat-Workflow bleibt verbindlicher Fallback. Kommunikation läuft über Inbox/Outbox. Framework-Verbesserungen laufen über ``99_FrameworkVerbesserungen/``.
 "@
 $subagentCapable = ($Platform -in @("devin","both")) -and $Subagents
-if (-not $subagentCapable) {
+if ($Platform -eq "dsh") {
+  $modeBlock = $modeBlock -replace "Subagent-First in Devin bei Profil-Match \(``run_subagent``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``\); der Multi-Chat-Workflow bleibt verbindlicher Fallback\.", "Subagent-Spawn via dsh ``subagent``-Tool mit Rollen-AGENTS.md (Inbox-First, self-contained Prompts); der Multi-Chat-Workflow bleibt verbindlicher Fallback."
+}
+if (-not $subagentCapable -and $Platform -ne "dsh") {
   $reason = if ($Platform -in @("devin","both")) { "deaktiviert (Opt-out)" } else { "nicht verfuegbar (run_subagent ist Devin-exklusiv; Profile ggf. als native Custom Agents nutzbar)" }
   $modeBlock = $modeBlock -replace "Subagent-First in Devin bei Profil-Match \(``run_subagent``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``\); der Multi-Chat-Workflow bleibt verbindlicher Fallback\.", "Subagent-Modus $reason — Multi-Chat-Workflow ist verbindlich."
 }
@@ -572,6 +583,22 @@ Pruefe und adaptiere bei Abweichung:
 3. ``.claude/commands/*`` per Slash aufrufbar
 4. ``.claude/skills/`` erkannt
 5. Ergebnis + Anpassungen in ``session-status.md`` dokumentieren
+"@
+}
+"dsh" { $harnessTask = @"
+
+## Task T-INIT-002 — Harness-Verifikation (DeepSeek Harness)
+
+Fuer dsh installiert: ``.dsh/skills/`` (Prio-100-Scan-Root), ``.windsurf/workflows/`` (Paste-Referenz), ``.agents/agents/`` (Profile als Referenz — dsh nutzt Cordis-Presets, kein Md-Drop).
+
+Pruefe und adaptiere bei Abweichung (Basis: Live-Verifikation 2026-10-28):
+1. Workspace-Root = Projektroot? Root-``AGENTS.md`` laedt nur dann automatisch — sonst explizit lesen (nested ``AGENTS.md`` werden bei Datei-Zugriff injiziert).
+2. ``.dsh/skills/`` im Session-Skill-Katalog sichtbar (Frontmatter ``name``+``description``).
+3. Subagent-Spawn testen: ``subagent``-Tool mit self-contained Prompt — "Lies ``agent-system/agents/<rolle>/AGENTS.md`` und handle gemaess dieser Rolle; TaskAssignment in ``<rolle>/inbox/``, TaskResult als Datei nach ``orchestrator/inbox/``".
+4. Optional: kiaf-Profile als Cordis-Presets unter ``$DSH_HOME/profiles/`` konvertieren (manuell).
+5. Ergebnis + Anpassungen in ``session-status.md`` dokumentieren.
+
+Achtung: dsh ist Developer Preview — Breaking Changes angekuendigt.
 "@
 }
 "generic" { $harnessTask = @"

@@ -109,7 +109,7 @@ brauchst sie gleich:
 | 1 | Wie heißt dein Projekt? | `Mein Shop` | |
 | 2 | Wo liegt dein Projekt? (kompletter Pfad) | `D:\Projekte\mein-shop` | |
 | 3 | Wo liegt das Quell-Framework? | `D:\Arbeit\KI-Agenten-Framework` | |
-| 4 | Welche Plattform nutzt du? | `Devin` / `Windsurf` / `Copilot` (VS Code) / `Cline` / `Claude` / `generic` | |
+| 4 | Welche Plattform nutzt du? | `Devin` / `Windsurf` / `Copilot` (VS Code) / `Cline` / `Claude` / `dsh` / `generic` | |
 | 5 | Sollen Agenten als **Devin-Subagents** laufen? (empfohlen bei Devin) | `ja` / `nein` | |
 | 6 | Build-/Test-/Lint-Kommandos deines Projekts | `npm run build` / `npm test` / `npm run lint` | |
 | 7 | Obsidian-Wiki-Pfad für Wissenssicherung? (optional) | `D:\Dokumente\Obsidian\Mein-Shop` oder `keins` | |
