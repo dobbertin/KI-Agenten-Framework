@@ -110,19 +110,20 @@ brauchst sie gleich:
 | 2 | Wo liegt dein Projekt? (kompletter Pfad) | `D:\Projekte\mein-shop` | |
 | 3 | Wo liegt das Quell-Framework? | `D:\Arbeit\KI-Agenten-Framework` | |
 | 4 | Welche Plattform nutzt du? | `Devin` / `Windsurf` / `Copilot` (VS Code) / `Cline` / `Claude` / `dsh` / `generic` | |
-| 5 | Sollen Agenten als **Devin-Subagents** laufen? (empfohlen bei Devin) | `ja` / `nein` | |
+| 5 | **Agenten-Profile** installieren? (empfohlen) | `ja` / `nein` | |
 | 6 | Build-/Test-/Lint-Kommandos deines Projekts | `npm run build` / `npm test` / `npm run lint` | |
 | 7 | Obsidian-Wiki-Pfad für Wissenssicherung? (optional) | `D:\Dokumente\Obsidian\Mein-Shop` oder `keins` | |
 
-> Bei Frage 5: Wenn du unsicher bist, nimm `ja`. Du kannst den Modus
-> später abschalten — er ist die moderne Standard-Variante.
+> Bei Frage 5: Wenn du unsicher bist, nimm `ja`. Die Profile liegen in
+> `.agents/agents/` (kanonisch) und werden je nach Plattform gespiegelt:
+> Devin → `.devin/agents/` (echte Subagents via `run_subagent`),
+> Copilot → `.github/agents/`, Cline → `.cline/agents/`, Claude →
+> `.claude/agents/`, dsh → Referenz (Spawn via `subagent`-Tool).
 >
-> Bei Frage 4: `run_subagent` gibt es nur in Devin — bei Copilot/
-> Cline/Claude werden die Profile als native Custom Agents gelegt
-> (`.github/agents/`, `.cline/agents/`, `.claude/agents/`) und der
-> erste Orchestrator-Prompt enthält **T-INIT-002**
-> (Harness-Verifikation bzw. bei `generic` verbindliche Recherche +
-> Adapterbau). Details: `docs/platform-compatibility.md`.
+> Bei Frage 4: Der Spawn-Mechanismus ist harness-abhängig — der erste
+> Orchestrator-Prompt enthält **T-INIT-002** (Harness-Verifikation bzw.
+> bei `generic` verbindliche Recherche + Adapterbau).
+> Details: `docs/platform-compatibility.md`.
 
 ---
 

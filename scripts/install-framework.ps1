@@ -135,7 +135,7 @@ if (-not $Platform) {
   }
 }
 if ($null -eq $Subagents) {
-  $Subagents = Ask-YN "Devin-Subagents aktivieren? (empfohlen)" $true
+  $Subagents = Ask-YN "Agenten-Profile installieren? (empfohlen — als Subagents, Custom Agents oder Referenz je nach Harness)" $true
 }
 if (-not $WikiPath) { $WikiPath = Ask "Obsidian-Wiki-Pfad (oder 'keins')" "keins" }
 if (-not $GitHubUrl) { $GitHubUrl = Ask "GitHub-URL (oder 'keins')" "keins" }
@@ -151,6 +151,9 @@ if ($DryRun) { Info "DRY-RUN — es wird nichts geschrieben" }
 Step "Validierung"
 if (-not (Test-Path "$Source\agent-system\AGENTS.md")) { throw "Quell-Framework nicht gefunden: $Source" }
 Done "Quell-Framework: $Source"
+if ($Subagents -and $Platform -notin @("devin","both")) {
+  Info "Profile werden als Referenz/Custom Agents gelegt — Subagent-Spawn-Mechanismus ist harness-abhaengig (T-INIT-002 verifiziert)"
+}
 if (-not (Test-Path $Target)) {
   if ($Type -eq "brownfield") { Warn "Zielpfad existiert nicht — Brownfield erwartet Bestandsprojekt!" }
   if ($DryRun) { Info "Dry-Run: wuerde Zielordner anlegen: $Target" }
