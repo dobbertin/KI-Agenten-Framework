@@ -365,6 +365,33 @@ function Check-Skills {
 
 #endregion
 
+#region Check 10: Skills mirror drift (.agents/skills vs .windsurf/skills)
+
+function Check-SkillsMirror {
+  $src = Join-Path $repoRoot ".windsurf\skills"
+  $mir = Join-Path $repoRoot ".agents\skills"
+
+  # Nur prüfen wenn der Spiegel existiert (dsh/copilot/cline/generic-Targets)
+  if (-not (Test-PathSafe $src) -or -not (Test-PathSafe $mir)) { return }
+
+  $srcFiles = Get-ChildItem $src -Recurse -File | ForEach-Object { $_.FullName.Substring($src.Length) }
+  $mirFiles = Get-ChildItem $mir -Recurse -File | ForEach-Object { $_.FullName.Substring($mir.Length) }
+
+  foreach ($f in ($srcFiles | Where-Object { $_ -notin $mirFiles })) {
+    Add-Warning ".agents/skills mirror fehlt Datei (vs .windsurf/skills): $f"
+  }
+  foreach ($f in ($mirFiles | Where-Object { $_ -notin $srcFiles })) {
+    Add-Warning ".agents/skills mirror hat Extra-Datei (vs .windsurf/skills): $f"
+  }
+  foreach ($f in ($srcFiles | Where-Object { $_ -in $mirFiles })) {
+    $h1 = (Get-FileHash (Join-Path $src $f) -Algorithm MD5).Hash
+    $h2 = (Get-FileHash (Join-Path $mir $f) -Algorithm MD5).Hash
+    if ($h1 -ne $h2) { Add-Warning ".agents/skills mirror driftet von .windsurf/skills: $f" }
+  }
+}
+
+#endregion
+
 #region Main
 
 Write-Host ""
@@ -373,32 +400,35 @@ Write-Host "Repository: $repoRoot"
 Write-Host "Timestamp:  $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 Write-Host ""
 
-Write-Host "[1/9] Checking registry vs agent folders..." -ForegroundColor Yellow
+Write-Host "[1/10] Checking registry vs agent folders..." -ForegroundColor Yellow
 Check-RegistryVsFolders
 
-Write-Host "[2/9] Checking mailbox structure..." -ForegroundColor Yellow
+Write-Host "[2/10] Checking mailbox structure..." -ForegroundColor Yellow
 Check-MailboxStructure
 
-Write-Host "[3/9] Checking workflow references..." -ForegroundColor Yellow
+Write-Host "[3/10] Checking workflow references..." -ForegroundColor Yellow
 Check-WorkflowReferences
 
-Write-Host "[4/9] Checking AGENTS.md line limits..." -ForegroundColor Yellow
+Write-Host "[4/10] Checking AGENTS.md line limits..." -ForegroundColor Yellow
 Check-AgentLineLimits
 
-Write-Host "[5/9] Checking for wrong repository paths..." -ForegroundColor Yellow
+Write-Host "[5/10] Checking for wrong repository paths..." -ForegroundColor Yellow
 Check-WrongPaths
 
-Write-Host "[6/9] Checking for forbidden wiki copies..." -ForegroundColor Yellow
+Write-Host "[6/10] Checking for forbidden wiki copies..." -ForegroundColor Yellow
 Check-ForbiddenWikiCopies
 
-Write-Host "[7/9] Checking required sections in agent AGENTS.md..." -ForegroundColor Yellow
+Write-Host "[7/10] Checking required sections in agent AGENTS.md..." -ForegroundColor Yellow
 Check-RequiredSections
 
-Write-Host "[8/9] Checking commit hash in current-framework-status.md..." -ForegroundColor Yellow
+Write-Host "[8/10] Checking commit hash in current-framework-status.md..." -ForegroundColor Yellow
 Check-OutdatedCommitHash
 
-Write-Host "[9/9] Checking skills structure..." -ForegroundColor Yellow
+Write-Host "[9/10] Checking skills structure..." -ForegroundColor Yellow
 Check-Skills
+
+Write-Host "[10/10] Checking skills mirror drift (.agents/skills)..." -ForegroundColor Yellow
+Check-SkillsMirror
 
 # Report
 Write-Host ""

@@ -119,6 +119,8 @@ Quellen: docs.github.com/en/copilot (custom-instructions-support, customization-
 
 **Generic-Fallback**: Bei `-Platform generic` enthält der generierte `docs/first-orchestrator-prompt.md` den verbindlichen Task **T-INIT-002** (Harness-Recherche + Adapterbau). Bei `copilot`/`cline`/`claude` ist T-INIT-002 eine Verifikations-Checkliste — insbesondere die Frontmatter-Formate der Agent-Profile (`allowed-tools` vs. `tools` o.ä.) können je nach Harness Mapping brauchen. `run_subagent` bleibt Devin-exklusiv — anderswo gilt der Multi-Chat-Workflow als verbindlicher Aktivierungsweg.
 
+**DeepSeek Harness (`dsh`, Developer Preview)**: Root- + nested `AGENTS.md` nativ (`dsh-agent-instructions`). Skills nativ via `skill-filesystem`: scannt `<projekt>/.dsh/skills` (Prio 100) und **`.agents/skills/`** (Prio 200) — Format `<name>/SKILL.md` mit `name`+`description`, exakt unser Format. Agent-Profile: **kein** Markdown-Drop — Cordis-Presets unter `$DSH_HOME/profiles/` (Konvertierung manuell). Subagent-Mechanismus existiert (`subagent/`+`preset/`-Packages, konfig-getrieben). Achtung: Developer Preview mit Breaking Changes. Quellen: github.com/deepseek-ai/deepseek-harness (packages/context/agent-instructions, packages/skill/skill-filesystem, packages/preset).
+
 ## Framework-Konsequenzen
 
 ### Was plattformneutral funktioniert
