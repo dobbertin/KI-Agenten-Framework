@@ -30,7 +30,7 @@ param(
   [string]$Target,
   [string]$ProjectName,
   [ValidateSet("greenfield","brownfield")][string]$Type,
-  [ValidateSet("devin","windsurf","both")][string]$Platform,
+  [ValidateSet("devin","windsurf","both","copilot","cline","claude","generic")][string]$Platform,
   [Nullable[bool]]$Subagents = $null,
   [string]$WikiPath,
   [string]$GitHubUrl,
@@ -70,8 +70,17 @@ if (-not $Type) {
   $Type = if ($t -match '^g') { "greenfield" } else { "brownfield" }
 }
 if (-not $Platform) {
-  $p = Ask "Plattform: devin / windsurf / beides" "devin"
-  $Platform = if ($p -match '^b') { "both" } elseif ($p -match '^w') { "windsurf" } else { "devin" }
+  $p = Ask "Plattform: devin / windsurf / copilot / cline / claude / generic / beides" "devin"
+  $Platform = switch -Regex ($p) {
+    '^b'    { "both"; break }
+    '^w'    { "windsurf"; break }
+    '^cop'  { "copilot"; break }
+    '^clau' { "claude"; break }
+    '^cli'  { "cline"; break }
+    '^g'    { "generic"; break }
+    '^d'    { "devin"; break }
+    default { Warn "Plattform '$p' unbekannt — verwende 'devin'"; "devin" }
+  }
 }
 if ($null -eq $Subagents) {
   $Subagents = Ask-YN "Devin-Subagents aktivieren? (empfohlen)" $true
@@ -165,10 +174,45 @@ if ($Platform -in @("windsurf","both")) {
   Robo "$Source\.windsurf" "$Target\.windsurf" @()
   Done ".windsurf/"
 }
+# --- Andere Harnesses: Skills/Workflows in native Verzeichnisse ---
+if ($Platform -eq "copilot") {
+  Robo "$Source\.windsurf\skills" "$Target\.agents\skills" @()
+  if ($doIt) {
+    New-Item -ItemType Directory -Path "$Target\.github\prompts" -Force | Out-Null
+    Get-ChildItem "$Source\.windsurf\workflows" -Filter *.md | ForEach-Object {
+      Copy-Item $_.FullName "$Target\.github\prompts\$($_.BaseName).prompt.md" -Force
+    }
+  }
+  $script:changes.Add("workflows -> $Target\.github\prompts\*.prompt.md")
+  Done ".agents/skills + .github/prompts/*.prompt.md (Prompt Files)"
+}
+if ($Platform -eq "cline") {
+  Robo "$Source\.windsurf\skills"    "$Target\.cline\skills"    @()
+  Robo "$Source\.windsurf\workflows" "$Target\.cline\workflows" @()
+  Done ".cline/skills + .cline/workflows"
+}
+if ($Platform -eq "claude") {
+  Robo "$Source\.windsurf\skills"    "$Target\.claude\skills"    @()
+  Robo "$Source\.windsurf\workflows" "$Target\.claude\commands"  @()
+  Done ".claude/skills + .claude/commands (Slash Commands)"
+}
+if ($Platform -eq "generic") {
+  Robo "$Source\.windsurf\skills"    "$Target\.agents\skills"       @()
+  Robo "$Source\.windsurf\workflows" "$Target\.windsurf\workflows"  @()
+  Done ".agents/skills + .windsurf/workflows (kanonische Referenz — Harness-Mapping via T-INIT-002)"
+}
 if ($Subagents) {
   Robo "$Source\.agents" "$Target\.agents" @()
-  Robo "$Source\.devin\agents" "$Target\.devin\agents" @()
-  Done ".agents/ + .devin/agents/ (8 Profil-Paare)"
+  $profileMirror = switch ($Platform) {
+    {$_ -in @("devin","both")} { "$Target\.devin\agents" }
+    "copilot" { "$Target\.github\agents" }
+    "cline"   { "$Target\.cline\agents" }
+    "claude"  { "$Target\.claude\agents" }
+    default   { $null }
+  }
+  if ($profileMirror) { Robo "$Source\.devin\agents" "$profileMirror" @() }
+  $mirrorNote = if ($profileMirror) { " + $($profileMirror.Replace("$Target\",''))" } else { "" }
+  Done ".agents/agents$mirrorNote (8 Profil-Paare$(if($Platform -notin @('devin','both')){' — Format-Verifikation via T-INIT-002'}))"
 }
 
 foreach ($d in @("platform-compatibility.md","onboarding-greenfield.md","onboarding-brownfield.md","framework-sync.md")) {
@@ -198,11 +242,14 @@ function Substitute($file, [hashtable]$extra = @{}) {
 Substitute "$Target\agent-system\runtime-context.md"
 Substitute "$Target\agent-system\preflight-checklist.md"
 Substitute "$Target\scripts\validate-framework.ps1"
-if ($Platform -eq "devin") {
-  Substitute "$Target\agent-system\AGENTS.md" @{ [regex]::Escape(".windsurf/workflows/") = ".devin/workflows/" }
-} else {
-  Substitute "$Target\agent-system\AGENTS.md"
+$wfPath = switch ($Platform) {
+  "devin"   { ".devin/workflows/" }
+  "copilot" { ".github/prompts/" }
+  "cline"   { ".cline/workflows/" }
+  "claude"  { ".claude/commands/" }
+  default   { ".windsurf/workflows/" }
 }
+Substitute "$Target\agent-system\AGENTS.md" @{ [regex]::Escape(".windsurf/workflows/") = $wfPath }
 # Flaechendeckend: alle uebrigen Framework-Dateien (Agenten-Bibliothek,
 # Subagent-Profile, Workflows, Skills). Ausnahmen:
 # - docs/ (Onboarding-Doku referenziert Quell-Framework absichtlich)
@@ -226,8 +273,10 @@ $modeBlock = @"
 
 Subagent-First in Devin bei Profil-Match (``run_subagent``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``); der Multi-Chat-Workflow bleibt verbindlicher Fallback. Kommunikation läuft über Inbox/Outbox. Framework-Verbesserungen laufen über ``99_FrameworkVerbesserungen/``.
 "@
-if (-not $Subagents) {
-  $modeBlock = $modeBlock -replace "Subagent-First in Devin bei Profil-Match \(``run_subagent``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``\); der Multi-Chat-Workflow bleibt verbindlicher Fallback\.", "Subagent-Modus deaktiviert (Opt-out) — Multi-Chat-Workflow ist verbindlich."
+$subagentCapable = ($Platform -in @("devin","both")) -and $Subagents
+if (-not $subagentCapable) {
+  $reason = if ($Platform -in @("devin","both")) { "deaktiviert (Opt-out)" } else { "nicht verfuegbar (run_subagent ist Devin-exklusiv; Profile ggf. als native Custom Agents nutzbar)" }
+  $modeBlock = $modeBlock -replace "Subagent-First in Devin bei Profil-Match \(``run_subagent``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``\); der Multi-Chat-Workflow bleibt verbindlicher Fallback\.", "Subagent-Modus $reason — Multi-Chat-Workflow ist verbindlich."
 }
 
 $header = @"
@@ -277,6 +326,35 @@ if ($agentsExisted) {
 } else {
   Write-File $targetAgents ($header + "`n" + $rest)
   Done "Root AGENTS.md erstellt"
+}
+
+# ---------- Schritt 3.5: Plattform-Adapter-Shims ----------
+
+if ($Platform -eq "copilot") {
+  Step "Schritt 3.5: Copilot-Shim"
+  Write-File "$Target\.github\copilot-instructions.md" @"
+# Copilot Instructions — $ProjectName
+
+Dieses Projekt nutzt das KI-Agenten-Framework. Verbindliche Regeln:
+
+- ``AGENTS.md`` (Root, always-on) — Orchestrierung, Pflichten, Sicherheit
+- ``agent-system/`` — Policies, Agenten-Bibliothek, Mailboxen, Templates
+- ``docs/project-map.md`` — Projektstruktur
+
+Der Orchestrator ist immer aktiv (Root-AGENTS.md). Agenten kommunizieren ueber Inbox/Outbox. Keine GitHub-Schreibaktionen und keine Commits ohne Freigabe.
+"@
+  Done ".github/copilot-instructions.md (Shim -> AGENTS.md/agent-system)"
+}
+if ($Platform -eq "claude") {
+  Step "Schritt 3.5: Claude-Shim"
+  Write-File "$Target\CLAUDE.md" @"
+# CLAUDE.md — $ProjectName
+
+Dieses Projekt nutzt das KI-Agenten-Framework. Verbindliche Regeln: ``AGENTS.md`` (Root) + ``agent-system/`` (Policies, Mailboxen, Templates).
+
+@AGENTS.md
+"@
+  Done "CLAUDE.md (Shim -> @AGENTS.md)"
 }
 
 # ---------- Schritt 4: Marker + Ablageort ----------
@@ -364,7 +442,6 @@ Step "Schritt 6.5: Erster Orchestrator-Prompt (docs/first-orchestrator-prompt.md
 $wikiDisplay = if ($WikiPath -ne "keins") { $WikiPath } else { "keins konfiguriert (kann spaeter nachgeruestet werden)" }
 $typeLabel   = if ($Type -eq "greenfield") { "neues Projekt" } else { "Bestandsprojekt" }
 $mergeNote   = if ($agentsExisted) { " + AGENTS.framework-addition.md (Merge ausstehend — siehe T-INIT-001)" } else { "" }
-$mergeStep   = if ($agentsExisted) { "`n4. Starte T-INIT-001 (AGENTS.md-Merge mit Governance) — Details siehe unten" } else { "" }
 
 $mergeTask = ""
 if ($agentsExisted) {
@@ -385,6 +462,75 @@ $mergeTask = @"
 Task-Klasse: governance-aenderung (Ketten-Matrix ``agent-system/agent-workflow-chains.md`` beachten).
 "@
 }
+
+$harnessTask = ""
+switch ($Platform) {
+"copilot" { $harnessTask = @"
+
+## Task T-INIT-002 — Harness-Verifikation (VS Code Copilot)
+
+Fuer Copilot installiert: ``.github/copilot-instructions.md`` (Shim), ``.github/agents/`` (kiaf-Profile), ``.github/prompts/*.prompt.md`` (Workflows als Prompt Files), ``.agents/skills/`` + ``.agents/agents/`` (kanonische Ablage).
+
+Pruefe und adaptiere bei Abweichung:
+1. Root-``AGENTS.md`` + ``copilot-instructions.md`` werden geladen (Agent Mode / Chat)
+2. ``.github/agents/*`` — Copilot-Custom-Agent-Format verifizieren (``tools:``-Liste statt Devin-``allowed-tools``; Frontmatter ggf. mappen)
+3. ``.github/prompts/*.prompt.md`` per ``/name`` aufrufbar
+4. ``.agents/skills/`` von Copilot erkannt
+5. Ergebnis + Anpassungen in ``session-status.md`` dokumentieren; dauerhafte Erkenntnisse als Framework-Verbesserungs-Kandidat notieren
+
+Referenzen: docs.github.com/en/copilot (custom-instructions-support, customization-cheat-sheet)
+"@
+}
+"cline" { $harnessTask = @"
+
+## Task T-INIT-002 — Harness-Verifikation (Cline)
+
+Fuer Cline installiert: ``.cline/skills/``, ``.cline/workflows/``, ``.cline/agents/`` (kiaf-Profile), kanonisch ``.agents/``. ``AGENTS.md`` wird nativ gelesen (Cline >= v3.37).
+
+Pruefe und adaptiere bei Abweichung:
+1. ``AGENTS.md`` im Rules-Panel aktiv (nativ)
+2. ``.cline/agents/*`` — Agent-Definitionen kompatibel (Frontmatter ggf. mappen)
+3. ``.cline/workflows/`` startbar
+4. ``.cline/skills/`` erkannt (ggf. experimental-Flag in Settings aktivieren)
+5. Ergebnis + Anpassungen in ``session-status.md`` dokumentieren
+
+Referenzen: docs.cline.bot (cline-rules, skills)
+"@
+}
+"claude" { $harnessTask = @"
+
+## Task T-INIT-002 — Harness-Verifikation (Claude Code)
+
+Fuer Claude Code installiert: ``CLAUDE.md`` (Shim -> @AGENTS.md), ``.claude/agents/`` (kiaf-Profile), ``.claude/commands/`` (Workflows als Slash Commands), ``.claude/skills/``.
+
+Pruefe und adaptiere bei Abweichung:
+1. ``CLAUDE.md``/``AGENTS.md`` geladen
+2. ``.claude/agents/*`` — Subagent-Frontmatter kompatibel (``tools:``-Mapping pruefen)
+3. ``.claude/commands/*`` per Slash aufrufbar
+4. ``.claude/skills/`` erkannt
+5. Ergebnis + Anpassungen in ``session-status.md`` dokumentieren
+"@
+}
+"generic" { $harnessTask = @"
+
+## Task T-INIT-002 (verbindlich) — Harness-Recherche + Adapterbau
+
+Dein Harness wurde als ``generic`` installiert. Verbindliche Erstaufgabe:
+
+1. Harness benennen und Doku recherchieren: welche Mechanismen werden unterstuetzt? (AGENTS.md? Regel-Dateien? Skills? Custom Agents? Prompt-/Command-Dateien? Subagent-Spawn? Hooks?)
+2. Installiert ist kanonisch: ``agent-system/``, Root-``AGENTS.md``, ``.agents/skills/``, ``.agents/agents/``, ``.windsurf/workflows/`` (Referenz).
+3. Adapter bauen: Shim-Datei im nativen Regel-Mechanismus (Pointer auf ``AGENTS.md``), Skills/Agents/Workflows in native Ordner spiegeln, sofern der Harness dafuer einen Mechanismus hat.
+4. ``run_subagent`` existiert nur in Devin — ohne Aequivalent: Multi-Chat-Workflow als Default deklarieren (im ``session-status.md`` festhalten).
+5. Ergebnis in ``session-status.md`` dokumentieren; Harness-Erkenntnisse als Framework-Verbesserung melden.
+"@
+}
+}
+
+$extraSteps = @()
+if ($agentsExisted) { $extraSteps += "Starte T-INIT-001 (AGENTS.md-Merge mit Governance) — Details oben" }
+if ($harnessTask)   { $extraSteps += "Starte T-INIT-002 (Harness-Verifikation/-Recherche) — Details oben" }
+$extraStepsText = ""
+for ($i = 0; $i -lt $extraSteps.Count; $i++) { $extraStepsText += "`n$($i + 4). $($extraSteps[$i])" }
 
 $firstPrompt = @"
 Du bist der Orchestrator Agent des $ProjectName.
@@ -410,12 +556,12 @@ Framework-Onboarding frisch abgeschlossen via install-framework.ps1 ($Type, $tod
 Installiert: agent-system/ (Policies, Agenten-Bibliothek, leere Mailboxen), Plattform-Ordner, Subagent-Profile, docs/, 99_FrameworkVerbesserungen/, Root-AGENTS.md$mergeNote.
 ``session-status.md`` existiert noch nicht — bei Erststart initial anlegen.
 Selbstpruefung moeglich: ``powershell scripts/validate-framework.ps1``
-$mergeTask
+$mergeTask$harnessTask
 ## Erste Aktion
 
 1. ``agent-system/agents/orchestrator/session-status.md`` initial anlegen (Onboarding-Stand eintragen)
 2. Orchestrator-Inbox pruefen (leer erwartet)
-3. Informiere User ueber den Stand$mergeStep
+3. Informiere User ueber den Stand$extraStepsText
 
 Bestaetige sofort: "[Orchestrator] Neue Session gestartet — session-status gelesen/angelegt, Inbox geprueft"
 
@@ -432,7 +578,8 @@ Bestaetige sofort: "[Orchestrator] Neue Session gestartet — session-status gel
 "@
 
 Write-File "$Target\docs\first-orchestrator-prompt.md" ($firstPrompt.TrimEnd() + "`n")
-Done "docs/first-orchestrator-prompt.md erstellt$(if($agentsExisted){' — inkl. T-INIT-001 AGENTS.md-Merge-Task'})"
+$tinitNote = (@() + $(if($agentsExisted){'T-INIT-001 Merge'}) + $(if($harnessTask){'T-INIT-002 Harness'})) -join ' + '
+Done "docs/first-orchestrator-prompt.md erstellt$(if($tinitNote){" — inkl. $tinitNote"})"
 
 # ---------- Schritt 7: Verifikation ----------
 
@@ -472,6 +619,6 @@ Write-Host @"
 NÄCHSTE SCHRITTE (manuell):
   1. $(if($agentsExisted){'AGENTS.md-Merge NICHT manuell — der erste Orchestrator macht das mit Governance (siehe Punkt 3)'}else{'Root AGENTS.md prüfen (Projektname, Pfade, Build/Test/Lint)'})
   2. cd "$Target" ; git status ; git add . ; git commit -m "chore: KI-Agenten-Framework Onboarding"
-  3. Ersten Orchestrator starten: Projekt in Devin/Windsurf öffnen → Inhalt von docs/first-orchestrator-prompt.md als erste Chat-Nachricht einfügen
+  3. Ersten Orchestrator starten: Projekt im Harness ($Platform) öffnen → Inhalt von docs/first-orchestrator-prompt.md als erste Chat-Nachricht einfügen
 Details: INSTALL.md im Quell-Framework.
 "@

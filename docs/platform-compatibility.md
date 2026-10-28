@@ -104,6 +104,21 @@ Devin Desktop/CLI unterstützt Custom Subagent-Profile, die der Orchestrator per
 
 Verbindliche Betriebsregeln (Subagent-First-Default in Devin, Inbox-First-Ablauf, Fallback-Katalog, Profil-Governance, QS-Pflicht, Projekt-Modus): `agent-system/subagent-orchestration-policy.md`.
 
+### Weitere Harnesses (Adapter via `install-framework.ps1 -Platform`)
+
+| Funktion | VS Code Copilot (`copilot`) | Cline (`cline`) | Claude Code (`claude`) | Sonstige (`generic`) |
+|---|---|---|---|---|
+| Root `AGENTS.md` | automatisch (auch nested) | automatisch (>= v3.37, rekursiv) | `CLAUDE.md` nativ; AGENTS.md via Shim | harness-abhängig |
+| Skills | `.github/skills/`, `.claude/skills/`, **`.agents/skills/`** | `.cline/skills/` (experimental), `.agents/skills/` | `.claude/skills/` | `.agents/skills/` installiert, Erkennung prüfen |
+| Custom Agents | `.github/agents/*.md` | `.cline/agents/` | `.claude/agents/` | recherchieren |
+| Workflow-Äquivalent | `.github/prompts/*.prompt.md` | `.cline/workflows/` | `.claude/commands/` | recherchieren |
+| Shim-Datei | `.github/copilot-instructions.md` | nicht nötig (AGENTS.md nativ) | `CLAUDE.md` → `@AGENTS.md` | per T-INIT-002 |
+| `run_subagent`-Äquivalent | keins (Subagents = Runtime, nicht file-basiert) | eingeschränkt | Subagent/Task-Mechanismus vorhanden | recherchieren |
+
+Quellen: docs.github.com/en/copilot (custom-instructions-support, customization-cheat-sheet, custom-agents), docs.cline.bot (cline-rules — AGENTS.md seit v3.37.0 via PR #7437, skills), Claude Code Docs.
+
+**Generic-Fallback**: Bei `-Platform generic` enthält der generierte `docs/first-orchestrator-prompt.md` den verbindlichen Task **T-INIT-002** (Harness-Recherche + Adapterbau). Bei `copilot`/`cline`/`claude` ist T-INIT-002 eine Verifikations-Checkliste — insbesondere die Frontmatter-Formate der Agent-Profile (`allowed-tools` vs. `tools` o.ä.) können je nach Harness Mapping brauchen. `run_subagent` bleibt Devin-exklusiv — anderswo gilt der Multi-Chat-Workflow als verbindlicher Aktivierungsweg.
+
 ## Framework-Konsequenzen
 
 ### Was plattformneutral funktioniert
