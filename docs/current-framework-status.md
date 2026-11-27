@@ -18,9 +18,9 @@ GitHub:
 
 Letzter Commit:
 
-`c846756 fix(scripts): devin-zentrische formulierungen neutralisiert` — danach uncommitted: GCR-2026-11-27-009 OWS Sync-back Bundle 2
+`e424938 feat(governance): ows sync-back bundle 2 (GCR-009)`
 
-(Stand: 2026-11-27 — GCR-008 committed; GCR-009-Umsetzung im Working Tree, noch uncommitted)
+(Stand: 2026-11-27 — GCR-008 und GCR-009 committed; Push ausstehend)
 
 ## Architektur
 
