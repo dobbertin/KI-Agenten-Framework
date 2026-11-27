@@ -20,7 +20,7 @@ Letzter Commit:
 
 `7d6d114 fix(install): gcr-009-install-nachzug und devin-only-validator`
 
-(Stand: 2026-11-27 — GCR-008 und GCR-009 committed & gepusht; HEAD `7d6d114`)
+(Stand: 2026-11-27 — GCR-008 und GCR-009 committed & gepusht; HEAD: dynamisch via `git rev-parse --short HEAD`)
 
 ## Architektur
 

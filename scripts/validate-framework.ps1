@@ -324,6 +324,9 @@ function Check-OutdatedCommitHash {
 
   $content = Get-Content $statusFile -Raw
 
+  # Installed/source status may intentionally use a dynamic HEAD marker instead of a pinned hash.
+  if ($content -match 'HEAD:\s*dynamisch') { return }
+
   # Extract commit hash from status file (pattern: `abc1234 ...`)
   $statusMatch = [regex]::Match($content, '`([0-9a-f]{7,40})\s')
   if (-not $statusMatch.Success) {
