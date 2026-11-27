@@ -112,6 +112,13 @@ per eigener Freigabe (GCR).
   kein Deploy-Gate, aber Pflicht-Folgearbeit mit Owner + Frist bei
   Security-Bezug.
 
+### Transiente Helper-Artefakte (tmp-Helper-Regime)
+
+- Transiente Helper-Dateien für Live-Ops-Tasks liegen nur unter `<tmp>/<task-id>-*` und tragen die Task-ID im Namen.
+- Helper-Artefakte werden nach dem Task beidseitig entfernt: im Projekt-/Repo-Kontext und im Ziel-/Host-Kontext, soweit der Ticket-Scope das erlaubt.
+- Helper enthalten keine Secrets und werden nicht als dauerhafte Betriebsartefakte verwendet; dauerhafte Änderungen gehören ins Repo.
+- Das TaskResult führt einen Pflicht-Block `Helper-Artefakte`: Pfad, Zweck, Entfernt ja/nein. Nicht entfernte Helper sind ein Befund.
+
 ### Nicht delegiert (Negativliste — gilt auch für `+`-Profile)
 
 - Secrets lesen/anzeigen (Write-only-Generierung ausgenommen;

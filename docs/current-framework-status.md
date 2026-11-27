@@ -18,9 +18,9 @@ GitHub:
 
 Letzter Commit:
 
-`810a7f3 chore: repo-cleanup + INSTALL.md + install-script + GCR-008 (accepted adapt)`
+`c846756 fix(scripts): devin-zentrische formulierungen neutralisiert` — danach uncommitted: GCR-2026-11-27-009 OWS Sync-back Bundle 2
 
-(Stand: 2026-10-27 — danach: GCR-008-Umsetzung Paket A+B)
+(Stand: 2026-11-27 — GCR-008 committed; GCR-009-Umsetzung im Working Tree, noch uncommitted)
 
 ## Architektur
 
@@ -36,12 +36,12 @@ Das Framework trennt:
 Das Produkt-Repository enthält:
 
 - Root `AGENTS.md` (global, immer aktiv)
-- `agent-system/` (26 Steuerdateien: Policies, Templates, Checklisten, Registry — plus `agent-system/AGENTS.md`)
-- Agentenspezifische `AGENTS.md` (Bibliothek unter `agent-system/agents/<name>/` — 19 Ordner)
+- `agent-system/` (37 Steuerdateien: Policies, Templates, Checklisten, Registry — plus `agent-system/AGENTS.md`)
+- Agentenspezifische `AGENTS.md` (Bibliothek unter `agent-system/agents/<name>/` — 22 Mailbox-/Rollenordner)
 - `handoff-prompt-template.md` (Orchestrator→Agent Handoff)
 - Workflows (25 unter `.windsurf/workflows/`)
 - Skills (6 unter `.windsurf/skills/`)
-- Subagent-Profile (8 Paare: `.agents/agents/` kanonisch + `.devin/agents/` Mirror)
+- Subagent-Profile (17 Paare: `.agents/agents/` kanonisch + `.devin/agents/` Mirror)
 - `framework-updates/` (versionierte Update-Pakete)
 - `scripts/` (u.a. `validate-framework.ps1`)
 - Dokumentation (`docs/`)
@@ -84,9 +84,11 @@ Alle Agenten mit AGENTS.md definiert:
 - GitHub Agent
 - License Agent
 - Update Agent
+- Persona Agent
+- PM Agent
 - kiaf-explore Subagent (Devin-Profil)
 
-Subagent-Profile (`.agents/agents/` + `.devin/agents/`, Stand GCR-007 Welle 1): kiaf-explore, kiaf-architect, kiaf-code-reviewer, kiaf-documentation, kiaf-dsgvo, kiaf-license, kiaf-reviewer, kiaf-security
+Subagent-Profile (`.agents/agents/` + `.devin/agents/`, Stand GCR-009): kiaf-explore, kiaf-architect, kiaf-backend, kiaf-code-reviewer, kiaf-database, kiaf-devops, kiaf-documentation, kiaf-dsgvo, kiaf-frontend, kiaf-governance, kiaf-knowledge, kiaf-license, kiaf-persona, kiaf-pm, kiaf-reviewer, kiaf-security, kiaf-test
 
 ## Zentrale Policies
 
@@ -98,10 +100,16 @@ Aktuell vorhanden:
 - Knowledge Preservation Policy
 - Obsidian Write Policy
 - Agent Communication Policy
+- Message Catalog
+- Message Routing Policy
+- Decision Classification Policy
+- Delegation Request Policy
+- Coding Policy
 - Self-Improvement Policy
 - Research and Escalation Policy
 - Instruction Budget Policy
 - Skill Policy
+- Skill Index
 - Insight Evaluation Policy
 - Session Continuity Policy
 - Project Structure Policy
@@ -192,7 +200,7 @@ Der Orchestrator plant ganze Ketten: `Architect → Reviewer → Backend → Cod
 
 ### Task-Queue-Disziplin
 
-Neue Aufgaben erst wenn laufende abgeschlossen. Max 3 parallele Agenten. Blockaden markieren und nächsten freien Task starten.
+Unabhängige Aufgaben werden parallel geplant und aktiviert (Parallelität-by-default, bis 10 Agenten-Aktivierungen); sequentiell nur bei Konflikt-Katalog-Treffer oder begründeter Ausnahme. Blockaden markieren und nächsten freien Task starten. Details: `agent-system/subagent-orchestration-policy.md` §Parallel-Saturation-Modus.
 
 ## Multi-Chat-Workflow
 
@@ -274,8 +282,8 @@ Der Onboarding Agent muss bei Projekt-Setup sicherstellen:
 ## Offene Punkte
 
 - Wiki-Lint regelmäßig durchführen
-- Welle-1-Subagent-Profile produktiv verifizieren (Blocker für Welle 2, T-GOV-017)
-- OWS Sync-back-Paket v1.1 umsetzen (GCR-Bündel, Stand 2026-10-27 in Vorbereitung)
+- Subagent-Profile produktiv verifizieren (Welle 1/2/3 inkl. neuer Profile `kiaf-persona`, `kiaf-pm`, `kiaf-knowledge`)
+- GCR-2026-11-27-009 (OWS Sync-back Bundle 2) final committen/pushen nach Mensch-Freigabe
 - Weiteres Brownfield-Onboarding (Install-Anleitung: `INSTALL.md`)
 
 ## Framework-Onboarding und Sync

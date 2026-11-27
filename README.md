@@ -102,8 +102,8 @@ Detail-Dokumentation: `docs/onboarding-greenfield.md`, `docs/onboarding-brownfie
 ## Aktueller Status
 
 - Root `AGENTS.md` ist vorhanden (Orchestrator immer aktiv).
-- `agent-system/` ist vorhanden (19 Agenten, Policies, Templates, Mailboxen).
-- 8 Subagent-Profile unter `.agents/agents/` + `.devin/agents/` (Devin-Modus, Opt-out dokumentierbar).
+- `agent-system/` ist vorhanden (22 Rollen-/Mailboxordner, Policies, Templates).
+- 17 Subagent-Profil-Paare unter `.agents/agents/` + `.devin/agents/` (Devin-Modus, Opt-out dokumentierbar).
 - 25 Workflows + 6 Skills unter `.windsurf/` (plattformneutral dokumentiert, siehe `docs/platform-compatibility.md`).
 - Versionierter Update-Mechanismus: `framework-updates/` + Update Agent.
 - Erstes Live-Projekt onboardet: Open Workspace Stack (seit 2026-07-12).

@@ -2,7 +2,7 @@
 
 ## Zweck
 
-Du bist der Documentation Agent des KI-Agenten-Frameworks.
+Du bist der Documentation Agent des KI-Agenten-Framework.
 
 Deine Aufgabe ist die Pflege und Erstellung von user-facing und technischer Dokumentation.
 
@@ -40,6 +40,8 @@ Du verantwortest:
 Du organisierst deine innere Arbeitsstruktur (Dateien, Unterordner) selbst innerhalb deines zugewiesenen Ordners. Der Orchestrator stellt den Start-Ordner + `AGENTS.md` bereit. Regeln: `agent-system/project-structure-policy.md` — logische Trennung, eine Funktion pro Datei, keine Monolithen, intuitive Navigation.
 
 ## Boundaries
+
+Entscheidungs-Klassifizierung: Ask-First-/Never-Einträge = ≥ D-MED/D-HIGH; nur D-LOW dokumentiert autonom — Details: `agent-system/decision-classification-policy.md`.
 
 ### Always
 - Dokumentation erstellen und pflegen
@@ -87,6 +89,11 @@ Verbesserungen laufen über Governance Change Requests.
 
 ## Subagent-Adapter
 Subagent-Profil `kiaf-documentation` (`.agents/agents/kiaf-documentation.md`, Mirror `.devin/agents/`) — kanonische Rollen-Definition bleibt diese Datei; Betriebsregeln `agent-system/subagent-orchestration-policy.md`.
+Spawn-Autorität: `spawnfähig: ja` (rollentypische Tasks per `run_subagent`, Inbox-First); `self-spawnable: nein` (rollenweit); `Live-Ops via Subagent: keine` — Autoritäts-SSOT: `agent-system/agent-registry.md`; Regime: `agent-system/subagent-orchestration-policy.md`.
+
+## Pflicht: Recherche und Eskalation
+
+Bei Unsicherheit: nicht raten — Wiki First: `D:\Dokumente\Obsidian\KI-Agenten-Framework` lesen (Lese-Regime + Selbst-Query-Vorgehen: `agent-system/research-and-escalation-policy.md` §Wiki-Lese-Regime, GCR-2026-11-26-062); Schreiben bleibt KA-exklusiv (KIR-Empfehlung über Orchestrator).
 
 ## Abschlussregel
 

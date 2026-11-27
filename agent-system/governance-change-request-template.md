@@ -18,59 +18,87 @@ They must create a Governance Change Request first.
 
 ## Template
 
+Sektionen mit `*(Pflicht)*` sind Pflicht, `*(optional …)*`-Sektionen nur bei einschlägigem Bezug.
+
 ~~~markdown
-# Governance Change Request: <short-title>
+# GCR-<YYYY-MM-DD>-<NNN> — <Kurztitel>
 
-## Metadata
+## Metadaten
 
-- Date:
-- Proposed By:
-- Affected Area:
-- Affected Files:
-- Status: Proposed / Accepted / Rejected / Deferred
-- Human Approval Required: Yes / No
+- **GCR-ID**: GCR-<YYYY-MM-DD>-<NNN>
+- **Datum**: <YYYY-MM-DD>
+- **Status**: <Status inkl. Ketten-Glied-Stand> — Status-Vokabeln: `Draft (Proposed)` / `Accepted` / `Rejected` / `Deferred` / `Accepted/Implemented`
+- **Proposed By**: <Agent / Mensch, ggf. Beauftragungs-Referenz>
+- **Ursprung**: <Finding / IB-Eintrag / Mensch-Impuls, mit Referenz>
+- **Priorität**: low / medium / high
+- **Human Approval Required**: Yes / No
+- **Betroffene Dateien (voraussichtlich)**: <Liste; optional je Baustein differenziert>
 
-## Problem
+## Problem / Befund *(Pflicht)*
 
-Describe the problem or weakness.
+<finding-basierte Beschreibung; nummerierte Befunde (z. B. G1/K1) wo sinnvoll>
 
-## Proposed Change
+## Regel-Vorschlag *(Pflicht)*
 
-Describe the proposed change clearly.
+<Multi-Datei-Drafts: Baustein-Struktur — `### B1 — <ziel-datei> (<ist> → <prognose>)` je Baustein mit Ziel-Datei und Zeilen-Prognose; Ein-Punkt-Mini-GCRs: Freitext>
 
-## Reasoning
+## Abgrenzung *(Pflicht)*
 
-Explain why this change is useful.
+<expliziter Nicht-Gegenstand des GCR>
 
-## Affected Agents
+## Betroffene Agenten / Workflows *(Pflicht)*
 
-List affected agents.
+<betroffene Agenten; Workflows oder „keine betroffen">
 
-## Affected Workflows
+## Budget-Check (Pflicht)
 
-List affected workflows.
+Je als betroffen deklarierter Ziel-Datei eine Zeile:
 
-## Risk If Changed
+`<pfad> — Ist X/Limit → Prognose Y; Disposition: inline | auslagern | eigene Datei`
 
-What could go wrong if this change is accepted?
+- Geltung: alle Budget-Typen der §Limits-Tabelle (`agent-system/instruction-budget-policy.md`); Messkonvention: nicht-leere Zeilen (`Measure-Object -Line`).
+- Pflicht-Disposition (Auslagerung / eigene Datei erwägen + begründen) ab Prognose >Limit; bei Prognose ≥90 % des Limits Warnhinweis-Disposition (Auslagerungs-Option nennen, `inline` begründbar).
+- Keine Rückwirkung: Geltung ab dieser Regel für neue Drafts; laufende Drafts erben den Check freiwillig beim nächsten Review-Touch.
 
-## Risk If Not Changed
+## Risiko bei Änderung *(Pflicht)*
 
-What could go wrong if this change is rejected?
+<was kann bei Annahme schiefgehen>
 
-## Compatibility Impact
+## Risiko bei Nicht-Änderung *(Pflicht)*
 
-Does this affect Windsurf, Codex, Claude Code, Cursor, or generic `AGENTS.md` compatibility?
+<was kann bei Ablehnung schiefgehen>
 
-## Recommendation
+## Compatibility Impact *(optional — bei Plattform-/Tool-Bezug)*
 
-State the recommended decision.
+<betrifft Windsurf, Codex, Claude Code, Cursor oder generische `AGENTS.md`-Kompatibilität?>
 
-## Human Decision
+## Prüfschwerpunkte für Governance-Review *(Pflicht — 3–5 Punkte)*
 
-Accepted / Rejected / Deferred
+1. <Punkt>
 
-## Follow-Up Actions
+## Open Questions (mit Vordisposition) *(Pflicht — je OQ ein `D-Klasse:`-Tag)*
 
-List files or workflows that must be updated after approval.
+- **OQ-1** | `D-Klasse: LOW / MED / HIGH` — <Frage> — *Vordisposition: <Empfehlung>*
+
+## Empfehlung *(Pflicht)*
+
+<empfohlener Entscheid>
+
+## Human Decision *(Pflicht — Checkboxen)*
+
+<Hinweis Kodifizierungs-GCR: bei dokumentierter Mensch-Quell-Vorgabe (Datum + Wortlaut-Sinn sowie Fundstelle, soweit dokumentiert — Message-ID, session-status-/decision-log-Zeile, OQ-Batch; nicht datei-verifizierbare Vorgaben als solche markieren) entfällt das eigene Entscheid-Gate — Quell-Vorgabe hier dokumentieren statt Human Decision abzufragen; Zweifel am Vorliegen → Gate bleibt (`decision-classification-policy.md` §Ziel-/Weg-Entscheid-Trennung, GCR-2026-11-26-060).>
+
+- [ ] Freigabe wie vorgeschlagen (OQs wie vordisponiert)
+- [ ] Freigabe mit Anpassungen: ___
+- [ ] Split-Fallback (Baustein(e) freigeben, Rest zurückstellen): ___
+- [ ] Ablehnung: ___
+
+## Follow-Up Actions (nach Freigabe) *(Pflicht)*
+
+1. <Dateien / Workflows / Registry-Einträge, die nach Freigabe aktualisiert werden>
 ~~~
+
+## Format-Regeln
+
+- **Mini-GCR:** dasselbe Format in Kurzform — Pflicht-Sektionen bleiben Pflicht, dürfen aber einzeilig ausfallen (z. B. „Abgrenzung: nicht Gegenstand — …"); einzeilig heißt: Inhalt vorhanden, nicht weggelassen.
+- **Keine Rückwirkung:** Alt-Drafts (GCR-001–052) werden nicht migriert — dieses Format gilt für neue Drafts; der Altbestand bleibt historisch gültig.

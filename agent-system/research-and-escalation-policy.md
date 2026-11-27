@@ -40,6 +40,14 @@ Canonical Obsidian LLM Wiki:
 
 `D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
+**Wiki-Lese-Regime (GCR-2026-11-26-062):** Lese-Zugriff auf das kanonische Wiki `D:\Dokumente\Obsidian\KI-Agenten-Framework` ist **allen Agenten erlaubt** (Chat-Agenten und `kiaf-`-Subagenten — `read`-Tool außerhalb Repo-Root verifiziert, Befund T-GOV-084) und bei durable-knowledge-/Entscheidungs-Fragen **Pflicht vor Mensch-Frage** (Wiki First).
+
+Schreiben bleibt KA-exklusiv (`agent-system/obsidian-write-policy.md`).
+
+**Vorgehen Selbst-Query:** `wiki/index.md` lesen → relevante Seiten identifizieren → lesen → Belege im TaskResult §Source/Evidence zitieren; bei „kein Treffer" dies ausdrücklich vermerken (kein Blindflug-Query).
+
+Stellvertreter-Query via Knowledge Agent bleibt der Weg, wenn die eigene Lektüre nicht reicht.
+
 ## Specialist Agent Rule
 
 If a specialist agent exists, do not solve outside your role without considering handoff.
@@ -68,18 +76,18 @@ External claims must include source references.
 
 Do not store external claims as durable facts until source and uncertainty are documented.
 
-## Fehlversuch-Recherche-Gate (GCR-2026-10-27-008 — adaptiert aus OWS-Live-Betrieb)
+## Fehlversuch-Recherche-Gate
 
 After **3 failed solution attempts** on the same problem, structured web research is **mandatory** before starting a 4th attempt.
 
 - "Attempt" = an independent solution approach with verify evidence; typo fixes, transient failures (timeout/network), and identical repetitions without a new approach do not count.
-- Counter scope: **per problem** — attempts count against the same root cause/symptom; splitting the error into sub-issues does not reset the counter.
-- Fixed norm: 3 attempts; override only via explicit declaration in the TaskAssignment.
-- Distinction: a "solution attempt" (intra-task diagnose/fix iteration with verify evidence) is not the orchestrator task retry (`agent-communication-policy.md` §Retry — max. 2 total attempts → `blocked`). Both regimes apply in parallel on different levels; this gate does not replace the task-retry regime.
+- Counter scope: **per problem** — attempts count against the same root cause/symptom; splitting the error into sub-issues does not reset the counter (OQ-2/E-031-4, GCR-2026-10-27-031).
+- Fixed norm: 3 attempts; override only via explicit declaration in the TaskAssignment (OQ-1).
+- Distinction (M-031-3): a "solution attempt" (intra-task diagnose/fix iteration with verify evidence) is not the orchestrator task retry (`agent-system/message-routing-policy.md` §Retry- und Recovery-Verfahren — max. 2 total attempts → `blocked`). Both regimes apply in parallel on different levels; this gate does not replace the task-retry regime.
 - Minimum research scope: upstream/vendor documentation of the affected component **in the deployed version** + relevant issue trackers/changelogs; document sources (URL + retrieval date) — the §External Research Rule stays in force (source duty, no facts without evidence).
 - Counter evidence: list the attempts in the TaskResult (approach → result), plus the research outcome and what it changed.
 - Relation to the escalation chain: the gate complements it — if the problem remains unsolved after research, the chain continues (specialist agent → human). No endless loop.
-- Gate exit: if web research is technically impossible or not available/allowed (condition of §External Research Rule), then: TaskResult with research need to the orchestrator or `blocked` + human — no 4th attempt on an unchanged knowledge base.
+- Gate exit (M-031-4): if web research is technically impossible (no `web_search`) or not available/allowed (condition of §External Research Rule), then: TaskResult with research need to the orchestrator or `blocked` + human — no 4th attempt on an unchanged knowledge base.
 - Scope: all agents with implementation/diagnosis tasks.
 
 ## Human Escalation Rule
@@ -94,6 +102,8 @@ Ask the human when:
 - architecture direction is affected
 - privacy/security/legal impact exists
 - assumptions would otherwise become decisions
+
+Entscheidungs-Klassifizierung: die Schwelle „a decision is required" ist in `agent-system/decision-classification-policy.md` spezifiziert — D-LOW ist dokumentiert autonom, ≥ D-MED erfordert den Menschen; diese Rule bleibt unverändert maßgeblich.
 
 ## Forbidden Behavior
 

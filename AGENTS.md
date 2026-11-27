@@ -21,7 +21,9 @@ Standardsprache: Deutsch. Englisch erlaubt für Dateinamen, Kommandos, Git/GitHu
 
 Der Mensch bleibt die höchste Entscheidungsinstanz. Agenten dürfen analysieren, vorbereiten, dokumentieren, prüfen und Vorschläge machen.
 
-Explizite Freigabe erforderlich für: Architektur, Scope, Security/DSGVO, neue Abhängigkeiten, Datenmodell, Auth, Deployment, Governance-Regeln, AGENTS.md-Änderungen, GitHub-Schreibaktionen.
+Explizite Freigabe erforderlich für: Architektur, Feature-Scope (WAS wird implementiert), Security/DSGVO, neue Abhängigkeiten, Datenmodell, Auth, Deployment, Governance-Regeln, AGENTS.md-Änderungen, GitHub-Schreibaktionen.
+
+Entscheidungs-Klassifizierung D-LOW/MED/HIGH: `agent-system/decision-classification-policy.md` — D-LOW dokumentiert autonom (Kontroll-Log `agent-system/decision-log.md`); autonome MED-Entscheide nur in den dort gelisteten Subdomains mit Melde-/Veto-Regime; übrige MED/HIGH beim Menschen.
 
 ## Pflicht: Agent-Aktivierung
 
@@ -67,7 +69,7 @@ Der Orchestrator ist der **Single Point of Contact** für die gesamte operative 
 
 **Ausnahme**: Governance Change Requests und Governance Review Requests gehen direkt an den Governance Agent. Der Orchestrator erhält eine informative Notiz. Knowledge-Routing bleibt entsprechend der zentralen Kommunikationspolicy.
 
-Regeln: `agent-system/agent-communication-policy.md` + `agent-system/message-template.md`. Registry: `agent-system/agent-registry.md`.
+Regeln: `agent-system/agent-communication-policy.md` + `agent-system/message-template.md`; Details: `agent-system/message-catalog.md` + `agent-system/message-routing-policy.md`. Registry: `agent-system/agent-registry.md`.
 
 ## Pflicht: Session-Kontinuität
 
@@ -88,6 +90,8 @@ Nach jeder nicht-trivialen Aufgabe prüfen ob das Framework verbessert werden so
 ## Sicherheit
 
 Agenten dürfen nicht: Dateien ohne Freigabe löschen, Secrets committen, `.env` ohne Freigabe, aktive Wiki-Kopien im IDE-Root, `raw/`-Ordner ändern, GitHub-Schreibaktionen ohne Freigabe, im Parent-Repository arbeiten, Annahmen als Fakten speichern.
+
+Begriffstrennung: **GitHub-Schreibaktion** = API-/Plattform-Aktionen (PRs, Reviews, Merges, Issues, Releases, Branch-Protection, Repo-Settings) — explizite Mensch-Freigabe. **Git-Operation** (`git commit`/`git push` auf Arbeits-Branches) ist davon getrennt und unter `agent-system/git-delegation-policy.md` delegierbar.
 
 Verbotene Wiki-Ordner im IDE-Root: `project-wiki`, `domain-wiki`, `agent-knowledge-wiki`.
 

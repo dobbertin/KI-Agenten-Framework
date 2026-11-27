@@ -128,14 +128,14 @@ Bei Framework-Beobachtungen sendet der Agent eine Notiz an die Orchestrator-Inbo
 
 Reusable learnings must be routed according to:
 
-`agent-system/knowledge-routing.md`
+`agent-system/knowledge-routing.md` 
 
 Typical routing:
 
-- project-specific learning -> `project-wiki`
-- reusable domain learning -> `domain-wiki`
-- reusable agent/method/engineering learning -> `agent-knowledge-wiki`
-- operational rule or workflow proposal -> `agent-system`
+- project-specific learning -> `project-wiki` 
+- reusable domain learning -> `domain-wiki` 
+- reusable agent/method/engineering learning -> `agent-knowledge-wiki` 
+- operational rule or workflow proposal -> `agent-system` 
 
 ## Governance Gate
 
@@ -157,7 +157,7 @@ The human remains the final decision authority.
 
 Only after approval may rules, workflows, or `AGENTS.md` files be changed.
 
-## Definition: Vorbereitung vs. Umsetzung
+## Definition: Vorbereitung vs. Umsetzung (GCR-004, freigegeben 2026-08-23)
 
 **Vorbereitung** (vor Freigabe erlaubt):
 - GCR-Dokument erstellen
@@ -185,11 +185,11 @@ Nach Bewertung eines GCRs informiert der Governance Agent den ursprünglichen Ag
 
 Im Projekt-Einsatz sammelt der Governance Agent Dokumentationen über framework-relevante Verbesserungen in `99_FrameworkVerbesserungen/framework-observations/`. Diese werden im Projekt bereits umgesetzt — die Dokumentation ist für den späteren Sync ins Quell-Framework. Der Mensch nimmt sie nach Projektabschluss ins Quell-Framework mit. Details: `docs/framework-sync.md`.
 
-## Wiederkehrende Reibung und Umgebungsfakten (GCR-2026-10-27-008 — adaptiert aus OWS-Live-Betrieb)
+## Wiederkehrende Reibung und Umgebungsfakten (GCR-2026-10-26-022)
 
 ### Umgebungsfakten-Routing
 
-Ein **Umgebungsfakt** ist plattform-/werkzeugbezogen, betrifft mehrere oder alle Agenten und ist nicht durch Agentenverhalten änderbar (Beispiele: fehlende Tool-Provisionierung, nicht verfügbarer Container-Daemon, verbindliche Shell-Wahl).
+Ein **Umgebungsfakt** ist plattform-/werkzeugbezogen, betrifft mehrere oder alle Agenten und ist nicht durch Agentenverhalten änderbar (Beispiele: fehlende WSL2-Provisionierung, nicht verfügbarer Docker-Daemon, verbindliche Shell-Wahl).
 
 - Umgebungsfakten gehören in `agent-system/runtime-context.md` (Pflichtlektüre aller Agenten) — nicht nur in `session-status.md` (nur Orchestrator-Pflichtlektüre).
 - Projekt-/Task-Fakten bleiben in `session-status.md`.
@@ -201,6 +201,7 @@ Ein **Umgebungsfakt** ist plattform-/werkzeugbezogen, betrifft mehrere oder alle
 Wiederkehrende Reibungen (Erkenntnis-Typ `RepeatedMistake`, `agent-system/insight-evaluation-policy.md`) werden im `agent-system/improvement-backlog.md` gezählt.
 
 - **Schwelle**: ≥2 dokumentierte Belege in ≥2 Sessions → **Pflicht-Eskalation**: Fix-Ticket oder GCR mit Owner — nicht nur "Kandidat"-Vermerk.
+- **Session-Begriff (GCR-2026-11-27-072):** „Sessions" im Sinne der Schwelle sind **Session-Kontexte**: eine Orchestrator-Session (Definition: `improvement-backlog.md` §Session-Definition) **oder** ein Subagent-Spawn-Task mit eigener Task-ID **oder** ein Multi-Chat-Agenten-Fenster. Mehrere Belege innerhalb eines Kontexts liefern genau einen Session-Kontext; Retry-/Nachzügler-Tasks derselben Ursprungs-Task-ID zählen nicht als neuer Kontext.
 - **Auslöser (doppelt, Vier-Augen)**: der dokumentierende Agent markiert beim 2. Beleg "Schwelle erreicht" im Backlog; der Orchestrator verifiziert beim Turnus-Review.
 - **Severity-Carve-out**: die Schwelle gilt nicht für kritische/Security-Befunde — diese folgen der bestehenden Eskalations-Kette (`agent-system/research-and-escalation-policy.md`) sofort.
 
@@ -217,8 +218,8 @@ Wiederkehrende Reibungen (Erkenntnis-Typ `RepeatedMistake`, `agent-system/insigh
 Agents must not:
 
 - silently change global rules
-- silently change their own `AGENTS.md`
-- silently change another agent's `AGENTS.md`
+- silently change their own `AGENTS.md` 
+- silently change another agent's `AGENTS.md` 
 - silently change workflows
 - silently grant themselves additional permissions
 - turn a single unverified observation into a global rule

@@ -1,5 +1,14 @@
 # Framework Sync-Log
 
+## 2026-11-27 projekt-zu-quelle | OWS Sync-back Bundle 2 umgesetzt (GCR-009, Working Tree)
+
+- Source: D:\Arbeit\Open Workspace Stack (nur gelesen; relevante Bestände: governance-change-requests, governance/outbox+archive, 99_FrameworkVerbesserungen)
+- Target: D:\Arbeit\KI-Agenten-Framework
+- Action: volles Delta seit 2026-10-27 inventarisiert und als `GCR-2026-11-27-009-ows-sync-back-bundle-2.md` gebündelt; Mensch-Entscheide im Chat: volles Delta, Autonomie-/Security-Neuerungen voll aktiv, OWS-GCR-072–074 sofort übernehmen
+- Status: umgesetzt im Working Tree — Commit/Push noch ausstehend
+- Notes: übernommen/adaptiert u.a. Welle-2/3-Profile (17 Paare), persona+pm, decision-classification/decision-log, delegation-request, coding-policy, communication-policy-Split in message-catalog/message-routing, skill-index/skill-regime, Session-/Parallelitäts-/Spawn-Freeze-Regime, Self-Spawn + Registry-SSOT + Spawn-Autoritäts-Token, Wiki-Lese-/KA-Write-/Append-/Snapshot-Regime, UI-e2e konditional, generische Dev-Chain, Validator-Update. Ausgeschlossen/abgelehnt: OWS-GCR-047 (rejected), GCR-055 (draft), OWS-projektspezifische Live-Ops-/midPoint-/Authentik-/NUC-/Dell-/admin-ui-Aktivdetails; Live-Ops nur conditional nach projektseitiger Instanziierung.
+- Verification: T-EXP-003 read-only Coverage-Matrix über OWS-GCR-031/033–074 vollständig; Nachzug A1 tmp-Helper-Template, A2 README-Status, A3 Parallelitäts-/Offene-Punkte-Doku; Validator 0/0.
+
 ## 2026-10-27 projekt-zu-quelle | OWS Sync-back vorbereitet (T-EXP-001, GCR-008)
 
 - Source: D:\Arbeit\Open Workspace Stack (Branch `chore/framework-update-v1.0`, nur gelesen)

@@ -32,7 +32,7 @@ Pro Eintrag eine Tabelle mit den Pflichtfeldern:
 | Schwelle erreicht | ja / nein (≥2 Belege in ≥2 Sessions) |
 | Nächster Schritt | Fix-Ticket / GCR / Diagnose / Verweis |
 
-**Session-Definition**: eine Session zählt als "Stand \<datum\>"-Block bzw. „neue Orchestrator-Session"-Marker im `agent-system/agents/orchestrator/session-status.md`. Bei Unsicherheit konservativ mit Datum zählen.
+**Session-Definition**: eine Session zählt als "Stand \<datum\>"-Block bzw. „neue Orchestrator-Session"-Marker im `agent-system/agents/orchestrator/session-status.md`. Bei Unsicherheit konservativ mit Datum zählen. Subagent-Spawn-Tasks zählen je eigener Task-ID als ein Session-Kontext **im Sinne der Beleg-Schwelle** (`self-improvement-policy.md` §Beleg-Schwelle); Eintrag-Format in der Session-Liste: `Spawn <task-id> (<datum>)`. Multi-Chat-Agenten-Fenster zählen analog. **Der Turnus-Trigger (≥5 Sessions) zählt unverändert ausschließlich Orc-Session-Marker.**
 
 **Turnus-Review (Orchestrator, ereignisbasiert)**: (a) bei jedem Meilenstein-Gate UND (b) bei Session-Start, sobald der älteste Eintrag ≥5 Sessions ohne Review ist. Ergebnis im Review-Log unten + session-status vermerken.
 

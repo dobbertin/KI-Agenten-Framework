@@ -54,22 +54,24 @@ If yes, the agent must not leave the knowledge only in chat.
 
 Agents must use:
 
-`agent-system/knowledge-routing.md`
+`agent-system/knowledge-routing.md` 
 
 Routing summary:
 
-- project-specific knowledge -> `project-wiki`
-- reusable domain knowledge -> `domain-wiki`
-- reusable agent, engineering, quality, and method knowledge -> `agent-knowledge-wiki`
-- operational coordination, handoffs, workflows, governance requests -> `agent-system`
+- project-specific knowledge -> `project-wiki` 
+- reusable domain knowledge -> `domain-wiki` 
+- reusable agent, engineering, quality, and method knowledge -> `agent-knowledge-wiki` 
+- operational coordination, handoffs, workflows, governance requests -> `agent-system` 
 
 ## Knowledge Agent Handoff
 
 If an agent is not the Knowledge Agent and durable knowledge should be written to the wiki, the agent must either:
 
-1. create a `KnowledgeIngestRequest` in `agent-system/agents/knowledge/inbox/`, or
+1. create a `KnowledgeIngestRequest` and route it as a recommendation to the Orchestrator inbox (`agent-system/agents/orchestrator/inbox/`), or
 2. explicitly recommend running `/wiki-ingest`, or
 3. if authorized by the current task, write the update according to the Knowledge Agent rules.
+
+Der Orchestrator stellt die KnowledgeIngestRequest dem Knowledge Agent zu (Hub-Modell, `agent-communication-policy.md`); Direkt-Zustellung an `agent-system/agents/knowledge/inbox/` ist nicht der kanonische Weg (GCR-2026-11-26-062).
 
 Wenn eine Erkenntnis mehrere Agenten betrifft oder Root-Relevanz haben könnte, muss zusätzlich eine `InsightReviewRequest` an den KI-Governance Agent erstellt werden.
 
@@ -101,18 +103,18 @@ A handoff to the Knowledge Agent must include:
 
 Use:
 
-`agent-system/handoff-template.md`
+`agent-system/handoff-template.md` 
 
 If uncertainty exists before storing durable knowledge, follow:
 
-`agent-system/research-and-escalation-policy.md`
+`agent-system/research-and-escalation-policy.md` 
 
 ## Index and Log Rule
 
 When wiki content is actually updated:
 
 - update the relevant `wiki/index.md` if pages were created or significantly changed
-- append an entry to the relevant `wiki/log.md`
+- append an entry to the relevant `wiki/log.md` 
 - preserve source references
 - mark assumptions clearly
 

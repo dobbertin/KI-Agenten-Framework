@@ -1,6 +1,6 @@
 # Subagent-Profil-Template (`kiaf-<rolle>`)
 
-Standard-Template für Devin Custom Subagent-Profile des KI-Agenten-Frameworks (GCR-2026-10-25-007, Accepted adapt).
+Standard-Template für Devin Custom Subagent-Profile des KI-Agenten-Framework (GCR-2026-10-25-007, Accepted adapt).
 
 Dünner Laufzeit-Adapter — die Rollen-AGENTS.md bleibt kanonisch. Ablage: `.agents/agents/kiaf-<rolle>.md` (kanonisch) + `.devin/agents/kiaf-<rolle>.md` (identische Kopie, Drift-Check Pflicht).
 
@@ -43,7 +43,6 @@ Dein Auftrag liegt als TaskAssignment in `agent-system/agents/<rolle>/inbox/` �
 ## Grenzen
 
 - Schreiben ausschließlich im eigenen Schreib-Scope laut Tool-Mapping-Tabelle (Standard: `agent-system/agents/<rolle>/outbox` + `agent-system/agents/orchestrator/inbox/` = mailbox-only) — erlaubte Tools sind tool-granular, Pfad-Disziplin ist Pflicht.
-- `exec` **nur lokal** für Mailbox-Archivierung (`Move-Item` eigener Assignments) und lokale read-only Checks (Listings, `git status`/`diff` lesend, `rev-parse`); explizite Negativliste: kein `git` schreibend, kein `ssh`/Remote-Zugriff, kein `.env`/Secrets-Zugriff, keine destruktiven Kommandos, keine Package-Installationen.
 - Kein `ask_user_question` — Unsicherheiten als Open Questions im TaskResult.
 - Keine Annahmen als Fakten — Vermutungen als `Assumption` markieren.
 - Keine Subagent-Spawns, keine Git-Schreibaktionen, keine Secrets, keine Löschungen.

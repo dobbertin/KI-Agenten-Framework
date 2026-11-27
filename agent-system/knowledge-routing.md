@@ -90,6 +90,12 @@ Rule:
 
 If the content is about process, coordination, handoff, workflow state, or rule changes, store it in `agent-system`.
 
+Hinweis (GCR-2026-11-27-070): Die explizit datierte und als „Snapshot, kein Ist-Stand" gekennzeichnete Wiki-Seite `wiki/state/projekt-aktuell.md` (KA-gepflegt, Ingest-Turnus) ist ein definiertes abgeleitetes Anzeige-Artefakt für Mensch-Navigation.
+
+Sie verletzt das Routing nicht: sie beansprucht keinen SSOT-Status und dient nicht als Wissens-Ziel für Operativ-Status.
+
+Die Regel „active task state → agent-system" bleibt SSOT-verbindlich.
+
 ## Conflict Rule
 
 If an agent is unsure where knowledge belongs:

@@ -55,14 +55,21 @@ function Check-RegistryVsFolders {
     return
   }
 
-  # Extract agent names from registry (### X Agent or ### X-Agent)
+  # Extract mailbox names from the compact registry table (mailbox = third column).
+  # The registry was compacted per GCR-2026-11-16-048; the older ### headings no longer exist.
   $registryContent = Get-Content $registryPath -Raw
-  $registryAgents = [regex]::Matches($registryContent, '###\s+(.+?)(?:\s+Agent|\s+\(Subagent\))\s*[\r\n]') |
-    ForEach-Object { $_.Groups[1].Value.Trim() } |
-    ForEach-Object { $_ -replace 'KI-Governance', 'governance' } |
-    ForEach-Object { $_ -replace ' ', '-' } |
-    ForEach-Object { $_.ToLower() }
-
+  $agentsSection = ($registryContent -split '## Sondervermerke')[0]
+  $registryAgents = @()
+  foreach ($line in ($agentsSection -split "`r?`n")) {
+    if ($line -notmatch '^\|') { continue }
+    if ($line -match '^[\|\-\s]+$' -or $line -match '^\|\s*Agent\s*\|') { continue }
+    $parts = $line.Split('|')
+    if ($parts.Count -lt 4) { continue }
+    foreach ($m in [regex]::Matches($parts[3], '`([^`]+)`')) {
+      $registryAgents += $m.Groups[1].Value.Trim().ToLower()
+    }
+  }
+  $registryAgents = $registryAgents | Select-Object -Unique
   # Extract agent names from actual folders
   $actualFolders = Get-ChildItem $agentsDir -Directory |
     ForEach-Object { $_.Name }
@@ -282,7 +289,10 @@ function Check-RequiredSections {
   foreach ($folder in $agentFolders) {
     $agentsMd = Join-Path $folder.FullName "AGENTS.md"
     if (-not (Test-PathSafe $agentsMd)) {
-      Add-Warning "agent-system/agents/$($folder.Name)/AGENTS.md is missing"
+      # explore is a mailbox compatibility folder only; the canonical entity is kiaf-explore.
+      if ($folder.Name -ne 'explore') {
+        Add-Warning "agent-system/agents/$($folder.Name)/AGENTS.md is missing"
+      }
       continue
     }
 

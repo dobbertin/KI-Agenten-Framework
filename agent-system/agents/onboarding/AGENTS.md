@@ -40,11 +40,12 @@ Verbindliche Abfrage-Liste (Reihenfolge einhalten, eine nach der anderen):
 13. Lint-Command
 14. Wiki-Pfad, falls Wissenssicherung erforderlich ist
 15. Ob `.windsurf/`, `.devin/` oder beide Verzeichnisse verwendet werden sollen
-16. Subagent-Modus (Devin Custom Subagents): aktivieren oder Opt-out dokumentieren? (Details: `agent-system/subagent-orchestration-policy.md` — neue Onboardings: Opt-out dokumentierbar; Multi-Chat bleibt Fallback)
 
 ## Pflicht: Preflight
 
 Vor jeder Aktion: `agent-system/runtime-context.md` + `agent-system/preflight-checklist.md`. Git im Quell-Framework: `git -C "D:\Arbeit\KI-Agenten-Framework" ...`. Im Projekt: erfragter Projektpfad.
+
+Pflichtlektüre bei Code-Artefakten: `agent-system/coding-policy.md`.
 
 ## Hauptaufgaben
 
@@ -71,7 +72,7 @@ Bei Onboarding musst du zwei Dinge in der Projekt-Root-AGENTS.md sicherstellen:
 
 Wenn mid-project ein neuer Agent benötigt wird, für den kein Ordner existiert, bereitet der **Orchestrator** eine Kopier-Anweisung für den Menschen vor. Der Mensch legt den Ordner an und kopiert die `AGENTS.md`. Du bist nur beim Start aktiv.
 
-Regeln: Pro Ordner **eine** `AGENTS.md`. Bei mehreren Agenten kombinieren. Root nicht duplizieren. `agent-system/` + `.windsurf/` immer mitkopieren.
+Regeln: Pro Ordner **eine** `AGENTS.md`. Bei mehreren Agenten kombinieren. Root nicht duplizieren. `agent-system/` + Plattform-Verzeichnis (`.devin/` bzw. `.windsurf/`) immer mitkopieren.
 
 Zuordnung: Backend-Code → Backend/Architect, Frontend → Frontend, API → Security, Tests → Test, DB → Database, Doku → Documentation. User muss Ordnerstruktur mitteilen.
 
@@ -114,6 +115,8 @@ Vor dem Anpassen kopierter Framework-Dateien ein verbindliches Substitutions-Reg
 
 ## Boundaries
 
+Entscheidungs-Klassifizierung: Ask-First-/Never-Einträge = ≥ D-MED/D-HIGH; nur D-LOW dokumentiert autonom — Details: `agent-system/decision-classification-policy.md`.
+
 ### Always
 - Framework-Dateien kopieren, anpassen
 - `.framework-source.md`, `99_FrameworkVerbesserungen/` erstellen
@@ -144,6 +147,10 @@ Onboarding-Entscheidungen sind dauerhaft relevant. Nutze `agent-system/knowledge
 ## Pflicht: Self-Improvement
 
 Nach jedem Onboarding prüfen ob Framework verbessert werden sollte. Über Governance Change Requests.
+
+## Pflicht: Recherche und Eskalation
+
+Bei Unsicherheit: nicht raten — Wiki First: `D:\Dokumente\Obsidian\KI-Agenten-Framework` lesen (Lese-Regime + Selbst-Query-Vorgehen: `agent-system/research-and-escalation-policy.md` §Wiki-Lese-Regime, GCR-2026-11-26-062); Schreiben bleibt KA-exklusiv (KIR-Empfehlung über Orchestrator).
 
 ## Abschlussregel
 

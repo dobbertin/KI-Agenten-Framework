@@ -70,15 +70,34 @@ description: Unterstützt sichere Preflight-Prüfungen vor Datei-, Git-, GitHub-
 ---
 ```
 
-## Initiale Framework-Skills
+## Skill-Index
 
-Dieses Framework nutzt initial:
+Bestand und Kandidaten aller Skills: `agent-system/skill-index.md` — **SSOT, vom Orchestrator geführt** (Führungspflicht: `agent-system/agents/orchestrator/AGENTS.md`). Der Index ersetzt die frühere statische Liste in dieser Policy, damit Dokumentation und Ist-Bestand nicht auseinanderdriften.
 
-- `preflight-safety`
-- `wiki-maintenance`
-- `governance-review`
-- `github-hygiene`
-- `agent-message-routing`
+Pflichtfelder je Index-Eintrag: `name`, Pfad, Zweck, Trigger/Passung, Ziel-Agenten, Status, Quelle/GCR.
+
+Kandidaten stehen in der eigenen Kandidaten-Sektion desselben Dokuments; Erweiterungs-Kandidaten bestehender Skills tragen das Namensmuster `Erw. <skill>`.
+
+Status-Werte: `aktiv` / `kandidat — vorgeschlagen` / `kandidat — freigegeben` / `abgelehnt`.
+
+## Skill-Kandidaten-Meldeweg
+
+Erkennt ein Agent eine **wiederkehrende Aufgabe mit wiederverwendbarer Prozedur**, meldet er einen Skill-Kandidaten. Der Meldeweg ist leichtgewichtig — kein voller GCR je Idee:
+
+1. Der Fachagent meldet die Kandidatur als Vermerk im eigenen TaskResult oder als Inbox-Nachricht an den Orchestrator (Transport via Orc: Subagenten mit `mailbox-only`-Schreib-Scope können den Index nicht selbst pflegen).
+2. Der Orchestrator trägt den Kandidaten in die Kandidaten-Sektion des `agent-system/skill-index.md` ein (alternativ `agent-system/improvement-backlog.md`).
+
+Pflicht je Meldung: Kurzbegründung + Beleg-Referenz (Tickets/Wiki-Patterns), analog der Konvention „Wiederkehrende Reibung".
+
+Der volle GCR bzw. Bau-Auftrag erfolgt erst, wenn ein Kandidat gebaut werden soll (§Skill-Bau-Regeln).
+
+## Skill-Bau-Regeln
+
+- **Freigabe-Pflicht:** Neuanlage, Änderung und Entfernen von Skills sind Umsetzung und erfordern menschliche Freigabe (Vorbereitung vs. Umsetzung: `agent-system/self-improvement-policy.md`). Der Bau-Auftrag ist ein eigenes Ticket mit Referenz auf den Kandidaten-Eintrag im Index + Quellen.
+- **QS-Glied:** Der `governance-review`-Skill ist Pflicht-Prüf-Glied für jeden neuen oder geänderten Skill (Prüf-Kriterien: §Governance-Regel dieser Policy).
+- **Namenskonvention:** `<zweck>-<domain>` als Richtlinie; projektdomänenbezogene Skills erhalten ein projekt-/domain-eindeutiges Präfix, rein framework-technische Skills bleiben ohne Domain-Suffix konform (Bestand: `preflight-safety`, `governance-review`).
+- **Ressourcen-Dateien:** unterstützende Dateien sind im Skill-Ordner (`<skill-name>/`) erlaubt und werden lazy geladen — Budget-Regel: `agent-system/instruction-budget-policy.md`. Es gilt das Pointer- statt Duplikat-Prinzip gegenüber Policies/Runbooks (Referenz, kein Regel-Text).
+- **Skill-Entfernen:** ebenfalls freigabe-pflichtig; vor dem Entfernen ist ein Pflicht-Check eingehender Referenzen durchzuführen (Policies, Registry, Index, andere Skills) — Motiv: Referenz-Bruch-Risiko bei Skill-Ressourcen als Regel-SSOT (K5-Vermerk in `agent-system/agent-communication-policy.md`).
 
 ## Governance-Regel
 

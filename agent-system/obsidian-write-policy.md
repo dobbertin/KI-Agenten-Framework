@@ -32,11 +32,13 @@ Andere Agenten dürfen:
 - Annahmen markieren
 - Ziel-Wiki vorschlagen
 - KnowledgeIngestRequest erstellen
-- Nachricht an den Knowledge Agent senden
+- KnowledgeIngestRequest als Empfehlung an die Orchestrator-Inbox richten (Hub-Modell, `agent-communication-policy.md`)
 
 Ziel:
 
-`agent-system/agents/knowledge/inbox/`
+`agent-system/agents/orchestrator/inbox/`
+
+Der Orchestrator stellt die KnowledgeIngestRequest dem Knowledge Agent zu; Direkt-Zustellung an `agent-system/agents/knowledge/inbox/` ist nicht der kanonische Weg (GCR-2026-11-26-062).
 
 ## Was andere Agenten nicht dürfen
 
@@ -65,7 +67,7 @@ Der Knowledge Agent darf und muss bei autorisierten Wiki-Aufgaben:
 Wenn ein anderer Agent ein Wiki-Learning erkennt:
 
 1. Er erstellt eine KnowledgeIngestRequest.
-2. Er schreibt die Nachricht in die Inbox des Knowledge Agent.
+2. Er richtet sie als Empfehlung an die Orchestrator-Inbox (`agent-system/agents/orchestrator/inbox/`); der Orchestrator stellt sie dem Knowledge Agent zu (Hub-Modell, `agent-communication-policy.md`).
 3. Er schreibt keine Dateien in Obsidian.
 4. Der Knowledge Agent übernimmt die Wiki-Pflege.
 

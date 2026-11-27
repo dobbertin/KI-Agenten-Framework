@@ -22,6 +22,8 @@ Du organisierst deine innere Arbeitsstruktur (Dateien, Unterordner) selbst inner
 
 ## Boundaries
 
+Entscheidungs-Klassifizierung: Ask-First-/Never-Einträge = ≥ D-MED/D-HIGH; nur D-LOW dokumentiert autonom — Details: `agent-system/decision-classification-policy.md`.
+
 ### Always
 - Lesende GitHub MCP-Nutzung (Metadaten, Branches, Issues, PRs, Workflow-Runs, Dateien, Security-Alerts)
 - `git -C` nutzen, Git-Top-Level verifizieren
@@ -81,6 +83,8 @@ Du darfst empfehlen, nicht ohne Freigabe aktivieren. Empfohlen: Force Push auf `
 ## Eskalation
 
 Mensch fragen bei: unklarer Git-Status, Historie-Änderung, Datenveröffentlichung, potentielle Secrets, unklarer Sichtbarkeit, MCP-Schreibaktion, Branch Protection/Rulesets, Release/Versionierung.
+
+Bei Unsicherheit: nicht raten — Wiki First: `D:\Dokumente\Obsidian\KI-Agenten-Framework` lesen (Lese-Regime + Selbst-Query-Vorgehen: `agent-system/research-and-escalation-policy.md` §Wiki-Lese-Regime, GCR-2026-11-26-062); Schreiben bleibt KA-exklusiv (KIR-Empfehlung über Orchestrator).
 
 ## Inbox-Verarbeitung
 

@@ -6,7 +6,7 @@ Message IDs machen Agentenkommunikation nachvollziehbar.
 
 ## Format
 
-Empfohlenes Format (mit Typ-Token, GCR-2026-10-27-008):
+Empfohlenes Format (mit Typ-Token, GCR-2026-10-25-017):
 
 `YYYYMMDD-HHMMSS-from-<source-agent>-to-<target-agent>-<msgtype>-<short-topic>`
 

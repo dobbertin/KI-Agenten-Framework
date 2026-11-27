@@ -22,10 +22,11 @@ Pfadkonvention: Alle Pfadangaben in der Nachricht (Source Outbox Path, Target In
 - Priority: low / medium / high / critical
 - Status: new / in-progress / blocked / done / archived / cancelled / superseded
 - Human Approval Required: yes / no / unclear
-- Live-Ops-Freigabe: (optional; nur TaskAssignments in Projekten mit Ops-Klassen-Policy — z.B. `Klasse A`, `A+`; leer/none = keine Live-Ops delegiert)
-- Git-Freigabe: (optional; nur TaskAssignments — z.B. `commit+push (Arbeitsbranch <name>)`; leer/none = keine Git-Schreib-Delegation; Regime: `agent-system/git-delegation-policy.md` — Opt-in, im Quell-Framework nicht aktiv)
+- Live-Ops-Freigabe: (optional; nur TaskAssignments — z.B. `Klasse A+B` bzw. ein projektseitig definiertes Autonom-Profil; leer/none = keine Live-Ops delegiert)
+- Git-Freigabe: (optional; nur TaskAssignments — z.B. `commit+push (Arbeitsbranch <name>)`; leer/none = keine Git-Schreib-Delegation; Regime: `agent-system/git-delegation-policy.md`, GCR-2026-10-27-027)
 - Task-Klasse: (Pflicht nur bei TaskAssignments — Klasse aus `agent-system/agent-workflow-chains.md`, z.B. `repo-artifact`; bei anderen Message-Types entfällt das Feld. Im TaskResult optionaler Echo der Klasse zur Verifikation)
-- Erwartetes TaskResult-Namensmuster: (Pflicht nur bei TaskAssignments — benennt das erwartete Namensmuster der TaskResult-Antwort; Pflicht-Elemente: Typ-Token-Infix + Task-ID, Muster z.B. `YYYYMMDD-HHMMSS-from-<source-agent>-to-orchestrator-taskresult-<taskid>-<topic>.md`. Muster statt exaktem Dateinamen, da der Timestamp erst bei Versand bekannt ist; bei anderen Message-Types entfällt das Feld — GCR-2026-10-27-008)
+- Empfohlene Skills: (optional; nur TaskAssignments — passende Skill-Namen aus `agent-system/skill-index.md` bei Profil-Match, sonst `none`; bei anderen Message-Types entfällt das Feld — GCR-2026-11-23-051)
+- Erwartetes TaskResult-Namensmuster: (Pflicht nur bei TaskAssignments — benennt das erwartete Namensmuster der TaskResult-Antwort; Pflicht-Elemente: Typ-Token-Infix + Task-ID, Muster z.B. `YYYYMMDD-HHMMSS-from-<source-agent>-to-orchestrator-taskresult-<taskid>-<topic>.md`. Muster statt exaktem Dateinamen, da der Timestamp erst bei Versand bekannt ist; bei anderen Message-Types entfällt das Feld — GCR-2026-10-27-026)
 - Source Outbox Path:
 - Target Inbox Path:
 - Related Message ID:
@@ -46,12 +47,48 @@ Describe the expected result.
 
 Optionaler Abschnitt für Ergebnis-Meldungen (z.B. `TaskResult`): Findings, Belege, Abweichungen — mit Datei-/Zeilen-Referenzen wo möglich.
 
+## Entscheidungen mit D-Klasse (konditional)
+
+Pflicht nur wenn die Nachricht **Entscheidungs-Anforderungen an den Menschen** enthält (OQ, Entscheidungs-Briefing, Freigabe-Anfrage). **Je Entscheidung** ein Eintrag — nicht je Nachricht (eine Nachricht kann Entscheide unterschiedlicher Klasse enthalten):
+
+- `D-Klasse:` LOW / MED / HIGH
+- Entscheidung: <kurze Formulierung>
+- Begründung: <1 Zeile — Tragweite, Reversibilität, Domain-Bezug>
+
+Regime und Klassen-Definitionen: `agent-system/decision-classification-policy.md` (GCR-2026-10-28-035).
+
+Pflicht-Deklarationszeile je Entscheidungs-Briefing an den Menschen (Vollform) — im Format-Block unter den D-Klasse-Feldern:
+
+- `Alltagssprache-Gegenprobe:` `durchgeführt` — je Option: 1-Satz-Laien-Test bestanden.
+
+Geltung (GCR-2026-11-23-057): Die Zeile gilt **nur für Entscheidungs-Briefings an den Menschen (Vollform)** — Kurzform-Briefings „mechanische Bestätigung" und Fachagenten-TaskResults/OQ-Blöcke sind ausgenommen. Die Zeile ist sichtbares Prüfartefakt im Briefing-Block: ihr Fehlen ist ein sofort erkennbarer Format-Verstoß (analog fehlender D-Klasse-Tag). Kein neuer Text-Inhalt — nur die Deklaration, dass die bestehende Faustregel (`agents/orchestrator/AGENTS.md` §Entscheidungs-Briefing) angewendet wurde.
+
+## Autonome Entscheidungen (D-LOW)
+
+**Pflicht-Sektion in jedem `TaskResult`** — immer vorhanden, Inhalt `keine` erlaubt. Je autonomer LOW-Entscheidung ein Eintrag:
+
+- Entscheidung: <was wurde entschieden>
+- Begründung: <1 Zeile — warum D-LOW; bei konventionsgebundenen Namen: Konventionsquelle zitieren (Datei+§/Konventions-ID)>
+
+Der Orchestrator sichtet diese Sektion bei jedem TaskResult-Eingang und überträgt die Einträge ins Kontroll-Log `agent-system/decision-log.md`. Regime: `agent-system/decision-classification-policy.md` Pflichten 2/5/7.
+
+## Autonome MED-Entscheide (Subdomain)
+
+**Pflicht-Sektion in jedem `TaskResult`** — immer vorhanden, Inhalt `keine` erlaubt. Autonome MED-Entscheide sind **nur** in den gelisteten Subdomains `SD-1`/`SD-2`/`SD-3` erlaubt (harte Obergrenze, nicht auslegbar — Liste wörtlich: `agent-system/decision-classification-policy.md` §MED-Autonomie-Regime B1). Je autonomem MED-Entscheid ein Eintrag:
+
+- Entscheidung: <was wurde entschieden>
+- Begründung: <1 Zeile — warum der Entscheid eindeutig der Subdomain zugehört>
+- Subdomain-Tag: `SD-1` / `SD-2` / `SD-3`
+- Rückbau-Hinweis: <wie der Entscheid zurückgedreht wird>
+
+Der Orchestrator prüft den Subdomain-Abgleich mechanisch, überträgt je Eintrag eine Zeile `MED-auto (SD-n)` ins Kontroll-Log `agent-system/decision-log.md` und meldet die Entscheide aktiv im nächsten Briefing-Block „Autonome MED-Entscheide (Kurz-Review)" — der Mensch kann rückwirkend vetoes (Korrektur-Eintrag `revoked`). Regime: `agent-system/decision-classification-policy.md` §MED-Autonomie-Regime (GCR-2026-11-16-043).
+
 ## Mensch-Action-Items (optional)
 
-SSOT-Sektion für Action-Items, die der **Mensch selbst ausführen** soll (GCR-2026-10-27-008). Jedes Item muss ohne Rückfrage und ohne Quell-Lektüre ausführbar sein — Pflicht-Format je Item:
+SSOT-Sektion für Action-Items, die der **Mensch selbst ausführen** soll (GCR-2026-10-27-029). Jedes Item muss ohne Rückfrage und ohne Quell-Lektüre ausführbar sein — Pflicht-Format je Item:
 
 1. **Was:** konkrete Handlung in einem Satz.
-2. **Wie:** copy-paste-fähige Kommandos mit vollständigen Pfaden und Ziel-Host/Shell (z.B. `ssh <host> "rm ~/<projekt>/.escrow-transit-<taskid>.xml"`), keine Platzhalter ohne konkreten Vorschlag.
+2. **Wie:** copy-paste-fähige Kommandos mit vollständigen Pfaden und Ziel-Host/Shell (z.B. ein konkreter, vollständig ausgeschriebener Cleanup- oder Deploy-Befehl inklusive Ziel-Host), keine Platzhalter ohne konkreten Vorschlag.
 3. **Warum (1 Satz):** Grund/Risiko bei Nicht-Ausführung (z.B. „secret-trägend", „Müll").
 4. **Erwartetes Ergebnis:** wie der Mensch Erfolg erkennt (z.B. „kein Output = Erfolg", „Datei weg").
 5. **Quittierung:** was der Mensch zurückmeldet bzw. was der Agent danach nachpflegt (z.B. Registry-Vermerk).
@@ -60,7 +97,7 @@ Scope: nur Mensch-**Ausführungs**-Items (Taten auf Hosts/Dateien). Agent-intern
 
 ## Related Files
 
--
+- 
 
 ## Affected Files
 
@@ -85,16 +122,31 @@ List sources, references, logs, files, or observations.
 
 ## Assumptions
 
--
+- 
 
 ## Open Questions
 
--
+- 
 
 ## Risks
 
--
+- 
 
 ## Recommended Next Step
 
 State the next concrete step.
+
+## DelegationRequest-Pflichtfelder (nur Message-Type `DelegationRequest`)
+
+Zusätzlich zu den Standard-Metadaten gelten für `DelegationRequest` (Fachagent → Orchestrator; Regelwerk: `agent-system/delegation-request-policy.md`, GCR-2026-11-16-044) diese Pflichtfelder:
+
+- `Parent-Task-ID` — laufendes Assignment, aus dem delegiert wird (Request ohne Parent-Kontext = Ablehnung)
+- `Teil-Arbeitspaket` — Ziel + Scope + Akzeptanzkriterien/DoD (ein Paket je Request)
+- `Affected Files (Paket)` — ⊆ Parent-Affected-Files, disjunkt zu den übrigen Parent-Paketen
+- `Parallelisierbarkeit` — `parallel` (Default) oder `sequentiell-nach: <Request-/Kind-Task-ID>` mit benannter Abhängigkeit
+- `Gewünschtes Profil/Rolle` — `kiaf-<profil>` / Rollen-Name für Multi-Chat / `Orc-Wahl`
+- `Begründung / Kontext-Druck` — warum Delegation statt Direktbearbeitung
+- `Benötigte Freigaben` — `Live-Ops (Klasse …)` / `Git` / `keine` (Deckelung §B5 der Policy)
+- `Ergebnis-Rückfluss-Ziel` — `orc` (Default) oder `parent` (nur Chat-Parent, begründungspflichtig)
+- `Context-Excerpt` — Auszugs-Format §B4 der Policy
+- `Modus-Wunsch` — `fg` / `bg` (Orc entscheidet)

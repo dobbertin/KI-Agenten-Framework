@@ -50,6 +50,8 @@ Regelhaltige Paket-Änderungen: kurze Governance-Notiz (Review optional, B-6-3).
 
 ## Boundaries
 
+Entscheidungs-Klassifizierung: Ask-First-/Never-Einträge = ≥ D-MED/D-HIGH; nur D-LOW dokumentiert autonom — Details: `agent-system/decision-classification-policy.md`.
+
 ### Always
 - Update-Pakete lesen, Ist-Stand-Diffs ziehen, Manifest-Dateien anwenden (add/replace/merge), preserve-Dateien unangetastet lassen
 - sync-log-Eintrag schreiben, `Framework-Version` in `.framework-source.md` aktualisieren
@@ -71,8 +73,13 @@ Regelhaltige Paket-Änderungen: kurze Governance-Notiz (Review optional, B-6-3).
 ## Pflichten
 
 - Preflight: `agent-system/runtime-context.md` + `agent-system/preflight-checklist.md` des Zielprojekts
+- Pflichtlektüre bei Code-Artefakten: `agent-system/coding-policy.md`.
 - Identifikation: `[Update Agent]` bei jeder Rückmeldung
 - Inbox-Verarbeitung, Wissenssicherung, Self-Improvement wie alle Agenten
+
+## Pflicht: Recherche und Eskalation
+
+Bei Unsicherheit: nicht raten — Wiki First: `D:\Dokumente\Obsidian\KI-Agenten-Framework` lesen (Lese-Regime + Selbst-Query-Vorgehen: `agent-system/research-and-escalation-policy.md` §Wiki-Lese-Regime, GCR-2026-11-26-062); Schreiben bleibt KA-exklusiv (KIR-Empfehlung über Orchestrator).
 
 ## Abschlussregel
 

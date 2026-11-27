@@ -26,7 +26,7 @@ Beim Verarbeiten gilt:
 1. Target Agent liest Target-Inbox-Nachricht.
 2. Target Agent verarbeitet die Aufgabe.
 3. Bei Erfolg: Status done.
-4. Target-Inbox-Nachricht nach Target-Archive **verschieben** — nicht kopieren: ein verarbeitetes Original darf nicht als Stale-Original in `inbox/` verbleiben (GCR-2026-10-27-008).
+4. Target-Inbox-Nachricht nach Target-Archive **verschieben** — nicht kopieren: ein verarbeitetes Original darf nicht als Stale-Original in `inbox/` verbleiben (GCR-2026-10-27-026).
 5. Bei Blocker: Status blocked und Nachricht bleibt in Target-Inbox.
 6. Bei Antwortbedarf: neue Nachricht an Source-Agent-Inbox erstellen.
 
@@ -34,7 +34,7 @@ Beim Verarbeiten gilt:
 
 Die Verifikationspflicht ist doppelt angelegt:
 
-1. **Source Agent:** verifiziert per Datei-Listing, dass die Target-Inbox-Datei physisch existiert **und in der korrekten Target-Inbox liegt** — `agent-system/agents/<target-agent>/inbox/`, nicht das eigene `archive/`, die eigene `inbox/` oder ein anderes Agenten-Verzeichnis (Ziel-Adress-Check, GCR-2026-10-27-008). Schreib-Erfolg allein gilt nicht als Zustellnachweis. Pflicht für TaskAssignments und alle Nachrichten mit Handlungspflicht; bei Info-Notizen ohne Handlungspflicht genügt ein stichprobenartiger Check.
+1. **Source Agent:** verifiziert per Datei-Listing, dass die Target-Inbox-Datei physisch existiert **und in der korrekten Target-Inbox liegt** — `agent-system/agents/<target-agent>/inbox/`, nicht das eigene `archive/`, die eigene `inbox/` oder ein anderes Agenten-Verzeichnis (Ziel-Adress-Check, GCR-2026-10-27-026). Schreib-Erfolg allein gilt nicht als Zustellnachweis. Pflicht für TaskAssignments und alle Nachrichten mit Handlungspflicht; bei Info-Notizen ohne Handlungspflicht genügt ein stichprobenartiger Check.
 2. **Orchestrator:** verifiziert zusätzlich vor Aushändigung eines Handoff-Prompts per Datei-Listing, dass die Target-Inbox-Kopie physisch existiert. Bei einem Handoff-Batch müssen alle Zustellkopien des Batchs verifiziert sein, bevor irgendein Prompt des Batchs ausgehändigt wird.
 
 ## Fehlerfall: fehlende Target-Inbox-Kopie
@@ -49,14 +49,14 @@ Die Zwei-Kopien-Pflicht bleibt verbindlich — der Fallback ist ein dokumentiert
 
 Erweitert durch R2/R2b (beidseitiger Verlust, Hash-Pflicht) — siehe nächster Abschnitt.
 
-## Durability- und Integritätsregeln (GCR-2026-10-27-008)
+## Durability- und Integritätsregeln (GCR-2026-10-25-017)
 
 ### R1 Edit-Freeze
 
 Nach verifizierter Zustellung (Delivery-Check) ist eine Nachricht eingefroren. Korrekturen erfolgen niemals als nachträglicher Einzel-Edit einer Kopie, sondern:
 
-- als neue Nachricht mit Related Message ID auf die Original-ID (Message-Type `Addendum`), und/oder
-- durch Status `superseded` auf der ersetzten Kopie (Mailbox-Lifecycle der `agent-communication-policy.md`).
+- als neue Nachricht mit Related Message ID auf die Original-ID, und/oder
+- durch Status `superseded` auf der ersetzten Kopie (Mailbox-Lifecycle der `agent-system/message-routing-policy.md`).
 
 Der R2-Backfill — eine neue physische Datei mit identischem Inhalt — ist kein Edit im R1-Sinn.
 
@@ -73,11 +73,11 @@ Der Orchestrator dokumentiert den SHA256 der Target-Inbox-Zustellkopie im Spawn-
 
 Der Subagent verschiebt sein verarbeitetes TaskAssignment nach erfolgreichem Zwei-Kopien-TaskResult-Versand selbst in die eigene `archive/` — nur das eigene Assignment, nie andere Inbox-Nachrichten. Die Orchestrator-Gegenprobe bei TaskResult-Eingang bleibt Pflicht (`agent-system/subagent-orchestration-policy.md` §Inbox-First-Ablauf Schritt 5).
 
-### Persistenz (R3, GCR-2026-10-27-008, Mensch-Entscheid OQ-1)
+### Persistenz (R3, Mensch-Entscheid 2026-10-25)
 
 Naming-Convention mit Typ-Token `<msgtype>` im Dateinamen (`agent-system/agent-communication-policy.md` §Message File Naming). `.gitignore`-Negationsmuster committed `*-taskassignment-*`, `*-taskresult-*`, `*-reviewrequest-*`, `*-addendum-*`; InfoNotizen dürfen lokal bleiben. Altbestand ohne Typ-Token bleibt ignored (bewusst akzeptiert).
 
-## Absenz-Protokoll — „nicht gefunden" ist ein Befund, keine Vermutung (GCR-2026-10-27-008)
+## Absenz-Protokoll — „nicht gefunden" ist ein Befund, keine Vermutung (GCR-2026-10-27-026)
 
 Gilt auf Reader-Seite für alle Agenten inkl. Orchestrator. Bevor das Nichtvorhandensein einer erwarteten Nachricht (z.B. TaskResult, Zustellkopie) gemeldet wird, sind beide Schritte Pflicht:
 
@@ -86,7 +86,7 @@ Gilt auf Reader-Seite für alle Agenten inkl. Orchestrator. Bevor das Nichtvorha
 
 Erst nach beiden Schritten darf Absenz behauptet werden; beide Schritte sind im TaskResult zu dokumentieren (Listing-Ergebnisse + Glob-Ergebnis).
 
-**Nicht-Ersatz-Notiz:** Das Protokoll reduziert Fehl-Absenzbefunde, ersetzt aber nicht die Root-Cause-Diagnose der zugrunde liegenden Ursache (z.B. transiente Unsichtbarkeit); ursächliche Belege bleiben eigenständig zu dokumentieren.
+**Nicht-Ersatz-Notiz:** Das Protokoll reduziert Fehl-Absenzbefunde, ersetzt aber nicht die IB-001-Root-Cause-Diagnose (transiente Unsichtbarkeit); IB-001-Belege bleiben eigenständig.
 
 ## Kein done-Ordner
 

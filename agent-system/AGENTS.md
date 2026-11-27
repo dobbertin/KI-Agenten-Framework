@@ -46,10 +46,18 @@ Relevante Dateien:
 - knowledge-preservation-policy.md
 - knowledge-routing.md
 - agent-communication-policy.md
+- message-catalog.md
+- message-routing-policy.md
+- decision-classification-policy.md
+- delegation-request-policy.md
+- coding-policy.md
+- skill-policy.md
+- skill-index.md
 - research-and-escalation-policy.md
 - self-improvement-policy.md
 - agent-registry.md
 - message-template.md
+- server-operations-policy-template.md
 
 ## Agenten-Mailboxen
 

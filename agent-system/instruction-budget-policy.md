@@ -21,6 +21,13 @@ Research über 2.500+ Repositories zeigt: AGENTS.md-Dateien über 150 Zeilen lie
 | Windsurf Workflows | < 12.000 Zeichen | 15.000 Zeichen |
 | Skills `SKILL.md` | ≤ 120 Zeilen | 150 Zeilen |
 | Policies | so kurz wie möglich, vollständig | 200 Zeilen |
+| Registry/Index-Dateien (z.B. `agent-registry.md`) | so kurz wie möglich, vollständig | 200 Zeilen |
+
+Messkonvention für alle Limit-Angaben: nicht-leere Zeilen (`Measure-Object -Line`).
+
+Skill-Ressourcen-Dateien (Supporting-Files im Skill-Ordner, lazy geladen): einzeln ≤ 200 nicht-leere Zeilen als Orientierungswert — weich, keine harte Grenze wie `SKILL.md`; bei Überschreitung Auslagerungs-/Split-Disposition dokumentieren (GCR-2026-11-23-051).
+
+Klärung: Invoke-Kontext zählt nicht ins Datei-Budget — lazy-geladener Skill-Kontext (`SKILL.md` + aufgerufene Ressourcen) ist Lademechanik, kein Datei-Limit-Gegenstand; §Limits misst ausschließlich Dateigrößen.
 
 ## Qualitätsregeln für AGENTS.md
 
@@ -56,7 +63,7 @@ Nur „Wie-genau"-Inhalte (Detail, Prozedur, Tabelle, Beispiel) dürfen hinter e
 
 ### Pointer-Standard
 
-Format `Details: <pfad>` bleibt der Default für Hintergrund- und Vertiefungs-Referenzen. Der Marker `Pflichtlektüre:` kennzeichnet Referenzen, ohne deren Lektüre die Inline-Regel nicht ausführbar ist — Kriterium: Ablauf-/Verfahrens-Referenzen, nicht optionale Hintergrund-Lektüre. Marker sparsam einsetzen.
+Format `Details: <pfad>` bleibt der Default für Hintergrund- und Vertiefungs-Referenzen. Der Marker `Pflichtlektüre:` kennzeichnet Referenzen, ohne deren Lektüre die Inline-Regel nicht ausführbar ist — Kriterium: Ablauf-/Verfahrens-Referenzen (z.B. Inbox-First-Ablauf, Delivery-Check), nicht optionale Hintergrund-Lektüre. Marker sparsam einsetzen.
 
 Wenn eine Datei zu lang wird, prüfe in dieser Reihenfolge:
 
@@ -74,9 +81,9 @@ Auslagerungsziele:
 - Erklärungen und Hintergründe → Dokumentation
 - Begründungen, Learnings → Obsidian LLM-Wiki
 
-## Governance-Prüfung bei Überschreitung
+**GCR-Bezug:** je als betroffen deklarierter GCR-Ziel-Datei ist ein Budget-Check Pflicht-Prüfpunkt in der Entwurfs-/Review-Strecke — Sektion „Budget-Check" in `agent-system/governance-change-request-template.md`, Review-Punkt in `agent-system/agents/governance/AGENTS.md` §Governance Change Requests (GCR-2026-11-16-046).
 
-**Hinweis Policies:** Das 200-Zeilen-Limit gilt auch für `agent-system/`-Policies selbst. Aktuelle Überschreitungen — `agent-communication-policy.md` (273 Z.) und `self-improvement-policy.md` (230 Z.) — sind als Auslagerungs-Kandidaten in `agent-system/improvement-backlog.md` registriert (kein Sofort-Umbau; Disposition per Turnus-Review/GCR).
+## Governance-Prüfung bei Überschreitung
 
 ### AGENTS.md über 150 Zeilen
 

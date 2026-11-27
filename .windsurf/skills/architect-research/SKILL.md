@@ -44,7 +44,7 @@ Strukturierte Recherche für Architecture Decision Records (ADRs). Standardisier
 Drei Templates unterstützen die Strukturierung:
 
 1. **`options-comparison-template.md`** — standardisierte Vergleichstabelle für ADR-Options
-2. **`security-analysis-template.md`** — Risiko-Identifikation und Prüfung auf Verschärfung zentraler Ausfall-/Sicherheitsrisiken
+2. **`security-analysis-template.md`** — Risiko-Identifikation und T-01-Verschärfungs-Prüfung
 3. **`source-documentation-template.md`** — konsistente Quellen-Referenz-Formatierung
 
 Templates kopieren und pro ADR ausfüllen. Nicht inline in ADR duplizieren — ADR verweist auf ausgefüllte Template-Struktur.
@@ -64,7 +64,7 @@ Ein ADR sollte enthalten:
 - Entscheidung (mit Primär-/Fallback-Empfehlung)
 - Kontext (User-Entscheidungen, Rahmenbedingungen)
 - Recherche (pro Thema: Optionen, Vergleich, Empfehlung)
-- Sicherheitsanalyse (Risiken, Mitigationen, Verschärfung zentraler Risiken)
+- Sicherheitsanalyse (Risiken, Mitigationen, T-01-Verschärfung)
 - Konsequenzen (Positiv/Negativ/Neutral)
 - Alternativen (verworfen mit Begründung)
 - Offene Fragen (OQ-Tabelle)

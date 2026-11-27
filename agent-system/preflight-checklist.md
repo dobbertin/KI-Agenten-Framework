@@ -24,9 +24,9 @@ Before acting, agents must:
 
 ## File Operation Preflight
 
-For product repository changes:
+For project repository changes:
 
-- target path must be inside the product repository
+- target path must be inside the project repository
 - active wiki folders must not be recreated
 - `_archive/` must not be modified unless explicitly requested
 - backups must be created before replacing files
@@ -43,11 +43,12 @@ For all Git commands:
 
 Before Git write actions, verify:
 
-- `rev-parse --show-toplevel`
-- `branch --show-current`
-- `status --short`
+- `rev-parse --show-toplevel` 
+- `branch --show-current` 
+- `status --short` 
 - staged files
 - forbidden file patterns
+- **Secret-Scan**: `git diff --cached` auf `.env*`, Key-Material und Token-Muster — Pflicht vor jedem Commit (auch delegiertem)
 
 Forbidden Git targets:
 
@@ -55,7 +56,11 @@ Forbidden Git targets:
 - Obsidian wiki
 - unrelated sibling projects
 
+Delegations-Regime (GCR-2026-10-27-027): `git commit`/`git push` auf Arbeits-Branches ist unter `agent-system/git-delegation-policy.md` delegierbar (Orchestrator stehend; Chat-Fachagenten per `Git-Freigabe:`-Vermerk im TaskAssignment). `main`, Tags, Force-Push (`--force`/`--force-with-lease`), History-Rewrite und destruktive Ops bleiben freigabe-pflichtig.
+
 ## GitHub Operation Preflight
+
+„GitHub-Schreibaktion" = API-/Plattform-Aktionen (PRs, Reviews, Merges, Issues, Releases, Branch-Protection, Repo-Settings). `git commit`/`git push` auf Arbeits-Branches ist **keine** GitHub-Schreibaktion, sondern eine Git-Operation unter `agent-system/git-delegation-policy.md` (Begriffstrennung, GCR-2026-10-27-027).
 
 Before GitHub write actions, verify:
 
@@ -73,20 +78,24 @@ GitHub write actions require explicit human approval.
 For wiki operations:
 
 - target path must be inside:
-  `D:\Dokumente\Obsidian\KI-Agenten-Framework`
+  `D:\Dokumente\Obsidian\KI-Agenten-Framework` 
 
-- do not modify files inside `raw/`
+- do not modify files inside `raw/` 
 - update `wiki/index.md` when needed
 - update `wiki/log.md` when needed
 - mark assumptions clearly
 - preserve source references
+
+## Live-Ops Preflight
+
+- Live-Ops geplant? → Ops-Klasse + `Live-Ops-Freigabe`-Feld im TaskAssignment prüfen; die projektseitig instanziierte Kommando-Whitelist einhalten — nicht-gelistetes Kommando oder fehlende Instanziierung → Task `blocked`.
 
 ## Stop Conditions
 
 Stop and ask the human if:
 
 - target path is unclear
-- Git top-level is not the product repository
+- Git top-level is not the project repository
 - parent repository is detected as target
 - forbidden folders are active
 - secrets may be involved
@@ -99,7 +108,7 @@ Before non-trivial tasks, agents must identify whether the task belongs to anoth
 
 Use:
 
-`agent-system/agent-registry.md`
+`agent-system/agent-registry.md` 
 
 ## Agent Communication Awareness
 
@@ -117,7 +126,7 @@ After completing preflight and the task, agents must evaluate whether the task r
 
 Use:
 
-`agent-system/self-improvement-policy.md`
+`agent-system/self-improvement-policy.md` 
 
 ## Final Rule
 
