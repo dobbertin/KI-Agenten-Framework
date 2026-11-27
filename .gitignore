@@ -1,6 +1,9 @@
 # Local archives
 _archive/
 
+# Local export/build artifacts (scripts/export-framework.ps1)
+dist/
+
 # Do not commit local Obsidian wiki copies
 project-wiki/
 domain-wiki/
