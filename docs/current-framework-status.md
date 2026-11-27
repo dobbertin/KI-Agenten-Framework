@@ -18,9 +18,9 @@ GitHub:
 
 Letzter Commit:
 
-`e424938 feat(governance): ows sync-back bundle 2 (GCR-009)`
+`d3db8bc docs(governance): gcr-009 push-status aktualisiert`
 
-(Stand: 2026-11-27 — GCR-008 und GCR-009 committed & gepusht; HEAD `b937a02`)
+(Stand: 2026-11-27 — GCR-008 und GCR-009 committed & gepusht; HEAD `d3db8bc`)
 
 ## Architektur
 

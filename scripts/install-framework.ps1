@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Installiert das KI-Agenten-Framework in ein Zielprojekt (Greenfield oder Brownfield).
 
@@ -274,13 +274,14 @@ if ($Subagents) {
   }
   if ($profileMirror) { Robo "$Source\.devin\agents" "$profileMirror" @() }
   $mirrorNote = if ($profileMirror) { " + $($profileMirror.Replace("$Target\",''))" } else { "" }
-  Done ".agents/agents$mirrorNote (8 Profil-Paare$(if($Platform -notin @('devin','both')){' — Format-Verifikation via T-INIT-002'}))"
+  Done ".agents/agents$mirrorNote (17 Profil-Paare$(if($Platform -notin @('devin','both')){' — Format-Verifikation via T-INIT-002'}))"
 }
 
-foreach ($d in @("platform-compatibility.md","onboarding-greenfield.md","onboarding-brownfield.md","framework-sync.md")) {
+foreach ($d in @("platform-compatibility.md","onboarding-greenfield.md","onboarding-brownfield.md","framework-sync.md","projekt-status.md")) {
   CopyFile "$Source\docs\$d" "$Target\docs\$d"
 }
-Done "docs/ (4 Framework-Dateien)"
+CopyFile "$Source\docs\runbooks\dev-chain-checkliste.md" "$Target\docs\runbooks\dev-chain-checkliste.md"
+Done "docs/ (5 Framework-Dateien + Dev-Chain-Template)"
 CopyFile "$Source\.gitattributes" "$Target\.gitattributes"
 CopyFile "$Source\scripts\validate-framework.ps1" "$Target\scripts\validate-framework.ps1"
 CopyFile "$Source\scripts\install-framework.ps1" "$Target\scripts\install-framework.ps1"

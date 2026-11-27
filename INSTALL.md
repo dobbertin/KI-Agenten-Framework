@@ -235,10 +235,15 @@ robocopy "$Quelle\.devin\agents" "$Ziel\.devin\agents" /E
 ```powershell
 New-Item -ItemType Directory -Path "$Ziel\docs" -Force
 @("platform-compatibility.md","onboarding-greenfield.md","onboarding-brownfield.md","framework-sync.md") | ForEach-Object { Copy-Item "$Quelle\docs\$_" "$Ziel\docs\" }
+New-Item -ItemType Directory -Path "$Ziel\docs\runbooks" -Force
+Copy-Item "$Quelle\docs\runbooks\dev-chain-checkliste.md" "$Ziel\docs\runbooks\"
+Copy-Item "$Quelle\docs\projekt-status.md" "$Ziel\docs\"
 ```
 
-> Diese 4 Dateien werden von den kopierten Framework-Dateien referenziert
-> — ohne sie zeigen Verweise ins Leere.
+> Diese 6 Dateien werden von den kopierten Framework-Dateien referenziert
+> — ohne sie zeigen Verweise ins Leere. `projekt-status.md` ist das
+> leere PM-Report-Skeleton; `dev-chain-checkliste.md` ist die generische
+> Rollout-DoD-Vorlage.
 
 ### 1e) Meta-Dateien kopieren
 
@@ -255,7 +260,7 @@ Copy-Item "$Quelle\scripts\validate-framework.ps1" "$Ziel\scripts\"
 - `.framework-source.md` (erstellst du neu in Schritt 4)
 - `framework-updates/` (Update-Pakete leben nur im Quell-Repo)
 - `agent-system/governance-change-requests/*.md` (Quell-Historie)
-- `docs/` außer den 4 Dateien aus 1d
+- `docs/` außer den 6 Dateien aus 1d
 - `99_FrameworkVerbesserungen/` des Quell-Repos (erstellst du neu in Schritt 5)
 - Mailbox-Inhalte (`inbox/outbox/archive/*.md` — bereinigt in 1a)
 - `agent-system/agents/orchestrator/session-status.md`
@@ -542,10 +547,10 @@ git commit -m "chore: KI-Agenten-Framework Onboarding (INSTALL.md)"
 
 ### 🟢🟤 Für beide
 
-- [ ] `agent-system/` existiert im Projekt, inkl. 19 Agenten-Ordnern mit AGENTS.md + Mailboxen (inbox/outbox/archive + .gitkeep)
+- [ ] `agent-system/` existiert im Projekt, inkl. 21 Rollen-AGENTS.md + Mailboxen (inbox/outbox/archive + .gitkeep; 22 Ordner inkl. `explore`-Kompatibilitätsmailbox)
 - [ ] Mailboxen enthalten **keine** .md-Dateien aus dem Quell-Repo
 - [ ] `.devin/` (bzw. `.windsurf/`) enthält `workflows/` + `skills/` + `agents/`
-- [ ] `docs/` enthält die 4 Framework-Docs + `project-map.md`
+- [ ] `docs/` enthält die 6 Framework-Docs + `project-map.md`
 - [ ] Root-`AGENTS.md` existiert mit deinen Projektangaben + Build/Test/Lint
 - [ ] `.framework-source.md` im Root (wird committed, trotz ähnlichem .gitignore-Muster des Quell-Repos!)
 - [ ] `99_FrameworkVerbesserungen/` mit `sync-log.md` + `framework-observations/`

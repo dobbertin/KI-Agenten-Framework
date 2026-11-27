@@ -119,15 +119,18 @@ function Check-MailboxStructure {
 #region Check 3: Workflow references
 
 function Check-WorkflowReferences {
-  $workflowsDir = Join-Path $repoRoot ".windsurf\workflows"
-  $skillsDir    = Join-Path $repoRoot ".windsurf\skills"
+  # Devin-only installs use .devin/workflows; Windsurf/both installs use .windsurf/workflows.
+  $workflowDirs = @((Join-Path $repoRoot ".windsurf\workflows"), (Join-Path $repoRoot ".devin\workflows")) |
+    Where-Object { Test-PathSafe $_ }
+  $skillsDirs = @((Join-Path $repoRoot ".windsurf\skills"), (Join-Path $repoRoot ".devin\skills")) |
+    Where-Object { Test-PathSafe $_ }
 
   # Pattern: `agent-system/something.md` or `docs/something.md`
   # Skip placeholders containing < or * (template patterns / globs, not real paths)
   $refPattern = '`(?:agent-system|docs)/[^`<>*]+`'
 
   # Check workflow files
-  $workflowFiles = Get-ChildItem $workflowsDir -Filter "*.md"
+  $workflowFiles = if ($workflowDirs.Count) { Get-ChildItem $workflowDirs -Filter "*.md" } else { @() }
   foreach ($wf in $workflowFiles) {
     $content = Get-Content $wf.FullName -Raw
     $matches = [regex]::Matches($content, $refPattern)
@@ -143,7 +146,7 @@ function Check-WorkflowReferences {
   }
 
   # Check skill files
-  $skillFiles = Get-ChildItem $skillsDir -Recurse -Filter "SKILL.md"
+  $skillFiles = if ($skillsDirs.Count) { Get-ChildItem $skillsDirs -Recurse -Filter "SKILL.md" } else { @() }
   foreach ($sf in $skillFiles) {
     $content = Get-Content $sf.FullName -Raw
     $matches = [regex]::Matches($content, $refPattern)
@@ -157,7 +160,7 @@ function Check-WorkflowReferences {
   }
 
   # Check skill supporting files (relative refs in SKILL.md)
-  $skillDirs = Get-ChildItem $skillsDir -Directory
+  $skillDirs = if ($skillsDirs.Count) { Get-ChildItem $skillsDirs -Directory } else { @() }
   foreach ($sd in $skillDirs) {
     $skillMd = Join-Path $sd.FullName "SKILL.md"
     if (Test-PathSafe $skillMd) {
@@ -218,7 +221,8 @@ function Check-AgentLineLimits {
 
   # Skill SKILL.md files
   $skillsDir = Join-Path $repoRoot ".windsurf\skills"
-  $skillFiles = Get-ChildItem $skillsDir -Recurse -Filter "SKILL.md"
+  if (-not (Test-PathSafe $skillsDir)) { $skillsDir = Join-Path $repoRoot ".devin\skills" }
+  $skillFiles = if (Test-PathSafe $skillsDir) { Get-ChildItem $skillsDir -Recurse -Filter "SKILL.md" } else { @() }
   $skillTarget = 120
   $skillHard   = 150
   foreach ($sf in $skillFiles) {
@@ -310,6 +314,8 @@ function Check-RequiredSections {
 #region Check 8: Outdated commit hash in current-framework-status.md
 
 function Check-OutdatedCommitHash {
+  # Installed framework copies do not carry the source-only status file.
+  if (Test-PathSafe (Join-Path $repoRoot ".framework-source.md")) { return }
   $statusFile = Join-Path $repoRoot "docs\current-framework-status.md"
   if (-not (Test-PathSafe $statusFile)) {
     Add-Warning "docs/current-framework-status.md not found"
@@ -345,8 +351,9 @@ function Check-OutdatedCommitHash {
 
 function Check-Skills {
   $skillsDir = Join-Path $repoRoot ".windsurf\skills"
+  if (-not (Test-PathSafe $skillsDir)) { $skillsDir = Join-Path $repoRoot ".devin\skills" }
   if (-not (Test-PathSafe $skillsDir)) {
-    Add-Warning ".windsurf/skills/ directory not found"
+    Add-Warning "No skills directory found (.windsurf/skills or .devin/skills)"
     return
   }
 
@@ -379,6 +386,7 @@ function Check-Skills {
 
 function Check-SkillsMirror {
   $src = Join-Path $repoRoot ".windsurf\skills"
+  if (-not (Test-PathSafe $src)) { $src = Join-Path $repoRoot ".devin\skills" }
   $mir = Join-Path $repoRoot ".agents\skills"
 
   # Nur prüfen wenn der Spiegel existiert (dsh/copilot/cline/generic-Targets)
