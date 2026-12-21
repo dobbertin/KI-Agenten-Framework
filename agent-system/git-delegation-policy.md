@@ -34,8 +34,17 @@ Unter den Bedingungen unten:
 ## Scope
 
 - **Gilt für**: Orchestrator stehend (sobald Regime aktiv); Chat-Fachagenten nur via TaskAssignment mit explizitem Delegations-Vermerk `Git-Freigabe: commit+push (Arbeitsbranch <name>)` (Pflichtfeld bei delegiertem Git-Scope, `agent-system/message-template.md` — Analogon `Live-Ops-Freigabe`).
-- **Gilt nicht für**: `run_subagent`-Subagenten — zustandslose Worker; Git-Schreib bleibt zentral beim Orchestrator/Parent (`agent-system/subagent-orchestration-policy.md` §Grenzen der Subagenten). Dieser Ausschluss gilt unabhängig vom Aktivierungsstatus als dauerhafte Restriktion.
+- **Gilt nicht für**: `run_subagent`-Subagenten (Devin) bzw. Subagent-Spawns (ZCode: `Agent`/`SendMessage`) — zustandslose Worker; Git-Schreib bleibt zentral beim Orchestrator/Parent (`agent-system/subagent-orchestration-policy.md` §Grenzen der Subagenten). Dieser Ausschluss gilt unabhängig vom Aktivierungsstatus als dauerhafte Restriktion. **Klärung (GCR-2026-12-01-080, adaptiert):** das `Git-Freigabe:`-Feld delegiert ausschließlich an Multi-Chat-Fachagenten; in einem Subagent-TaskAssignment ist nur die Standardform `Git-Freigabe: none (Orc-Zentralcommit)` gültig — ein delegierender Wert in einem Subagent-Assignment ist ein **Assignment-Fehler → `blocked`** (kein improvisierter Commit); Subagent-Deltas committet zentral nur der Orchestrator.
 - Ohne `Git-Freigabe:`-Vermerk gilt für Fachagenten die bisherige Freigabe-Pflicht unverändert.
+
+## Commit-Blockade-Eskalation (GCR-2026-12-03-085 B3, adaptiert)
+
+Blockiert ein Scanner/Gate (Secret-Scan, Security-Scan, Dependency-Gate) den Commit:
+
+1. Max. **2 Auflösungs-Versuche** (Triage nach `agent-system/coding-policy.md` §Scanner-Gate-Fehlalarm-Regime) — danach Stopp + Eskalation an den Menschen.
+2. **Suppression/Überschreibung** eines Scanner-Befunds = Mensch-Gate, nie Agenten-Entscheid.
+3. „QS offen"-Zwischencommits (ohne die blockierende Datei) sind erlaubt; der Zentralcommit wartet auf die Klärung.
+4. Der Secret-Scan (Bedingung 2) gilt vor **jedem** Commit — auch Zwischencommits und auch bei delegierten Runs nach Session-Neustart (frischer Scan, `agent-system/session-continuity-policy.md` §Neustart-Nachwelle).
 
 ## Bedingungen (Pflicht je delegierter Aktion)
 
@@ -52,3 +61,4 @@ Unter den Bedingungen unten:
 ## Änderungshistorie
 
 - 2026-10-27: Datei angelegt, dormant (IMPL GCR-2026-10-27-008 via T-IMPL-001).
+- 2026-12-21: §Scope-Klärung Subagent-Git-Sperre (GCR-2026-12-01-080, adaptiert) + §Commit-Blockade-Eskalation (GCR-2026-12-03-085 B3, adaptiert) — IMPL GCR-2026-12-21-010.

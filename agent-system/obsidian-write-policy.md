@@ -56,7 +56,7 @@ Andere Agenten dürfen nicht:
 Der Knowledge Agent darf und muss bei autorisierten Wiki-Aufgaben:
 
 - KnowledgeIngestRequests verarbeiten
-- Raw-Source-Snapshots erstellen
+- Raw-Source-Snapshots erstellen (Ablage-Semantik: `knowledge-preservation-policy.md` §Raw-Source-Snapshot — Provenienz-basiert, Bestands-Immutabilität, SHA256-Match-Quote je Batch)
 - Wiki-Synthesen aktualisieren
 - `wiki/index.md` pflegen
 - `wiki/log.md` pflegen

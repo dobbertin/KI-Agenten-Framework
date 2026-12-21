@@ -79,13 +79,14 @@ Wenn eine Erkenntnis mehrere Agenten betrifft oder Root-Relevanz haben könnte, 
 
 Wenn eine KnowledgeIngestRequest aus einer Agenten-Inbox dauerhaftes Wissen erzeugt, muss der Knowledge Agent eine unveränderte Kopie der Quellnachricht schreiben, bevor oder während die Wiki-Synthese aktualisiert wird.
 
-Regel:
+Regel (Provenienz-Semantik, GCR-2026-11-30-078 adaptiert — die Ablage folgt der **Herkunft**, nicht dem Verarbeitungsstatus):
 
-- `raw/inbox/` enthält neue oder noch nicht verarbeitete Quellen.
-- `raw/sources/agent-messages/` enthält verarbeitete unveränderte Agenten-Nachrichten als Wissensquellen.
+- `raw/inbox/` ist der **kanonische Ort für neue byte-exakte Agent-Lauf-Snapshots** — „neu" bedeutet *Neuanlage der Datei* (erste Ablage), nicht Verarbeitungsstatus; verarbeitete Snapshots bleiben dort liegen (Status führt die Wiki-Synthese/der Ingest-Vermerk, nicht der Ordner).
+- `raw/sources/` ist kuratiertes Mensch-/Quell-Material (externe Dokumente, Mensch-Zulieferungen; mit `agent-messages/`-Ablage für kuratierte Agenten-Nachrichten-Fälle).
 - `wiki/` enthält synthetisiertes Wissen.
 - Beide Bereiche müssen konsistent gepflegt werden.
-- Bestehende `raw/`-Dateien dürfen nicht überschrieben werden.
+- **Bestands-Immutabilität mit einer Ausnahme:** bestehende `raw/`-Dateien dürfen nicht überschrieben oder editiert werden; einzige Ausnahme ist die kontrollierte **Neuanlage** einer Snapshot-Datei (korrigierter Snapshot = neue Datei, alte bleibt).
+- **SHA256-Match-Quote je Batch:** jede Ingest-Batch-Dokumentation weist nach, dass die abgelegten Snapshots byte-exakt den Quellnachrichten entsprechen (SHA256-Vergleich, Quote 100 %; Abweichung = Finding vor Synthese-Klärung).
 
 ## Required Handoff Content
 

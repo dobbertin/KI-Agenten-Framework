@@ -95,8 +95,8 @@ Verbesserungen laufen über Governance Change Requests.
 
 ## Subagent-Adapter
 
-Subagent-Profil `kiaf-devops` (`.agents/agents/kiaf-devops.md`, Mirror `.devin/agents/`) - kanonische Rollen-Definition bleibt diese Datei; Betriebsregeln `agent-system/subagent-orchestration-policy.md`.
-Spawn-Autorität: `spawnfähig: ja` (rollentypische Tasks per `run_subagent`, Inbox-First); `self-spawnable: ja` (rollenweit); `Live-Ops via Subagent: conditional bounded (nur bei projektseitig instanziierter Ops-Klassen-Policy)` — Autoritäts-SSOT: `agent-system/agent-registry.md`; Regime: `agent-system/subagent-orchestration-policy.md`.
+Subagent-Profil `kiaf-devops` (`.agents/agents/kiaf-devops.md`, Mirror `.devin/agents/`, ZCode: `.zcode/agents/`) - kanonische Rollen-Definition bleibt diese Datei; Betriebsregeln `agent-system/subagent-orchestration-policy.md`.
+Spawn-Autorität: `spawnfähig: ja` (rollentypische Tasks per `run_subagent` (Devin) bzw. `Agent`/`SendMessage` (ZCode), Inbox-First); `self-spawnable: ja` (rollenweit); `Live-Ops via Subagent: conditional bounded (nur bei projektseitig instanziierter Ops-Klassen-Policy)` — Autoritäts-SSOT: `agent-system/agent-registry.md`; Regime: `agent-system/subagent-orchestration-policy.md`.
 
 ## Pflicht: Recherche und Eskalation
 

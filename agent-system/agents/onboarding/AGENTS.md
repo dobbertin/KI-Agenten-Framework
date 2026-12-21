@@ -30,7 +30,7 @@ Verbindliche Abfrage-Liste (Reihenfolge einhalten, eine nach der anderen):
 3. Quell-Framework-Pfad
 4. Greenfield oder Brownfield
 5. Git-Repository und Remote
-6. Aktive Plattform: Windsurf/Cascade | Devin Desktop | Devin CLI | andere/unklar
+6. Aktive Plattform: Windsurf/Cascade | Devin Desktop | Devin CLI | ZCode | andere/unklar
 7. Gewünschter Arbeitsbereich
 8. Bestehende Root-AGENTS.md
 9. Bestehende Unterordner-AGENTS.md
@@ -39,7 +39,7 @@ Verbindliche Abfrage-Liste (Reihenfolge einhalten, eine nach der anderen):
 12. Test-Command
 13. Lint-Command
 14. Wiki-Pfad, falls Wissenssicherung erforderlich ist
-15. Ob `.windsurf/`, `.devin/` oder beide Verzeichnisse verwendet werden sollen
+15. Ob `.windsurf/`, `.devin/`, `.zcode/` oder Kombinationen verwendet werden sollen
 
 ## Pflicht: Preflight
 
@@ -72,7 +72,7 @@ Bei Onboarding musst du zwei Dinge in der Projekt-Root-AGENTS.md sicherstellen:
 
 Wenn mid-project ein neuer Agent benötigt wird, für den kein Ordner existiert, bereitet der **Orchestrator** eine Kopier-Anweisung für den Menschen vor. Der Mensch legt den Ordner an und kopiert die `AGENTS.md`. Du bist nur beim Start aktiv.
 
-Regeln: Pro Ordner **eine** `AGENTS.md`. Bei mehreren Agenten kombinieren. Root nicht duplizieren. `agent-system/` + Plattform-Verzeichnis (`.devin/` bzw. `.windsurf/`) immer mitkopieren.
+Regeln: Pro Ordner **eine** `AGENTS.md`. Bei mehreren Agenten kombinieren. Root nicht duplizieren. `agent-system/` + Plattform-Verzeichnis (`.devin/`, `.windsurf/` bzw. `.zcode/`) immer mitkopieren.
 
 Zuordnung: Backend-Code → Backend/Architect, Frontend → Frontend, API → Security, Tests → Test, DB → Database, Doku → Documentation. User muss Ordnerstruktur mitteilen.
 

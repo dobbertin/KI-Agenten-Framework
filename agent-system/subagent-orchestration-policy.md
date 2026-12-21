@@ -2,7 +2,7 @@
 
 ## Zweck
 
-Diese Policy definiert den Subagent-First-Modus für die Aktivierung von Agenten über Devin Custom Subagents (`run_subagent`) — mit dem Multi-Chat-Workflow als dokumentiertem, plattformneutralem Fallback.
+Diese Policy definiert den Subagent-First-Modus für die Aktivierung von Agenten über Custom Subagents (`run_subagent` in Devin / `Agent`+`SendMessage` in ZCode — gleichrangige Plattformen, `docs/platform-compatibility.md`) — mit dem Multi-Chat-Workflow als dokumentiertem, plattformneutralem Fallback.
 
 Rechtsgrundlage: GCR-2026-10-25-003 (Accepted adapt, Bedingungen A-1 bis A-6, verifiziert durch PoC T-POC-001, K1–K8), GCR-2026-10-25-004 (Verifikations-Spawn-Ausnahme, B-4-1 bis B-4-3), GCR-2026-10-25-005 (Subagent-First + Mailbox-Parität, B-5-1 bis B-5-6 + Migrationsmodell Teil C). GCR-2026-10-25-001 (befristete Ausnahme) ist durch diese Policy abgelöst. Zeiger-Ergänzung: GCR-2026-10-30-039 (Scope-Hoheit). Live-Ops-Öffnung: GCR-2026-10-30-040 (bounded, Ops-Klasse S für `kiaf-devops`). Saturation-Regime: GCR-2026-10-31-031 (Parallel-Saturation-Modus, Limit bis 10). Session-Grenzen-Regime: GCR-2026-11-05-042 (B1 Spawn-Freeze, B4-Schwelle ~70 %). DelegationRequest-/Parent-Attribution-Regime: GCR-2026-11-16-044 (`agent-system/delegation-request-policy.md`, inkl. OQ-9-Gleichbehandlung Self-Spawn). Operativ-Default: GCR-2026-11-23-053 (Parallelität-by-default + Freeze-Override-Anbiete-Pflicht).
 
@@ -10,16 +10,16 @@ Rechtsgrundlage: GCR-2026-10-25-003 (Accepted adapt, Bedingungen A-1 bis A-6, ve
 
 Der Orchestrator aktiviert Agenten auf zwei Wegen:
 
-1. **Subagent-Spawn** (Default in Devin): Passt ein registriertes `kiaf-`-Profil auf den Task, aktiviert der Orchestrator per `run_subagent` — ohne zusätzliches Chat-Fenster.
+1. **Subagent-Spawn** (Default bei Profil-Match): Passt ein registriertes `kiaf-`-Profil auf den Task, aktiviert der Orchestrator per `run_subagent` (Devin) bzw. `Agent`/`SendMessage` (ZCode) — ohne zusätzliches Chat-Fenster.
 2. **Multi-Chat-Handoff** (Fallback, plattformneutral): Handoff-Prompt → User öffnet neues Chat-Fenster.
 
 **Fallback-Katalog** — Multi-Chat greift, wenn:
 
 - kein registriertes `kiaf-`-Profil für die Rolle existiert
-- die Plattform nicht Devin ist (Windsurf/Cascade)
-- der Task Mensch-Dialog erfordert (Subagenten haben kein `ask_user_question`)
+- die Plattform kein Subagent-Spawnen unterstützt (z. B. Windsurf/Cascade)
+- der Task Mensch-Dialog erfordert (Subagenten haben kein `ask_user_question` — in ZCode per `disallowedTools` gesperrt)
 - der Mensch explizit Multi-Chat wählt
-- der Task Tools/Rechte außerhalb des Profils benötigt (`allowed-tools`-Lücke)
+- der Task Tools/Rechte außerhalb des Profils benötigt (`allowed-tools`-/`tools`-Lücke)
 
 ## Inbox-First-Ablauf (Mailbox-Parität)
 
@@ -41,12 +41,14 @@ Ergebnisverarbeitung ist inbox-getrieben, nicht sessions-gebunden — der auswer
 - Der Handoff-Prompt wird **frühestens bei 0 laufenden Subagent-Spawns** ausgehändigt (B1/B4, `session-continuity-policy.md` §Kontext-Budget-Regel — Richtwert ~70 %); bis dahin Übergabe-Vermerk im Spawn-Log — keine zusätzliche Mensch-Freigabe. Bei mehreren wartenden Completions: 1 gemeinsamer Handoff-Prompt.
 - Verifikations-Spawns erzeugen kein TaskResult — Entkopplung entfällt dort.
 
-## Profil-Ablage: Kanonik und Mirror
+## Profil-Ablage: Kanonik und 3-Wege-Mirror (GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-02-082)
 
 - **Kanonisch**: `.agents/agents/<name>.md` (plattformneutraler Ablageort).
-- **Gespiegelte Kopie**: `.devin/agents/<name>.md` (Devin-Discovery).
-- **Identitäts-Pflicht**: beide Dateien müssen jederzeit inhaltsgleich sein.
-- **Drift-Check**: bei jeder Profil-Änderung verifiziert der bearbeitende Agent die Identität beider Kopien (diff). Der Orchestrator prüft die Identität zusätzlich bei Profil-Registrierungen und -Änderungen im GCR-Prozess.
+- **Devin-Mirror**: `.devin/agents/<name>.md` (Devin-Discovery) — **byte-identisch** zur kanonischen Kopie.
+- **ZCode-Variante**: `.zcode/agents/<name>.md` — **fachlich synchron, nicht byte-identisch**: ZCode-spezifisches Frontmatter (`name`, `description`, `model` + `thoughtLevel` Einheits-Pin gemäß `agent-system/model-whitelist.md` §ZCode-Harness, `tools`/`disallowedTools`, `injectAgentsMd: true`) + Tool-Mapping-Kopfzeile im Body (`agent-system/subagent-orchestration-policy.md` §Tool-Mapping ZCode); Satz-Gleichheit ist Pflicht (alle 17 Profile in allen drei Ablagen).
+- **Drift-Check**: bei jeder Profil-Änderung verifiziert der bearbeitende Agent `scripts/agent-system/sync-profiles.sh --check` (bzw. diff/cmp: `.agents`↔`.devin` byte-identisch, `.zcode` Satz + Einheits-Pin). Der Orchestrator prüft zusätzlich bei Profil-Registrierungen und -Änderungen im GCR-Prozess. **Dokumentierte Harness-Abweichungen** (z. B. Harness-exklusive Tool-Freigaben mit GCR-Vermerk) sind whitelisted — Abweichung ohne GCR-Vermerk = Befund.
+- **Tool-Mapping ZCode** (Norm-Mapping für Profil-Übersetzung): `read`/`write`/`edit` → `Read`/`Write`/`Edit`, `exec` → `Bash`, `grep`/`glob` → `Grep`/`Glob`, `web_search`/`webfetch` → `WebSearch`/`WebFetch`, `run_subagent` → `Agent` (nur `self-spawnable`-Profile), `ask_user_question` → `AskUserQuestion` (immer gesperrt via `disallowedTools`).
+- **Hot-Reload (ZCode):** Profil-/Skill-/Command-Änderungen sind in ZCode ohne Session-Neustart wirksam; Devin-Profile werden bei Session-Start gecacht (neue/geänderte Profile brauchen dort eine neue Session). Der Acceptance-Kurs gilt je Harness.
 
 ## Profil-Governance
 
@@ -54,7 +56,7 @@ Ergebnisverarbeitung ist inbox-getrieben, nicht sessions-gebunden — der auswer
 - Jedes Profil erhält: Registry-Eintrag in `agent-system/agent-registry.md`, Mailbox `agent-system/agents/<name>/` (inbox/outbox/archive) und eine agent-eigene `AGENTS.md` (Framework-Einordnung).
 - Pflicht-Prüfpunkt bei Profil-Anlage/-Änderung: Profil und Rollen-AGENTS.md tragen die Spawn-Autoritäts-Token (`spawnfähig`, `self-spawnable`, ggf. `Live-Ops`) konsistent zur Registry-SSOT.
 - Namenskonvention: `kiaf-`-Präfix.
-- Profil-Aufnahme erfolgt bei Session-Start — neue/geänderte Profile brauchen eine neue Devin-Session; in-session Spawns nutzen den Session-Start-Snapshot.
+- Profil-Aufnahme: Devin bei Session-Start (neue/geänderte Profile brauchen eine neue Devin-Session; in-session Spawns nutzen den Session-Start-Snapshot); ZCode per Hot-Reload sofort.
 - exec-Grenzzeile (harmonisierte Standardzeile gemäß §Grenzen der Subagenten — exec-Verwendungs-Whitelist) ist Pflicht-Prüfpunkt bei Profil-Edits und Onboarding (GCR-2026-10-27-028).
 - **Acceptance-Kriterium Profil-Sichtbarkeit (R5, GCR-2026-10-25-017):** Ein Subagent-Profil gilt erst als aktiv, wenn es in der Runtime-Profil-Liste erscheint (Session-Start-Effekt beachten). Persistente Sichtbarkeits-Diskrepanzen werden als Befund gemeldet — Referenzfall `kiaf-explore` (T-GOV-017 M-7).
 - **Muster-Klausel Verifikations-Ausnahme** (B-4-3 — jedes neue `kiaf-`-Profil enthält sie bei Erstellung; der Profil-GCR prüft sie mit): „Kennzeichnet der Auftrag — Spawn-Prompt bzw. die referenzierte Inbox-TaskAssignment — den Task ausdrücklich als *Verifikations-Spawn*, entfällt die TaskResult-Pflicht; kurze Chat-Rückmeldung an den Parent genügt."
@@ -78,7 +80,9 @@ Bestehende Chat-Agenten werden nicht ersetzt, sondern migriert:
 - **Parallel-Limit**: **reguläre Orc-Aktivierungen** (Subagent-Spawn via Orc-Routing + Multi-Chat) zählen zum allgemeinen Parallel-Agenten-Limit (bis 10, Mensch-Entscheid 2026-10-31, GCR-2026-10-31-031 — ersetzt „Default 3, projekt-anpassbar"). Kein separates Subagent-Deckel; Auslastungs-Regeln: §Parallel-Saturation-Modus. **Differenzierung (GCR-2026-11-16-044, inkl. OQ-9):** delegierte Kinder — DelegationRequest-Kinder (`agent-system/delegation-request-policy.md` §B2.2) und Self-Spawn-Kinder (§Delegierte Spawns Regel 6) — sind **parent-attribuiert** und zählen nicht auf das Limit; Mengen-Bremsen = die jeweiligen Quota-Regime + Saturation-Overflow-Befund.
 - **`max-nesting` bleibt ungesetzt** — keine verschachtelten Subagent-Spawns; **Ausnahme: Self-Spawn-Tiefe 1** für freigegebene Implementer-Profile (§Delegierte Spawns / Self-Spawn-Regime, GCR-2026-10-27-034).
 - **Spawn-Prompt minimal**: verweist auf die Inbox-TaskAssignment (siehe Inbox-First-Ablauf) — abgeleitet aus `agent-system/handoff-prompt-template.md`, ohne Chat-Fenster-Anweisungen. Mindest-Redundanz (R6): eine 1-Satz-Task-Summary + Task-ID ist zulässig.
-- **Form-Auswahl-Regel** (Drift-Prävention, GCR-2026-10-26-021): Multi-Chat-Handoffs folgen dem `handoff-prompt-template.md` (Voll-/Kurzform); die Minimalform gilt ausschließlich für `run_subagent`-Spawns — keine dritte Form.
+- **Form-Auswahl-Regel** (Drift-Prävention, GCR-2026-10-26-021): Multi-Chat-Handoffs folgen dem `handoff-prompt-template.md` (Voll-/Kurzform); die Minimalform gilt ausschließlich für Subagent-Spawns — keine dritte Form.
+- **Kanal-Vorprüfung bei Live-Ops-Bezug** (GCR-2026-12-02-083 B1, adaptiert): vor jedem Spawn mit Live-Ops-Bezug prüft der Orchestrator Profil-Befugnis (Ops-Klasse), Harness-Kompatibilität des Kanals und Foreground-Pflicht (nächster Punkt) — Details `agent-system/preflight-checklist.md` §Live-Ops Preflight.
+- **QS-Kurzformat-Spawn-Only-Ausnahme** (GCR-2026-12-15-094, adaptiert): Kurzformat-QS-Glieder (Stichproben-/Delta-/Verifikations-Checks) dürfen **ohne eigenes Inbox-TaskAssignment** als Spawn laufen, wenn (a) die Kette live im selben Batch läuft, (b) der Spawn-Prompt Task-ID, Scope und erwarteten Verdict trägt sowie das Freigabe-Äquivalent nennt, (c) die TaskResult-Pflicht unverändert bleibt, (d) der Spawn-Log-Eintrag `Spawn-Only (GCR-094-Adaption)` trägt. Vollformat bleibt für Konflikt-/Freigabe-relevante QS-Glieder Pflicht; Missbrauch (echte Arbeit ohne Assignment deklarieren) = Befund.
 - **Verifikations-Spawns** (reine Laufzeit-Verifikation ohne Arbeitsergebnis): erhalten eine Inbox-TaskAssignment mit explizitem Verifikations-Flag und brauchen kein Mailbox-TaskResult — kurze Chat-Rückmeldung genügt. Kennzeichnung im Spawn-Log.
 - **Orchestrator-Session-Handoff entfällt beim Spawn** — die Parent-Session läuft weiter; er kann jedoch bei **TaskResult-Completion** greifen (session-entkoppelte Verarbeitung, §TaskResult-Verarbeitung). Bei Multi-Chat-Handoffs gilt der Session-Handoff unverändert.
 - **Foreground-Pflicht bei Live-Ops** (GCR-2026-10-30-040): Spawns, deren TaskAssignment eine `Live-Ops-Freigabe` trägt, werden ausschließlich im Vordergrund (`fg`) ausgeführt — kein bg-Spawn mit Live-Ops (bg-auto-deny: Hintergrund-Kommandos können ohne sichtbaren Fehler abgebrochen werden; das Verhalten ist beim Piloten im Spawn-Log zu beobachten/zu vermerken).
@@ -116,7 +120,7 @@ Verankert per GCR-2026-10-31-031 (Mensch-Entscheid 2026-10-31: „alle 10 Parall
 8. **Unverändert:** Live-Ops-Bann — Kinder erben nie Live-Ops (auch nicht die bounded Klasse-S-Erlaubnis des `kiaf-devops`-Parents, B-8 GCR-2026-10-30-040); devops-Kinder = **Vorbereitung only** (Skripte, Config, Analyse, Runbooks als Repo-Artefakte), die Live-Ausführung bleibt ausschließlich dem Parent vorbehalten (auch wenn der Parent eine `Live-Ops-Freigabe` trägt). Git-Regime — Kinder erben nie Git-Delegation (auch nicht von Multi-Chat-Parents mit `Git-Freigabe:`-Vermerk). Kein Secret-/GitHub-/Wiki-Zugriff über das Profil-Regime hinaus; Schutz-Glieder der Workflow-Chains bleiben Orchestrator-geroutet.
 9. **Kind-Retry:** max 1, Parent-Entscheid, im Spawn-Log dokumentiert; wiederholtes Kind-Versagen → Parent meldet `blocked` an den Orchestrator statt Endlos-Delegation.
 10. **Geltung beider Handoff-Formen:** Subagent-Spawn UND Multi-Chat — ein Chat-Parent derselben Rolle darf identisch spawnen und dokumentiert Kind-Spawns ebenfalls im TaskResult-Spawn-Log.
-11. **Profil-Kontrakt-Dualität:** `DelegationAssignment` trägt Flag `delegated-child: true`; das Profil enthält den konditionalen Self-Spawn-Absatz + Mailbox-Abschluss-Kind-Klausel; beide Mirrors `.agents/` + `.devin/` bleiben synchron (Drift-Check-Pflicht, §Profil-Ablage).
+11. **Profil-Kontrakt-Dualität:** `DelegationAssignment` trägt Flag `delegated-child: true`; das Profil enthält den konditionalen Self-Spawn-Absatz + Mailbox-Abschluss-Kind-Klausel; alle drei Profil-Ablagen `.agents/` + `.devin/` + `.zcode/` bleiben synchron (3-Wege-Drift-Check-Pflicht, §Profil-Ablage).
 12. **Pilot:** erster produktiver Einsatz bewusst klein; Abbruch-/Review-Trigger — Scope-Verletzung eines Kindes, bg-auto-deny-Beobachtung, fehlende Rückgabe, Kollision → Pflicht-Recheck vor Regel-Bestätigung. Erweiterung weiterer Implementer-Profile nur per Mini-GCR nach Pilot-Auswertung (E-5, vorgemerkt in `agent-system/improvement-backlog.md`). **Vermerk (GCR-2026-10-29-036):** die E-5-Vorbedingung wurde für `kiaf-frontend` per Mensch-Entscheid 2026-10-29 aufgehoben — dessen erster produktiver Self-Spawn gilt selbst als Pilot-Einsatz (session-status-Vermerk beim ersten Auftreten).
 
 ## Mailbox-Pflicht (Zwei-Kopien-Modell)

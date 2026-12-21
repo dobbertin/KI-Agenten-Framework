@@ -16,11 +16,7 @@ GitHub:
 
 ## Aktueller Git-Stand
 
-Letzter Commit:
-
-`7d6d114 fix(install): gcr-009-install-nachzug und devin-only-validator`
-
-(Stand: 2026-11-27 — GCR-008 und GCR-009 committed & gepusht; HEAD: dynamisch via `git rev-parse --short HEAD`)
+Letzter Commit: HEAD: dynamisch via `git rev-parse --short HEAD` (Stand 2026-12-21: GCR-010 Sync-back Bundle 3 umgesetzt im Working Tree; davor `bfca895`)
 
 ## Architektur
 
@@ -35,15 +31,15 @@ Das Framework trennt:
 
 Das Produkt-Repository enthält:
 
-- Root `AGENTS.md` (global, immer aktiv)
-- `agent-system/` (37 Steuerdateien: Policies, Templates, Checklisten, Registry — plus `agent-system/AGENTS.md`)
-- Agentenspezifische `AGENTS.md` (Bibliothek unter `agent-system/agents/<name>/` — 22 Mailbox-/Rollenordner)
+- Root `AGENTS.md` (global, immer aktiv, inkl. Rollen-Weiche Subagent/Hauptchat)
+- `agent-system/` (39 Steuerdateien: Policies, Templates, Checklisten, Registry, `decision-calibration.md`, Monats-Decision-Log — plus `agent-system/AGENTS.md`)
+- Agentenspezifische `AGENTS.md` (Bibliothek unter `agent-system/agents/<name>/` — 23 Mailbox-/Rollenordner inkl. `marketing`)
 - `handoff-prompt-template.md` (Orchestrator→Agent Handoff)
-- Workflows (25 unter `.windsurf/workflows/`)
-- Skills (6 unter `.windsurf/skills/`)
-- Subagent-Profile (17 Paare: `.agents/agents/` kanonisch + `.devin/agents/` Mirror)
+- Workflows (25 unter `.windsurf/workflows/`, ZCode-Spiegel unter `.zcode/commands/`)
+- Skills (7 unter `.agents/skills/` inkl. `qs-delta-review`; Spiegel `.windsurf/skills/` + `.zcode/skills/`)
+- Subagent-Profile (18 Profile: `.agents/agents/` kanonisch + `.devin/agents/` byte-Mirror + `.zcode/agents/` ZCode-Varianten mit Einheits-Pin)
 - `framework-updates/` (versionierte Update-Pakete)
-- `scripts/` (u.a. `validate-framework.ps1`)
+- `scripts/` (`validate-framework.ps1` + Skript-Baukasten `scripts/agent-system/` — Message-ID, Decision-Log-Append, Status-Rotation, Lint, Profil-Sync)
 - Dokumentation (`docs/`)
 
 ## Obsidian LLM-Wiki
@@ -86,9 +82,10 @@ Alle Agenten mit AGENTS.md definiert:
 - Update Agent
 - Persona Agent
 - PM Agent
-- kiaf-explore Subagent (Devin-Profil)
+- Marketing Agent (GCR-2026-12-21-010, adaptiert aus OWS GCR-092)
+- kiaf-explore Subagent (Profil)
 
-Subagent-Profile (`.agents/agents/` + `.devin/agents/`, Stand GCR-009): kiaf-explore, kiaf-architect, kiaf-backend, kiaf-code-reviewer, kiaf-database, kiaf-devops, kiaf-documentation, kiaf-dsgvo, kiaf-frontend, kiaf-governance, kiaf-knowledge, kiaf-license, kiaf-persona, kiaf-pm, kiaf-reviewer, kiaf-security, kiaf-test
+Subagent-Profile (3-Wege: `.agents/agents/` kanonisch + `.devin/agents/` byte-Mirror + `.zcode/agents/` ZCode-Varianten, Stand GCR-010): kiaf-explore, kiaf-architect, kiaf-backend, kiaf-code-reviewer, kiaf-database, kiaf-devops, kiaf-documentation, kiaf-dsgvo, kiaf-frontend, kiaf-governance, kiaf-knowledge, kiaf-license, kiaf-marketing, kiaf-persona, kiaf-pm, kiaf-reviewer, kiaf-security, kiaf-test — Tool-Härtung: `kiaf-explore` + `kiaf-reviewer` ohne Bash/exec (GCR-2026-12-21-097e, adaptiert)
 
 ## Zentrale Policies
 
@@ -161,17 +158,20 @@ Aktuell vorhanden (plattformneutral, Aufrufsyntax je nach Plattform — siehe `d
 - `github-hygiene`
 - `agent-message-routing`
 - `architect-research`
+- `qs-delta-review` (GCR-2026-12-21-010, adaptiert aus OWS)
+
+Ablage: `.agents/skills/` kanonisch + Spiegel `.windsurf/skills/` und `.zcode/skills/`. Lebenszyklus (inkl. `retired` + Pflege-Trigger): `agent-system/skill-policy.md` §Skill-Lebenszyklus-Pflege und -Ausmusterung.
 
 Aufruf:
 
 - Windsurf/Cascade: `@skill-name`
-- Devin: `/skill-name` oder Skill-Auswahl
+- Devin CLI / ZCode: `/skill-name` oder Skill-Auswahl
 
 ## AGENTS.md Scoping-Modell
 
-Windsurf/Cascade und Devin aktivieren `AGENTS.md` automatisch basierend auf dem Speicherort:
+Windsurf/Cascade, Devin und ZCode aktivieren `AGENTS.md` automatisch basierend auf dem Speicherort (ZCode zusätzlich via `injectAgentsMd: true` in Subagent-Profilen):
 
-- Root `AGENTS.md`: immer aktiv (global + Orchestrator)
+- Root `AGENTS.md`: immer aktiv (global + Orchestrator) — beginnt mit der Rollen-Weiche (Subagent → Profil + Rollen-AGENTS; Hauptchat → Orchestrator-Pflichtlektüre)
 - `<ordner>/AGENTS.md`: automatisch aktiv bei Arbeit in diesem Ordner
 - `agent-system/agents/<name>/AGENTS.md`: Bibliothek (Vorlagen, nicht aktiv im Projekt)
 
@@ -214,7 +214,7 @@ Chat 2 (<ordner>): User fügt Prompt ein → AGENTS.md auto-aktiv → Agent arbe
 Chat 1 (Root): User "Agent fertig" → Orchestrator liest Inbox → QS-Trigger prüfen → nächster Schritt
 ```
 
-Default in Devin (bei Profil-Match): Der Orchestrator schreibt die TaskAssignment in die Ziel-Inbox (Inbox-First) und aktiviert das registrierte `kiaf-`-Profil per `run_subagent` — TaskResults landen ebenfalls in der Orchestrator-Inbox (Zwei-Kopien-Modell). Multi-Chat bleibt der dokumentierte Fallback. Regeln: `agent-system/subagent-orchestration-policy.md`.
+Default bei Profil-Match: Der Orchestrator schreibt die TaskAssignment in die Ziel-Inbox (Inbox-First) und aktiviert das registrierte `kiaf-`-Profil per `run_subagent` (Devin) bzw. `Agent`/`SendMessage` (ZCode, Hot-Reload) — TaskResults landen ebenfalls in der Orchestrator-Inbox (Zwei-Kopien-Modell). Multi-Chat bleibt der dokumentierte Fallback. Regeln: `agent-system/subagent-orchestration-policy.md`.
 
 ## Agent-Identifikation
 
@@ -259,10 +259,10 @@ Agentenkommunikation nutzt:
 - source/outbox
 - target/inbox (via Orchestrator, außer Governance)
 - target/archive
-- Message ID
+- Message ID (Erzeugung via `scripts/agent-system/new-message-id.sh`)
 - Conversation ID
 
-Runtime-Nachrichten werden im Framework-Repository nicht committed.
+Mailbox-Nachrichten und session-status werden **vollständig versioniert** (Audit-Persistenz, GCR-2026-12-21-010 — gitignore-Flip adaptiert aus OWS GCR-097d). Kompensation: Secret-Scan vor jedem Commit (`agent-system/preflight-checklist.md`, `agent-system/git-delegation-policy.md` §Commit-Blockade-Eskalation).
 
 ## Wissenssicherung
 
@@ -282,8 +282,9 @@ Der Onboarding Agent muss bei Projekt-Setup sicherstellen:
 ## Offene Punkte
 
 - Wiki-Lint regelmäßig durchführen
-- Subagent-Profile produktiv verifizieren (Welle 1/2/3 inkl. neuer Profile `kiaf-persona`, `kiaf-pm`, `kiaf-knowledge`)
-- GCR-2026-11-27-009 (OWS Sync-back Bundle 2) final committen/pushen nach Mensch-Freigabe
+- Subagent-Profile produktiv verifizieren (Welle 1/2/3 inkl. `kiaf-persona`, `kiaf-pm`, `kiaf-knowledge`, `kiaf-marketing`; erster ZCode-Spawn als Pilot)
+- Overlimit-Bestände (Bytes) aufhelfen als separate Welle (Bestands-Toleranz aktiv, GCR-010)
+- GCR-2026-12-21-010 (OWS Sync-back Bundle 3): Push-Freigabe nach Commit
 - Weiteres Brownfield-Onboarding (Install-Anleitung: `INSTALL.md`)
 
 ## Framework-Onboarding und Sync

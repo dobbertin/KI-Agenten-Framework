@@ -27,7 +27,7 @@ Purpose:
 Git rules:
 
 - this is the standalone Git repository
-- branch: `main`
+- default branch: `main` — Merge-Ziel; **Arbeits-Branch je TaskAssignment** (`feat/T-NNN-<short-topic>` etc., wie im Assignment angegeben), kein paralleler Agenten-Arbeit auf `main` (GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-21-097c)
 - remote: `origin`
 - GitHub URL: `https://github.com/dobbertin/KI-Agenten-Framework`
 - all Git commands must use:

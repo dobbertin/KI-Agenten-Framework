@@ -77,14 +77,19 @@ Der Orchestrator prüft **bei jedem Governance-Touch** (IMPL/Edit an `agent-syst
 
 ### Status-Rotation
 
-`session-status.md` wird rotiert, sobald sie **~50–60 KB** überschreitet, **>1200 Zeilen** erreicht oder monatsweise — **was zuerst eintritt** (Zeichen-Schwelle = Richtwert-Heuristik, justierbar ohne Folge-GCR; B3, GCR-2026-11-05-042 + GCR-2026-11-26-061):
+`session-status.md` wird rotiert, sobald sie **15.000 Bytes** überschreitet, **>1200 Zeilen** erreicht oder monatsweise — **was zuerst eintritt** (Bytes = primärer Trigger, messbar via `wc -c`; Zeilen-Schwelle = Sekundärkriterium; GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-21-097a).
+
+**Hot-State-Ziel: ≤ 12.000 Bytes.** Hot-State-Regel: Spawn-Logs erledigter Punkte und abgeschlossene TaskResult-Verarbeitungen werden sofort kompakt archiviert/gekürzt — nicht erst bei Rotation; die aktive Datei hält nur laufende und offene Posten plus die letzten 2 Session-Blöcke.
 
 - **Verbleibend:** (a) neu geschriebener Header-Block „Aktueller Stand" (aktive Ketten, offene Mensch-Entscheide, Queue, MED-Zähler, Spawn-Log der laufenden Session, stehende Vorgaben) + (b) Tail-Einträge der letzten **2 Session-Blöcke** (verbindliche Kappung, GCR-2026-11-26-061 — ausreichend für Trend-Erkennung wie IB-001-Belegzählung).
 - **Archiv:** ältere Einträge wandern vollständig und unverändert nach `session-status.archive-<YYYY-MM>.md` (eine Datei pro Monat, **chronologisch appended** — Rotation mitten im Monat hängt an bestehende Datei an, kein Überschreiben). Das Archiv bleibt im Repo durchsuchbar (session-status ist getrackt); dauerhaftes Wissen bleibt kanonisch im Obsidian-Wiki.
+- **Mechanik:** Rotation läuft über `scripts/agent-system/rotate-session-status.sh` (Head-Zone + letzte 2 Session-Blöcke bleiben, Rest appendet ins Monatsarchiv; verweigert bei unbekannter Struktur; Header-Neuaufbau und Durable-Sweep bleiben Orchestrator-Editorial).
 - **Durable-Sweep (B4, GCR-2026-11-26-061):** Bei jeder (Monats-)Archivierung prüft der Orchestrator den rotierten Bestand auf dauerhaftes Wissen (Patterns, Entscheidungen, stehende Learnings) und erstellt bei Fund eine KIR-Empfehlung an den Knowledge Agent — dauerhaftes Wissen wandert ins Wiki statt im Tagebuch zu verfallen (Routing: `knowledge-routing.md`).
-- **Vermerk:** Rotations-Ereignis = 1-Zeilen-Vermerk in der aktiven Datei (Datum, Zeilenbereich, Ziel-Archiv); der Header-Block wird bei Rotation neu geschrieben, nicht archiviert.
+- **Vermerk:** Rotations-Ereignis = 1-Zeilen-Vermerk in der aktiven Datei (Datum, Umfang, Ziel-Archiv); der Header-Block wird bei Rotation neu geschrieben, nicht archiviert.
 - Rotation ist mechanische Orchestrator-Pflege (D-LOW, dokumentiert) — kein eigener GCR je Rotation.
 - **Verworfen (B5, GCR-2026-11-26-061):** Die Option „Lauf-Status ins Wiki / Live-Wiki-Pointer" (T-EXP-011 V1/V2) ist verworfen — Schreibpfad-Asymmetrie (KA-exklusiv, Turnus Tage–Wochen), permanente Staleness, Zwei-Orte-Wahrheit, Pointer-Verbot für Kernpflichten (`instruction-budget-policy.md` §Pointer-Fähigkeit); Begründungskette im GCR-Draft/Archiv.
+
+**Neustart-Nachwelle mit frischem Secret-Scan (GCR-2026-12-03-085 B4, adaptiert):** Nach Session-Neustart/Handoff läuft die Nachwelle (Rest-Tickets) erst nach einem **frischen Secret-Scan** (`git diff --cached` bzw. Staging-Prüfung auf `.env*`, Key-Material, Token-Muster) — der Neustart ersetzt keine vorherige Prüfung. Details: `agent-system/git-delegation-policy.md`.
 
 ## Fünf-Schichten-Modell
 

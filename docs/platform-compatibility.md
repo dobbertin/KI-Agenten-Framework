@@ -2,13 +2,13 @@
 
 ## Zweck
 
-Dieses Dokument beschreibt, wie das KI-Agenten-Framework mit verschiedenen agentischen Coding-Umgebungen zusammenarbeitet. Es dokumentiert die Unterschiede zwischen Windsurf/Cascade, Devin Desktop und Devin CLI.
+Dieses Dokument beschreibt, wie das KI-Agenten-Framework mit verschiedenen agentischen Coding-Umgebungen zusammenarbeitet. Es dokumentiert die Unterschiede zwischen Windsurf/Cascade, Devin Desktop, Devin CLI und ZCode — die ersten drei plus ZCode sind **gleichrangige Plattformen** (GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-02-082). Weitere Harnesses werden über `install-framework.ps1 -Platform` als Adapter bedient (Abschnitt unten).
 
 ## Regelhierarchie (plattformneutral)
 
 ### AGENTS.md
 
-`AGENTS.md` ist der plattformübergreifende Mechanismus für automatisch aktive Regeln. Alle drei Plattformen laden `AGENTS.md` automatisch nach Speicherort:
+`AGENTS.md` ist der plattformübergreifende Mechanismus für automatisch aktive Regeln. Windsurf/Cascade, Devin und ZCode laden `AGENTS.md` automatisch nach Speicherort:
 
 - **Root `AGENTS.md`**: immer aktiv (always-on)
 - **`<verzeichnis>/AGENTS.md`**: aktiv bei Arbeit in diesem Verzeichnis (glob-basiert)
@@ -28,16 +28,16 @@ Ein Agent darf einen Workflow nur empfehlen oder den User zur Aktivierung auffor
 
 ## Kompatibilitätsmatrix
 
-| Funktion | Windsurf/Cascade | Devin Desktop | Devin CLI |
-|---|---|---|---|
-| Root `AGENTS.md` | automatisch (always-on) | automatisch (always-on) | automatisch (always-on) |
-| Unterordner-`AGENTS.md` | automatisch nach Scope (glob) | automatisch nach Scope (glob) | automatisch nach Scope (lazy discovery) |
-| `.windsurf/skills/` | unterstützt (Workspace Scope) | unterstützt (Workspace Scope, fallback von `.windsurf/` zu `.devin/`) | unterstützt (liest `.windsurf/skills/` und `.devin/skills/`) |
-| Skill-Aufruf | `@skill-name` (Mention) oder automatische Erkennung | `@skill-name` (Mention) oder automatische Erkennung | `/skill-name` (Slash Command) oder automatische Erkennung |
-| `.windsurf/workflows/` | entdeckt (Workspace + Global) | entdeckt (Workspace + Global + System) | nicht voraussetzen — Devin CLI importiert Windsurf-Workflows nicht als Skills |
-| Workflow-Aktivierung | manuell per `/workflow-name` | manuell per `/workflow-name` | nicht voraussetzen |
-| Automatische Workflow-Ausführung | nein | nein | nein |
-| `.devin/` Verzeichnis | nicht verwendet | bevorzugt (precedence over `.windsurf/`) | bevorzugt |
+| Funktion | Windsurf/Cascade | Devin Desktop | Devin CLI | ZCode |
+|---|---|---|---|---|
+| Root `AGENTS.md` | automatisch (always-on) | automatisch (always-on) | automatisch (always-on) | automatisch (always-on; plus `injectAgentsMd` in Subagent-Profilen) |
+| Unterordner-`AGENTS.md` | automatisch nach Scope (glob) | automatisch nach Scope (glob) | automatisch nach Scope (lazy discovery) | automatisch nach Scope |
+| Skills-Ablage | `.windsurf/skills/` | `.windsurf/skills/` + `.devin/skills/` + `.agents/skills/` | `.windsurf/skills/`, `.devin/skills/`, `.agents/skills/` u. a. | `.zcode/skills/` |
+| Skill-Aufruf | `@skill-name` (Mention) oder automatische Erkennung | `@skill-name` (Mention) oder automatische Erkennung | `/skill-name` (Slash Command) oder automatische Erkennung | `/skill-name` oder automatische Erkennung |
+| Workflows / Commands | `.windsurf/workflows/` (`/workflow-name`) | `.windsurf/workflows/` + `.devin/workflows/` (`/workflow-name`) | nicht voraussetzen | `.zcode/commands/` (manuell per `/command-name`) |
+| Automatische Workflow-Ausführung | nein | nein | nein | nein |
+| Plattform-Verzeichnis | `.windsurf/` | `.devin/` (bevorzugt vor `.windsurf/`) | `.devin/` (bevorzugt) | `.zcode/` (`agents/`, `skills/`, `commands/`) |
+| Custom Subagents | nein (Multi-Chat) | ja (`run_subagent`, Session-Start-Cache) | ja (`run_subagent`, Session-Start-Cache) | ja (`Agent`/`SendMessage`, **Hot-Reload**) |
 
 ## Plattform-spezifische Details
 
@@ -102,7 +102,19 @@ Devin Desktop/CLI unterstützt Custom Subagent-Profile, die der Orchestrator per
 - **Aufnahme**: Profile werden bei Session-Start entdeckt — neue/geänderte Profile brauchen eine neue Devin-Session.
 - **Windsurf/Cascade**: kein Äquivalent — dort bleibt der Multi-Chat-Workflow der einzige Aktivierungsweg.
 
-Verbindliche Betriebsregeln (Subagent-First-Default in Devin, Inbox-First-Ablauf, Fallback-Katalog, Profil-Governance, QS-Pflicht, Projekt-Modus): `agent-system/subagent-orchestration-policy.md`.
+Verbindliche Betriebsregeln (Subagent-First-Default, Inbox-First-Ablauf, Fallback-Katalog, Profil-Governance, QS-Pflicht, Projekt-Modus): `agent-system/subagent-orchestration-policy.md`.
+
+### ZCode
+
+ZCode ist eine zu Devin und Windsurf **gleichrangige Plattform** (GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-02-082) mit nativer Unterstützung für `AGENTS.md`, Skills, Slash-Commands und Custom Subagents:
+
+- **Ablage**: `.zcode/agents/` (Subagent-Profile, Markdown + YAML-Frontmatter: `name`, `description`, `model`, `thoughtLevel`, `tools`, `disallowedTools`, `injectAgentsMd`), `.zcode/skills/` (Skills), `.zcode/commands/` (Slash-Commands als Workflow-Äquivalent).
+- **AGENTS.md-Loading**: Root `AGENTS.md` always-on, Unterordner nach Scope; `injectAgentsMd: true` injiziert die Projekt-Regeln zusätzlich in den Subagent-Kontext (Devin-Äquivalent existiert nicht).
+- **Skill-/Command-Aufruf**: automatische Skill-Erkennung + `/skill-name`; Commands manuell per `/command-name` (die Workflow-Hinweis-Regel gilt unverändert — keine automatische Ausführung).
+- **Hot-Reload**: Profil-, Skill- und Command-Änderungen greifen **ohne Session-Neustart** (Unterschied zu Devin, wo Profile bei Session-Start gecacht werden).
+- **Modell-Pin**: konto-qualifizierte ID mit fester Stufe `thoughtLevel: high`, gilt für alle ZCode-Profile inkl. künftiger Profile/Onboardings — SSOT: `agent-system/model-whitelist.md` §ZCode-Harness (Beispielwert dort dokumentiert; konto-/umgebungsspezifisch).
+- **Subagent-Spawn & Tool-Mapping**: Spawn via `Agent`/`SendMessage` (Mapping von `run_subagent`); `AskUserQuestion` ist per `disallowedTools` gesperrt (Multi-Chat-Pflicht für Mensch-Dialog bleibt). Verbindliche Tool-Mapping-Tabelle: `agent-system/subagent-orchestration-policy.md` §Profil-Ablage (Tool-Mapping ZCode).
+- **Profil-Spiegel**: 3-Wege-Spiegel `.agents/agents/` (kanonisch) + `.devin/agents/` (byte-identisch) + `.zcode/agents/` (fachlich synchron: gleicher Profil-Satz + Einheits-Pin) — Check: `scripts/agent-system/sync-profiles.sh --check`.
 
 ### Weitere Harnesses (Adapter via `install-framework.ps1 -Platform`)
 
@@ -147,7 +159,7 @@ Skills werden im Framework plattformneutral dokumentiert. Die konkrete Aufrufsyn
 ```
 Windsurf/Cascade: `@skill-name`
 Devin Desktop: `@skill-name`
-Devin CLI: `/skill-name` oder Skill-Auswahl
+Devin CLI / ZCode: `/skill-name` oder Skill-Auswahl
 ```
 
 In Policies und AGENTS.md-Dateien wird die allgemeine Form verwendet: "Nutze den Skill `skill-name` über die in der aktiven Plattform unterstützte Aufrufsyntax."
@@ -183,10 +195,10 @@ Unabhängig von der Plattform gilt:
 - **Skills** werden je nach Plattform automatisch erkannt oder manuell aufgerufen.
 - **Workflows** sind manuell — keine Plattform führt sie automatisch aus.
 - **Devin CLI** darf nicht als Workflow-kompatibel vorausgesetzt werden.
-- Der Mensch bleibt für Workflow-Start und Agentenaktivierung im Multi-Chat-Fallback verantwortlich; Subagent-Spawns via `run_subagent` (Devin-Default bei Profil-Match) sind delegierte Orchestrator-Aufgabe (siehe Abschnitt „Devin Custom Subagents").
-- Keine Formulierung darf suggerieren, dass Devin den gesamten Multi-Chat-Prozess selbstständig orchestriert.
-- `.windsurf/` darf als gemeinsamer Framework-Standard verwendet werden.
-- `.devin/` kann für ein reines Devin-Projekt optional zusätzlich oder bevorzugt verwendet werden.
+- Der Mensch bleibt für Workflow-Start und Agentenaktivierung im Multi-Chat-Fallback verantwortlich; Subagent-Spawns via `run_subagent` (Devin) bzw. `Agent`/`SendMessage` (ZCode) sind delegierte Orchestrator-Aufgabe (siehe Abschnitte „Devin Custom Subagents" und „ZCode").
+- Keine Formulierung darf suggerieren, dass eine Plattform den gesamten Multi-Chat-Prozess selbstständig orchestriert.
+- Windsurf/Cascade, Devin und ZCode sind gleichrangige Plattformen — `.windsurf/`, `.devin/` und `.zcode/` werden je nach aktiver Umgebung genutzt und bei Profil-Änderungen per 3-Wege-Drift-Check synchron gehalten.
+- Devin-only-Adapterplattformen (`copilot`/`cline`/`claude`/`dsh`/`generic`) haben kein Profil-Mirror-Anrecht; ihr Aktivierungsweg bleibt je Adapter dokumentiert (Abschnitt „Weitere Harnesses").
 
 ## Offene Plattformfragen
 

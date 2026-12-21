@@ -22,8 +22,8 @@ Pfadkonvention: Alle Pfadangaben in der Nachricht (Source Outbox Path, Target In
 - Priority: low / medium / high / critical
 - Status: new / in-progress / blocked / done / archived / cancelled / superseded
 - Human Approval Required: yes / no / unclear
-- Live-Ops-Freigabe: (optional; nur TaskAssignments — z.B. `Klasse A+B` bzw. ein projektseitig definiertes Autonom-Profil; leer/none = keine Live-Ops delegiert)
-- Git-Freigabe: (optional; nur TaskAssignments — z.B. `commit+push (Arbeitsbranch <name>)`; leer/none = keine Git-Schreib-Delegation; Regime: `agent-system/git-delegation-policy.md`, GCR-2026-10-27-027)
+- Live-Ops-Freigabe: (optional; nur TaskAssignments — z.B. `Klasse A+B` bzw. ein projektseitig definiertes Autonom-Profil; leer/none = keine Live-Ops delegiert. In Projekten mit instanziierten Ops-Klassen-Policies: Freigabe-Sonderrechte als **maschinenprüfbare Token** deklarieren — Format `key: allowed(<scope>)`, z.B. `testobject-crud: allowed(jml/e2e-testobjekte)`, `temporary-test-membership: allowed(<gate-gruppe>, purpose=gate-probe)`, `target-residue-cleanup: allowed(<test-objekte>)`; Sonderrechte gelten nur innerhalb des benannten Scopes mit Rückbau-im-Ticket (GCR-2026-12-01-079 + GCR-2026-12-14-091, adaptiert))
+- Git-Freigabe: (optional; nur TaskAssignments — z.B. `commit+push (Arbeitsbranch <name>)`; leer/none = keine Git-Schreib-Delegation; Regime: `agent-system/git-delegation-policy.md`, GCR-2026-10-27-027. **In Subagent-TaskAssignments nur die Standardform `none (Orc-Zentralcommit)` gültig** — ein delegierender Wert ist ein Assignment-Fehler → `blocked`, Subagent-Deltas committet zentral der Orchestrator, GCR-2026-12-01-080)
 - Task-Klasse: (Pflicht nur bei TaskAssignments — Klasse aus `agent-system/agent-workflow-chains.md`, z.B. `repo-artifact`; bei anderen Message-Types entfällt das Feld. Im TaskResult optionaler Echo der Klasse zur Verifikation)
 - Empfohlene Skills: (optional; nur TaskAssignments — passende Skill-Namen aus `agent-system/skill-index.md` bei Profil-Match, sonst `none`; bei anderen Message-Types entfällt das Feld — GCR-2026-11-23-051)
 - Erwartetes TaskResult-Namensmuster: (Pflicht nur bei TaskAssignments — benennt das erwartete Namensmuster der TaskResult-Antwort; Pflicht-Elemente: Typ-Token-Infix + Task-ID, Muster z.B. `YYYYMMDD-HHMMSS-from-<source-agent>-to-orchestrator-taskresult-<taskid>-<topic>.md`. Muster statt exaktem Dateinamen, da der Timestamp erst bei Versand bekannt ist; bei anderen Message-Types entfällt das Feld — GCR-2026-10-27-026)
@@ -70,7 +70,7 @@ Geltung (GCR-2026-11-23-057): Die Zeile gilt **nur für Entscheidungs-Briefings 
 - Entscheidung: <was wurde entschieden>
 - Begründung: <1 Zeile — warum D-LOW; bei konventionsgebundenen Namen: Konventionsquelle zitieren (Datei+§/Konventions-ID)>
 
-Der Orchestrator sichtet diese Sektion bei jedem TaskResult-Eingang und überträgt die Einträge ins Kontroll-Log `agent-system/decision-log.md`. Regime: `agent-system/decision-classification-policy.md` Pflichten 2/5/7.
+Der Orchestrator sichtet diese Sektion bei jedem TaskResult-Eingang und überträgt die Einträge ins Kontroll-Log `agent-system/decision-log/<YYYY-MM>.md` (via `scripts/agent-system/append-decision.sh`). Regime: `agent-system/decision-classification-policy.md` Pflichten 2/5/7.
 
 ## Autonome MED-Entscheide (Subdomain)
 
@@ -81,7 +81,7 @@ Der Orchestrator sichtet diese Sektion bei jedem TaskResult-Eingang und übertr�
 - Subdomain-Tag: `SD-1` / `SD-2` / `SD-3`
 - Rückbau-Hinweis: <wie der Entscheid zurückgedreht wird>
 
-Der Orchestrator prüft den Subdomain-Abgleich mechanisch, überträgt je Eintrag eine Zeile `MED-auto (SD-n)` ins Kontroll-Log `agent-system/decision-log.md` und meldet die Entscheide aktiv im nächsten Briefing-Block „Autonome MED-Entscheide (Kurz-Review)" — der Mensch kann rückwirkend vetoes (Korrektur-Eintrag `revoked`). Regime: `agent-system/decision-classification-policy.md` §MED-Autonomie-Regime (GCR-2026-11-16-043).
+Der Orchestrator prüft den Subdomain-Abgleich mechanisch, überträgt je Eintrag eine Zeile `MED-auto (SD-n)` ins Kontroll-Log `agent-system/decision-log/<YYYY-MM>.md` (via `scripts/agent-system/append-decision.sh`) und meldet die Entscheide aktiv im nächsten Briefing-Block „Autonome MED-Entscheide (Kurz-Review)" — der Mensch kann rückwirkend vetoes (Korrektur-Eintrag `revoked`). Regime: `agent-system/decision-classification-policy.md` §MED-Autonomie-Regime (GCR-2026-11-16-043).
 
 ## Mensch-Action-Items (optional)
 
@@ -119,6 +119,8 @@ If this message involves durable knowledge, suggest one:
 ## Source / Evidence
 
 List sources, references, logs, files, or observations.
+
+**Evidenz-Pflicht-Prinzip (GCR-2026-12-14-090, adaptiert):** Evidenz-Artefakte (Screenshots, Test-Läufe, Logs, Hash-Listen) liegen **nie in runner-eigenen Output-Verzeichnissen**, die der Runner je Lauf selbst leert (z. B. Playwright `test-results/`) — projektseitiges Evidenzverzeichnis (z. B. `test-artifacts/`) deklarieren und im TaskResult per Pfad nachweisen.
 
 ## Assumptions
 

@@ -30,7 +30,8 @@ For project repository changes:
 - active wiki folders must not be recreated
 - `_archive/` must not be modified unless explicitly requested
 - backups must be created before replacing files
-- bei Änderung an `.agents/agents/` oder `.devin/agents/`: Identität beider Profil-Kopien per diff verifizieren (Drift-Check, `agent-system/subagent-orchestration-policy.md`)
+- bei Änderung an `.agents/agents/`, `.devin/agents/` oder `.zcode/agents/`: 3-Wege-Drift-Check ausführen (`scripts/agent-system/sync-profiles.sh --check` — `.agents`↔`.devin` byte-identisch, `.zcode` fachlich synchron: gleicher Profil-Satz + Einheits-Pin; dokumentierte Harness-Abweichungen bleiben whitelisted, `agent-system/subagent-orchestration-policy.md`)
+- bei Mechanik-Touch (Mailbox/Decision-Log/session-status/Profile): `bash scripts/agent-system/lint-agent-system.sh` ausführen bzw. wissen lassen
 
 ## Git Operation Preflight
 
@@ -89,6 +90,7 @@ For wiki operations:
 ## Live-Ops Preflight
 
 - Live-Ops geplant? → Ops-Klasse + `Live-Ops-Freigabe`-Feld im TaskAssignment prüfen; die projektseitig instanziierte Kommando-Whitelist einhalten — nicht-gelistetes Kommando oder fehlende Instanziierung → Task `blocked`.
+- **Kanal-Vorprüfung vor jedem Spawn mit Live-Ops-Bezug** (GCR-2026-12-02-083 B1, adaptiert): der Orchestrator prüft vor dem Spawn (a) Profil-Befugnis für die Ops-Klasse, (b) Harness-Kompatibilität des Kanals (nicht jeder Harness hat Ops-Zugang — dokumentierte Harness-Abweichungen prüfen), (c) Modus-Pflicht (Live-Ops-Tasks laufen foreground `fg`, niemals background) — nicht erfüllt → anderer Spawn-Weg oder `blocked`.
 
 ## Stop Conditions
 

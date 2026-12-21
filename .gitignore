@@ -1,6 +1,9 @@
 # Local archives
 _archive/
 
+# Local security-scan tool state (Mimosa)
+.mimosa/
+
 # Local export/build artifacts (scripts/export-framework.ps1)
 dist/
 
@@ -14,36 +17,14 @@ agent-knowledge-wiki/
 .env.*
 !.env.example
 
-# Agent runtime mailbox messages
-agent-system/agents/*/inbox/*.md
-agent-system/agents/*/outbox/*.md
-agent-system/agents/*/archive/*.md
-
-# Agent runtime session state
-agent-system/agents/orchestrator/session-status.md
-
-# Keep mailbox folder placeholders
+# Keep mailbox folder placeholders (unter vollständiger Mailbox-Persistenz obsolet, aber harmlos)
 !agent-system/agents/*/inbox/.gitkeep
 !agent-system/agents/*/outbox/.gitkeep
 !agent-system/agents/*/archive/.gitkeep
 
-# Mailbox-Persistenz (GCR-2026-10-27-008): handlungspflichtige Typen mit Typ-Token im Dateinamen werden committed
-!agent-system/agents/*/inbox/*-taskassignment-*.md
-!agent-system/agents/*/outbox/*-taskassignment-*.md
-!agent-system/agents/*/archive/*-taskassignment-*.md
-!agent-system/agents/*/inbox/*-taskresult-*.md
-!agent-system/agents/*/outbox/*-taskresult-*.md
-!agent-system/agents/*/archive/*-taskresult-*.md
-# Suffix-Form *-taskresult.md (Msgtype am Dateiende) ebenfalls persistieren — Audit-Lücke
-!agent-system/agents/*/inbox/*-taskresult.md
-!agent-system/agents/*/outbox/*-taskresult.md
-!agent-system/agents/*/archive/*-taskresult.md
-!agent-system/agents/*/inbox/*-reviewrequest-*.md
-!agent-system/agents/*/outbox/*-reviewrequest-*.md
-!agent-system/agents/*/archive/*-reviewrequest-*.md
-!agent-system/agents/*/inbox/*-addendum-*.md
-!agent-system/agents/*/outbox/*-addendum-*.md
-!agent-system/agents/*/archive/*-addendum-*.md
+# Agent runtime mailbox messages — vollständige Audit-Persistenz (GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-21-097d):
+# ALLE Mailbox-Nachrichten (inbox/outbox/archive) werden getrackt; eine Typ-Token-Positivliste existiert nicht mehr.
+# Kompensationspflicht: Secret-Scan vor JEDEM Commit (auch delegiertem) — agent-system/preflight-checklist.md + agent-system/git-delegation-policy.md.
 
 # Framework source marker (project-specific, not in source framework)
 .framework-source.md

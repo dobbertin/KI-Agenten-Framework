@@ -80,7 +80,9 @@ Do not store external claims as durable facts until source and uncertainty are d
 
 After **3 failed solution attempts** on the same problem, structured web research is **mandatory** before starting a 4th attempt.
 
-- "Attempt" = an independent solution approach with verify evidence; typo fixes, transient failures (timeout/network), and identical repetitions without a new approach do not count.
+- "Attempt" = an independent solution approach with verify evidence. **Modified variants of the same approach at the same sub-goal count fully** (a tweaked parameter/variant is a new attempt, not a free retry) — only typo fixes, transient failures (timeout/network), and identical repetitions without any change do not count (GCR-2026-12-02-084, adaptiert).
+- **Pflicht-Stopp:** after the counter reaches 3, a 4th attempt on an unchanged knowledge base is forbidden — first the mandatory research step (below), then escalation; new information (research outcome, new evidence) is what legitimizes a further attempt.
+- **Verbindliche Gate-Reihenfolge:** (1) lokales Wissen + Wiki First (`§Wiki First Rule`), (2) externe Recherche (`§External Research Rule`), (3) erst danach Ops-/Spezial-Pfade (in Projekten mit instanziierten Ops-Policies: `blocked` → Orchestrator spawnt passenden Recherche-/Ops-Weg).
 - Counter scope: **per problem** — attempts count against the same root cause/symptom; splitting the error into sub-issues does not reset the counter (OQ-2/E-031-4, GCR-2026-10-27-031).
 - Fixed norm: 3 attempts; override only via explicit declaration in the TaskAssignment (OQ-1).
 - Distinction (M-031-3): a "solution attempt" (intra-task diagnose/fix iteration with verify evidence) is not the orchestrator task retry (`agent-system/message-routing-policy.md` §Retry- und Recovery-Verfahren — max. 2 total attempts → `blocked`). Both regimes apply in parallel on different levels; this gate does not replace the task-retry regime.

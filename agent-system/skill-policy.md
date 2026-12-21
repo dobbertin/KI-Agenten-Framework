@@ -78,7 +78,29 @@ Pflichtfelder je Index-Eintrag: `name`, Pfad, Zweck, Trigger/Passung, Ziel-Agent
 
 Kandidaten stehen in der eigenen Kandidaten-Sektion desselben Dokuments; Erweiterungs-Kandidaten bestehender Skills tragen das Namensmuster `Erw. <skill>`.
 
-Status-Werte: `aktiv` / `kandidat — vorgeschlagen` / `kandidat — freigegeben` / `abgelehnt`.
+Status-Werte: `aktiv` / `kandidat — vorgeschlagen` / `kandidat — freigegeben` / `abgelehnt` / `retired`.
+
+## Skill-Lebenszyklus-Pflege und -Ausmusterung (GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-14-093)
+
+Skills werden nicht „auf ewig" gebaut — der Lebenszyklus wird **ereignisgetrieben** gepflegt, nicht kalendermäßig:
+
+**Pflege-Trigger (mindestens einer muss vorliegen):**
+
+- **A1 Reibung:** ≥ 3 dokumentierte Reibungs-Nutzungen eines Skills (TaskResult-Vermerke, Improvement-Backlog-Belege)
+- **A2 Tool-/Plattform-Update:** relevante Änderung der Harness-/Skill-Mechanik (z. B. Frontmatter-Felder, Aufrufsyntax)
+- **A3 Meilenstein:** Framework-Meilenstein oder Onboarding-Welle berührt den Skill
+- **A4 Meldung:** explizite Agenten-/Mensch-Meldung zum Skill
+
+**Review je Skill (bei Trigger):** 3 Fragen — (1) Wird der Skill genutzt / ist der Trigger-Kontext noch real? (2) Passt Inhalt noch zu Policy + Plattform-Stand? (3) Ist die Beschreibung scharf genug für Auto-Erkennung? Ergebnis: `ok` / Erweiterung (Kandidat-Eintrag `Erw. <skill>`) / **Retirement-Kandidat**.
+
+**Retirement-Weg (statt hartem Löschen):**
+
+1. Status im Index → `retired`; die Skill-Dateien bleiben zunächst im Repo
+2. Pflicht-Check eingehender Referenzen (Policies, Registry, Index, andere Skills, AGENTS.md) + **Referenz-Rückbau** vor Endausmusterung
+3. Governance-QS (`governance-review`-Skill) + menschliche Freigabe (§Skill-Bau-Regeln gilt unverändert)
+4. **Anti-Kandidaten-Vermerk** im Index: 1 Zeile „warum ausgemustert" — verhindert Re-Bau desselben Skills ohne neuen Beleg
+
+**Kandidaten-Stau-Prüfung:** im selben Pflege-Turnus prüft der Orchestrator die Kandidaten-Sektion auf veraltete Kandidaten (Belege erloschen → streichen mit Vermerk).
 
 ## Skill-Kandidaten-Meldeweg
 

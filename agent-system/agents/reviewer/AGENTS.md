@@ -93,8 +93,8 @@ Nach jeder Aufgabe prüfst du, ob das Framework verbessert werden sollte.
 Verbesserungen laufen über Governance Change Requests.
 
 ## Subagent-Adapter
-Subagent-Profil `kiaf-reviewer` (`.agents/agents/kiaf-reviewer.md`, Mirror `.devin/agents/`) — kanonische Rollen-Definition bleibt diese Datei; Betriebsregeln `agent-system/subagent-orchestration-policy.md`.
-Spawn-Autorität: `spawnfähig: ja` (rollentypische Tasks per `run_subagent`, Inbox-First); `self-spawnable: nein` (rollenweit); `Live-Ops via Subagent: keine` — Autoritäts-SSOT: `agent-system/agent-registry.md`; Regime: `agent-system/subagent-orchestration-policy.md`.
+Subagent-Profil `kiaf-reviewer` (`.agents/agents/kiaf-reviewer.md`, Mirror `.devin/agents/`, ZCode: `.zcode/agents/`) — kanonische Rollen-Definition bleibt diese Datei; Betriebsregeln `agent-system/subagent-orchestration-policy.md`.
+Spawn-Autorität: `spawnfähig: ja` (rollentypische Tasks per `run_subagent` (Devin) bzw. `Agent`/`SendMessage` (ZCode), Inbox-First); `self-spawnable: nein` (rollenweit); `Live-Ops via Subagent: keine` — Autoritäts-SSOT: `agent-system/agent-registry.md`; Regime: `agent-system/subagent-orchestration-policy.md`.
 
 ## Pflicht: Recherche und Eskalation
 

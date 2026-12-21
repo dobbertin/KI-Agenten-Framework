@@ -94,6 +94,25 @@ Keine Kette — direkte Verarbeitung durch `wissen` bzw. den Empfänger-Agenten.
 
 Die Dev-Chain (`docs/runbooks/dev-chain-checkliste.md`) ist die produktseitige Dach-DoD **je Stack-/Feature-Rollout mit Deploy-Bezug** — sie ist kein Ketten-Glied und keine Task-Klasse; die Ketten-Matrix bleibt das verbindliche Minimum je `Task-Klasse:` unverändert. Evidenz = TaskResult des Rollout-Abschluss-Tickets (VR-158); Trigger-Orte: `docs/implementation-plan.md` Stack-/Feature-Arbeitspaket oder im TaskAssignment benanntes Ticket-Bündel mit deklariertem Abschluss-Ticket.
 
+## Trivial-Änderungs-Regime (Escape-Hatch-Erweiterung, GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-17-096)
+
+Kleine Fach-Änderungen dürfen die QS-Kette überspringen — der Fachagent liefert mit Selbstverifikation direkt:
+
+**Schwelle (alle Bedingungen kumulativ):**
+
+1. ≤ 5 geänderte nicht-leere Diff-Zeilen **je Datei** und ≤ 3 Dateien gesamt
+2. **Kein** Treffer in der Ausschlussliste (s. u.)
+3. Tests/Verifikation im betroffenen Umfang grün (Selbstverifikation im TaskResult belegt)
+
+**Ausschlussliste (Trivial-Regime nie anwendbar):**
+
+- Berührung von Auth, Security, DSGVO, Credentials, Secrets, Deployment-Konfiguration
+- Datenmodell- oder öffentliche API-/Vertrags-Änderungen
+- Governance-Dateien (`agent-system/**`, Root-`AGENTS.md`, `.framework-source.md`)
+- Live-Ops-/Betriebs-Artefakte (in Projekten mit instanziierter Ops-Policy)
+
+**Ablauf:** Der Fachagent deklariert im TaskResult `Trivial-Regime: angewendet` mit Zeilen-/Datei-Nachweis + Ausschlusslisten-Prüfung. Die operativen QS-Glieder (`qs-plan-reviewer`, `qs-code-reviewer`, `tester`) entfallen; **Schutz-Glieder** (`qs-security`, `qs-dsgvo`, `qs-license`, `wissen` nach Deploy) bleiben unberührt — sie entfallen nur, wenn ihr Kriterium nachweislich nicht erfüllt ist. Der Orchestrator behält Stichproben-Option (beliebiger Trivial-Task wird nachträglich zur QS geschickt). **Fehldeklaration** (Schwelle verletzt, Ausschlussliste verschwiegen) = `RepeatedMistake`-Kandidat → `agent-system/improvement-backlog.md`.
+
 ## Escape-Hatch (zweistufig, M-2)
 
 - **Operative Glieder** (`qs-plan-reviewer`, `qs-code-reviewer`, `tester`, `doku`): überspringbar mit begründetem Eintrag im `session-status.md` (Ausnahme + Begründung).

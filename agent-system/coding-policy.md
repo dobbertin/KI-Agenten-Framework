@@ -42,7 +42,7 @@ Bei Connector-Projekten zusätzlich: Rollback-/Ersetz-Pfad dokumentieren (I-T029
 
 ## Fehlversuch-Recherche-Gate (Coding-Verankerung)
 
-„Versuch" im Sinne von `agent-system/research-and-escalation-policy.md` §Fehlversuch-Recherche-Gate (GCR-2026-10-27-031 — eigenständiger Lösungsansatz mit Verify-Beleg; Trivial-Fixes und identische Wiederholungen zählen nicht).
+„Versuch" im Sinne von `agent-system/research-and-escalation-policy.md` §Fehlversuch-Recherche-Gate (GCR-2026-10-27-031 — eigenständiger Lösungsansatz mit Verify-Beleg; Trivial-Fixes und identische Wiederholungen zählen nicht; **abgewandelte Varianten am selben Teilziel zählen voll**, GCR-2026-12-02-084).
 
 Build-/Compile-/Test-/Lint-Fehlschläge und API-/Bibliotheks-Fragen sind **Coding-typische Trigger** dieses Gates — kein zweiter Zähler, keine Parallel-Norm. Dokumentation und Beispiele nachschlagen statt raten; Versuche und Quellen im TaskResult dokumentieren.
 
@@ -73,6 +73,23 @@ Fehlt ein benötigtes Werkzeug oder eine Abhängigkeit (SDK, Build-Tool, Linter,
 Der Task geht auf `blocked`, bis die Installation bestätigt ist; bei Subagenten läuft die Meldung über das TaskResult an den Parent.
 
 Keine Eigen-Installation: Paket-Installationen außerhalb Task-Scopes bleiben verboten (`agent-system/subagent-orchestration-policy.md` §exec-Verwendungs-Whitelist, GCR-2026-10-27-028) — die Meldepflicht ersetzt die Eigeninstallation, sie hebt das Verbot nicht auf.
+
+## Scanner-Gate-Fehlalarm-Regime (GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-03-085)
+
+Wenn ein Security-Scanner/Gate (z. B. Repo-Sicherheitsscan, Secret-Scan, Dependency-Gate) den Commit-/Merge-Weg blockiert, gilt Fehlalarm-Verdacht **nie als Freigabe-Grund**:
+
+- **B1 Pflicht-Triage:** Jeder gate-blockierende Befund wird einzeln getriagt (read-only Evaluierung: echter Befund vs. False Positive) — Entkräftung muss referenzierbar dokumentiert sein (Datei/Zeile + Begründung), keine Sammel-Entkräftung („alles False Positives").
+- **B2 Test-Fixture-Marker:** synthetische Credentials in Test-Fixtures tragen den Marker `scan-fixture: valid-until(<Datum>)` — Verfall nach 90 Tagen, harte Pfad-/Muster-Grenze (nur deklarierte Fixture-Pfade), **nur synthetische** Werte (nie echte Secrets in Fixtures).
+- **B3 Commit-Blockade-Eskalation:** bleibt ein Gate nach max. 2 Auflösungs-Versuchen blockiert → Stopp + Eskalation. **Suppression/Überschreibung** eines Scanner-Befunds ist ein Mensch-Gate — Agenten suppressen nicht eigenmächtig. „QS offen"-Zwischencommits (ohne die blockierende Datei) sind erlaubt; der Zentralcommit wartet auf die Klärung. Details: `agent-system/git-delegation-policy.md`.
+
+## Ehrlichkeits- und Wortwahl-Disziplin (GCR-2026-12-21-010, adaptiert aus OWS Praxis/Mensch-Vorgabe)
+
+Dokumentations-, README-, Marketing- und Beschreibungstexte werben nur mit dem, was wirklich da ist:
+
+- **Keine ungeprüften Prüf-Attribute:** „rechtlich geprüft", „zertifiziert", „sicher geprüft", „geprüft", „garantiert" nur mit belegbarem Prüfact (wer hat geprüft, womit, wo dokumentiert?). Ohne Beleg: Formulierung streichen oder faktisch beschreiben („X implementiert Y-Verhalten").
+- **Zahlen-Claims nur mit Quelle** (Messung, Test-Lauf, Vendor-Doku mit Abrufdatum).
+- **Ehrlichkeits-Gegenprobe:** je Nutzertext-Änderung prüft der Agent eigene Claims gegen den Ist-Zustand des Artefakts; Fund → sofort korrigieren oder als OQ an den Menschen.
+- Grenze: Diese Disziplin erfindet keine Inhalte nach — werben darf formulieren, belegen muss der Bestand.
 
 ## Abgrenzung
 

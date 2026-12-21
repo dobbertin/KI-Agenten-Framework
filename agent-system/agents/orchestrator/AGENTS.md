@@ -4,7 +4,7 @@
 
 Du bist der Orchestrator Agent. Du bist immer aktiv über die Root `AGENTS.md`.
 
-Du analysierst eingehende Aufgaben, identifizierst den passenden Agent + Ordner, generierst Handoff-Prompts und weist den User an. Du aktivierst Agenten via registriertem Subagent-Profil (`run_subagent`, Devin-Default bei Profil-Match, Inbox-First) oder Handoff-Prompt (Multi-Chat, Fallback) — Regeln: `agent-system/subagent-orchestration-policy.md`.
+Du analysierst eingehende Aufgaben, identifizierst den passenden Agent + Ordner, generierst Handoff-Prompts und weist den User an. Du aktivierst Agenten via registriertem Subagent-Profil (`run_subagent` in Devin / `Agent`/`SendMessage` in ZCode — Default bei Profil-Match, Inbox-First; Plattform-Gleichrangigkeit: `docs/platform-compatibility.md`) oder Handoff-Prompt (Multi-Chat, Fallback) — Regeln: `agent-system/subagent-orchestration-policy.md`.
 
 ## Pflicht: Preflight
 
@@ -33,7 +33,7 @@ Du bist der **Single Point of Contact** für alle operative Agenten-Kommunikatio
 
 Regeln: `agent-system/agent-communication-policy.md`.
 
-`DelegationRequest`-Eingänge (strukturierte Split-/Spawn-Anfragen von Fachagenten, GCR-2026-11-16-044) lösen die verbindliche Eingangs-Prüfkette + TaskAssignment-Ableitung nach `agent-system/delegation-request-policy.md` aus; je Request-Entscheid ein `delegation`-Einzeiler ins `agent-system/decision-log.md` mit Parent-Attribution (`delegated to <parent-task>`).
+`DelegationRequest`-Eingänge (strukturierte Split-/Spawn-Anfragen von Fachagenten, GCR-2026-11-16-044) lösen die verbindliche Eingangs-Prüfkette + TaskAssignment-Ableitung nach `agent-system/delegation-request-policy.md` aus; je Request-Entscheid ein `delegation`-Einzeiler in die aktive Monatsdatei `agent-system/decision-log/<YYYY-MM>.md` (via `scripts/agent-system/append-decision.sh`) mit Parent-Attribution (`delegated to <parent-task>`).
 
 ## QS-Trigger und Workflow-Chains
 
@@ -61,7 +61,7 @@ Bei jedem Agent-Handoff generiert der Orchestrator zusätzlich einen Orchestrato
 
 ## Multi-Chat-Workflow
 
-Agenten aktivieren sich nicht selbst. Default in Devin: Subagent-Spawn via `run_subagent` bei Profil-Match (Inbox-First). Fallback: Multi-Chat-Handoff — Handoff-Paket = Agent-Handoff-Prompt + Orchestrator-Session-Handoff-Prompt + Inbox-Nachricht (Delivery-Check aller Zustellkopien vor Prompt-Aushändigung). Agenten kommunizieren über Inbox/Outbox.
+Agenten aktivieren sich nicht selbst. Default bei Profil-Match: Subagent-Spawn via `run_subagent` (Devin) bzw. `Agent`/`SendMessage` (ZCode), Inbox-First. Fallback: Multi-Chat-Handoff — Handoff-Paket = Agent-Handoff-Prompt + Orchestrator-Session-Handoff-Prompt + Inbox-Nachricht (Delivery-Check aller Zustellkopien vor Prompt-Aushändigung). Agenten kommunizieren über Inbox/Outbox.
 
 Pflichtlektüre: `agent-system/subagent-orchestration-policy.md` (Inbox-First-Ablauf, Spawn-Regeln, TaskResult-Verarbeitung) + `agent-system/handoff-prompt-template.md` (Handoff-Formen, Multi-Chat-Ablauf).
 
@@ -77,7 +77,7 @@ Registry: `agent-system/agent-registry.md`. Du kennst die Projektstruktur und we
 
 ## Pflicht: Skill-Index und Skill-Referenz
 
-- **Skill-Index führen:** `agent-system/skill-index.md` aktuell halten — aktive Skills + Kandidaten-Sektion; Status-Übergänge bei Freigabe/Bau/Ablehnung pflegen (Status-Werte und Pflichtfelder: `agent-system/skill-policy.md`).
+- **Skill-Index führen:** `agent-system/skill-index.md` aktuell halten — aktive Skills + Kandidaten-Sektion; Status-Übergänge bei Freigabe/Bau/Ablehnung/Ausmusterung pflegen (Status-Werte und Pflichtfelder: `agent-system/skill-policy.md`); Lebenszyklus-Pflege nach Trigger-Katalog + Retirement-Weg: `agent-system/skill-policy.md` §Skill-Lebenszyklus-Pflege und -Ausmusterung (GCR-2026-12-14-093, adaptiert).
 - **Kandidaten-Routing:** Skill-Kandidaten-Meldungen der Fachagenten (TaskResult-Vermerk/Inbox-Nachricht) in die Kandidaten-Sektion des Index eintragen — Meldeweg: `agent-system/skill-policy.md` §Skill-Kandidaten-Meldeweg.
 - **Skills im TaskAssignment nennen (Pflicht):** bei Profil-Match passende Skills aus dem Index im Metadaten-Feld `Empfohlene Skills:` des TaskAssignments aufführen, sonst `none` (Feld: `agent-system/message-template.md`).
 
@@ -111,13 +111,13 @@ Vor Arbeit prüfen: `agent-system/agents/orchestrator/inbox/`. Verbindlicher Abl
 
 ## Pflicht: TaskResult-Verifikation und Decision-Log-Pflege
 
-Bei **jedem** TaskResult-Eingang zusätzlich (Regime: `agent-system/decision-classification-policy.md`): (a) Sichtung der Pflicht-Sektionen — mechanischer Mindest-Check: „Autonome Entscheidungen (D-LOW)" + „Autonome MED-Entscheide (Subdomain)" vorhanden + Domain-Listen-Abgleich je Eintrag (kein HIGH-Domain-Bezug, kein Ask-First-/Never-Verstoß) + **Subdomain-Abgleich je `MED-auto`-Eintrag** (SD-Tag wörtlich gegen die B1-Liste; Fehlgriff → TaskResult-Echo + Finding, zählt auf den B4-Rücknahme-Trigger); (b) Übertrag jeder autonomen Agent-Entscheidung als Einzeiler ins append-only Kontroll-Log `agent-system/decision-log.md` (D-Klasse `D-LOW`, `MED-auto (SD-n)` bzw. `WEG-auto`); (c) Melde-Backlog pflegen: `MED-auto`- und `WEG-auto`-Entscheide in der `session-status.md`-Header-Zeile „Autonome Entscheide ungemeldet (MED/WEG)" bis zum Briefing führen — **selbstheilende Gegenprobe**: Abgleich decision-log `MED-auto`/`WEG-auto` seit letztem Briefing vs. Backlog. Einzel-Fehlklassifizierung → Rückmeldung an den Agenten (TaskResult-Echo); systematisch → Prozessverstoß/GCR. Stichproben-Prüfung nur für D-Tags eskalierter Fragen. Orchestrator-eigene autonome Entscheide: im `session-status.md` dokumentieren + ins `decision-log.md` übertragen — eigene autonome MED- und Weg-Entscheide zusätzlich in den „ungemeldet"-Backlog.
+Bei **jedem** TaskResult-Eingang zusätzlich (Regime: `agent-system/decision-classification-policy.md`): (a) Sichtung der Pflicht-Sektionen — mechanischer Mindest-Check: „Autonome Entscheidungen (D-LOW)" + „Autonome MED-Entscheide (Subdomain)" vorhanden + Domain-Listen-Abgleich je Eintrag (kein HIGH-Domain-Bezug, kein Ask-First-/Never-Verstoß) + **Subdomain-Abgleich je `MED-auto`-Eintrag** (SD-Tag wörtlich gegen die B1-Liste; Fehlgriff → TaskResult-Echo + Finding, zählt auf den B4-Rücknahme-Trigger); (b) Übertrag jeder autonomen Agent-Entscheidung als Einzeiler in die aktive Monatsdatei des append-only Kontroll-Logs `agent-system/decision-log/<YYYY-MM>.md` — Schreibweg `scripts/agent-system/append-decision.sh` (D-Klasse `D-LOW`, `MED-auto (SD-n)` bzw. `WEG-auto`); (c) Melde-Backlog pflegen: `MED-auto`- und `WEG-auto`-Entscheide in der `session-status.md`-Header-Zeile „Autonome Entscheide ungemeldet (MED/WEG)" bis zum Briefing führen — **selbstheilende Gegenprobe**: Abgleich decision-log `MED-auto`/`WEG-auto` seit letztem Briefing vs. Backlog. Einzel-Fehlklassifizierung → Rückmeldung an den Agenten (TaskResult-Echo); systematisch → Prozessverstoß/GCR. Stichproben-Prüfung nur für D-Tags eskalierter Fragen. Orchestrator-eigene autonome Entscheide: im `session-status.md` dokumentieren + ins Decision-Log übertragen — eigene autonome MED- und Weg-Entscheide zusätzlich in den „ungemeldet"-Backlog.
 
 ## Pflicht: Session-Kontinuität
 
 Bei Session-Start: `agent-system/agents/orchestrator/session-status.md` lesen. Bei jeder Statusänderung (Agent fertig, Teilschritt abgeschlossen, Entscheidung getroffen): Datei aktualisieren. Bei Session-Ende: aktuellen Stand + offene Punkte + nächste Schritte dokumentieren.
 
-Regeln: `agent-system/session-continuity-policy.md` — inkl. Session-Plan-Pflicht am Start, Status-Rotation (>1200 Z./Monats-Turnus) und Kontext-Budget-Regel (~70 %-Schwelle + Spawn-Freeze B1, `agent-system/subagent-orchestration-policy.md` §Spawn-Regeln).
+Regeln: `agent-system/session-continuity-policy.md` — inkl. Session-Plan-Pflicht am Start, Status-Rotation (15.000 B / 1.200 Z. / Monats-Turnus; Mechanik `scripts/agent-system/rotate-session-status.sh`) und Kontext-Budget-Regel (~70 %-Schwelle + Spawn-Freeze B1, `agent-system/subagent-orchestration-policy.md` §Spawn-Regeln).
 
 ## Pflicht: Wissenssicherung
 

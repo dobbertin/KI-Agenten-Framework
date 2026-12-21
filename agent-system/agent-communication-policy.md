@@ -69,7 +69,9 @@ Use this naming pattern (mit Typ-Token, GCR-2026-10-25-017):
 
 `YYYYMMDD-HHMMSS-from-<source-agent>-to-<target-agent>-<msgtype>-<short-topic>.md`
 
-`<msgtype>` ist der Message-Type als lowercase-Token (`taskassignment`, `taskresult`, `reviewrequest`, `addendum`, …) — er macht die Nachrichtenart im Dateinamen selektierbar (u.a. für die `.gitignore`-Negationsmuster der Mailbox-Persistenz). Bestehende Dateien ohne Typ-Token bleiben gültig (Altbestand, bleibt ignored).
+`<msgtype>` ist der Message-Type als lowercase-Token (`taskassignment`, `taskresult`, `reviewrequest`, `addendum`, …) — er macht die Nachrichtenart im Dateinamen selektierbar. Bestehende Dateien ohne Typ-Token bleiben gültig (Altbestand).
+
+**Message-ID-Erzeugung nur über Skript:** Die Timestamp-Komponente der Message ID wird mit `scripts/agent-system/new-message-id.sh <typ-token> <source> <target> <topic>` aus der echten Systemzeit erzeugt — erfundene IDs (menschlich geratene Timestamps) sind ein Qualitätsdefekt (Kollisionen, Sortier-Bruch). Das Skript validiert den Typ-Token gegen die obenstehende Typenliste.
 
 Example:
 
@@ -106,7 +108,16 @@ Regime und Klassen-Definitionen: `agent-system/decision-classification-policy.md
 1. **D-Tag je Entscheidung**: jede Entscheidungs-Anforderung an den Menschen (OQ, Entscheidungs-Briefing, Freigabe) trägt `D-Klasse: LOW|MED|HIGH` + 1-Zeilen-Begründung — je Entscheidung, nicht je Nachricht. Format-Feld im `message-template.md`.
 2. **TaskResult-Pflicht-Sektion**: jedes TaskResult enthält die Sektion „Autonome Entscheidungen (D-LOW)" — **immer vorhanden**, Inhalt `keine` erlaubt. Je Eintrag: was + 1-Zeilen-Begründung (bei konventionsgebundenen Namen: Konventionsquelle zitieren). LOW-Log-Vehikel des Orchestrators (kein TaskResult): `agent-system/agents/orchestrator/session-status.md`.
 3. **QS-Melde-Pflicht**: QS-Agenten melden aufgefallene Fehlklassifizierung als Finding — „Zweifel → melden"; das Verschweigen eines potenziellen Befundes ist nie D-LOW.
-4. **Orchestrator-Verifikation**: LOW-Log-Sichtung bei jedem TaskResult-Eingang + Übertrag autonomer Entscheide ins append-only Kontroll-Log `agent-system/decision-log.md` (Pflichten 5+7 der Policy; Durchsetzung in `agents/orchestrator/AGENTS.md` §TaskResult-Verifikation).
+4. **Orchestrator-Verifikation**: LOW-Log-Sichtung bei jedem TaskResult-Eingang + Übertrag autonomer Entscheide in die aktive Monatsdatei des append-only Kontroll-Logs `agent-system/decision-log/<YYYY-MM>.md` — Schreibweg `scripts/agent-system/append-decision.sh`, Konvention: `agent-system/decision-log.md` (Pflichten 5+7 der Policy; Durchsetzung in `agents/orchestrator/AGENTS.md` §TaskResult-Verifikation).
+
+## Frontier-Tiefenprüfung per Mensch-Relay (GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-21-097f)
+
+Fachlich kritische Tiefenprüfungsaufgaben (Security-Fix-Design, Root-Cause-Analysen, gravierende Design-Reviews, kritische QS-Befunde mit hohem Schadenspotenzial) können über den **Mensch-Relay-Mechanismus** an ein Frontier-Modell außerhalb der Framework-Plattform (z. B. GPT/Opus-Web) extern verifiziert werden:
+
+- **Trigger:** fachlich kritische Tiefenprüfung — keine mechanischen Prüfungen (Lint, Validator, Drift-Check sind kein Trigger), keine Routine-Tasks.
+- **Ablauf:** Der Orchestrator benachrichtigt den Menschen mit einem **vollständigen Relay-Prompt**: Kontext inline (kompletter Sachverhalt + relevante Dateiauszüge), keine Datei-Verweise als Stellvertreter (das Frontier-Modell hat keinen Repo-Zugriff), explizite Aufgabe + erwartete Antwortstruktur. Der Mensch kopiert den Prompt in das Frontier-Tool und relaiert das Ergebnis zurück.
+- **Status des Ergebnisses:** externe fachliche Referenz **ohne Autoritäts-Charakter** — Gegenprobe im Framework (Orchestrator oder QS-Agent) bleibt Pflicht; keine Regel- oder Entscheidungs-Delegation ans Frontier-Modell; Skepsis-Disziplin gilt unverändert.
+- **Kein Agent/Profil/Spawn:** Frontier-Tiefenprüfung ist kein Subagent-Task — es gibt kein Profil und keinen Spawn; die Umsetzung läuft ausschließlich über den Menschen als Relay.
 
 ## Knowledge Handoff Rule
 
@@ -146,7 +157,7 @@ Agents must not:
 
 ## Versionierung von Nachrichten
 
-Konkrete Nachrichten in `inbox/`, `outbox/` und `archive/` sind Runtime-Zustand; im Framework-Produkt werden nur die `.gitkeep`-Dateien der Mailbox-Ordner versioniert.
+Konkrete Nachrichten in `inbox/`, `outbox/` und `archive/` werden **vollständig versioniert** (Audit-Persistenz, GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-21-097d): alle Mailbox-Nachrichten sind getrackt — eine Typ-Token-Positivliste existiert nicht mehr. Kompensationspflicht: **Secret-Scan vor jedem Commit** (auch delegiertem) — `agent-system/preflight-checklist.md` + `agent-system/git-delegation-policy.md`.
 
 Details: `agent-system/message-routing-policy.md` §Versionierung von Nachrichten.
 

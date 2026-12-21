@@ -23,4 +23,4 @@ Kandidaten werden nach `agent-system/skill-policy.md` geführt. Projektspezifisc
 
 ## Mirror-Hinweis
 
-Die aktiven Skill-Inhalte werden in `.windsurf/skills/` und `.agents/skills/` gespiegelt. Bei Divergenz gilt bis zur Bereinigung die jeweils plattformaktive Kopie; Drift ist als Befund zu melden.
+Die aktiven Skill-Inhalte werden in `.windsurf/skills/`, `.agents/skills/` und `.zcode/skills/` gespiegelt (3-Wege-Spiegel, GCR-2026-12-21-010). Bei Divergenz gilt bis zur Bereinigung die jeweils plattformaktive Kopie; Drift ist als Befund zu melden (Check: `scripts/agent-system/sync-profiles.sh --check`).

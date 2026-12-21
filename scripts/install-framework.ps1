@@ -38,7 +38,7 @@ param(
   [string]$Target,
   [string]$ProjectName,
   [ValidateSet("greenfield","brownfield")][string]$Type,
-  [ValidateSet("devin","windsurf","both","copilot","cline","claude","generic","dsh")][string]$Platform,
+  [ValidateSet("devin","windsurf","both","copilot","cline","claude","generic","dsh","zcode")][string]$Platform,
   [Nullable[bool]]$Subagents = $null,
   [string]$WikiPath,
   [string]$GitHubUrl,
@@ -121,10 +121,11 @@ if (-not $Type) {
   $Type = if ($t -match '^g') { "greenfield" } else { "brownfield" }
 }
 if (-not $Platform) {
-  $p = Ask "Plattform: devin / windsurf / copilot / cline / claude / dsh / generic / beides" "devin"
+  $p = Ask "Plattform: devin / windsurf / zcode / copilot / cline / claude / dsh / generic / beides" "devin"
   $Platform = switch -Regex ($p) {
     '^b'    { "both"; break }
     '^w'    { "windsurf"; break }
+    '^z'    { "zcode"; break }
     '^cop'  { "copilot"; break }
     '^clau' { "claude"; break }
     '^cli'  { "cline"; break }
@@ -151,7 +152,7 @@ if ($DryRun) { Info "DRY-RUN — es wird nichts geschrieben" }
 Step "Validierung"
 if (-not (Test-Path "$Source\agent-system\AGENTS.md")) { throw "Quell-Framework nicht gefunden: $Source" }
 Done "Quell-Framework: $Source"
-if ($Subagents -and $Platform -notin @("devin","both")) {
+if ($Subagents -and $Platform -notin @("devin","both","zcode")) {
   Info "Profile werden als Referenz/Custom Agents gelegt — Subagent-Spawn-Mechanismus ist harness-abhaengig (T-INIT-002 verifiziert)"
 }
 if (-not (Test-Path $Target)) {
@@ -256,6 +257,12 @@ if ($Platform -eq "generic") {
   Robo "$Source\.windsurf\workflows" "$Target\.windsurf\workflows"  @()
   Done ".agents/skills + .windsurf/workflows (kanonische Referenz — Harness-Mapping via T-INIT-002)"
 }
+if ($Platform -eq "zcode") {
+  # ZCode: .zcode/ = native Ablage (agents/skills/commands) — Hot-Reload, AGENTS.md nativ
+  Robo "$Source\.zcode"              "$Target\.zcode"              @()
+  Robo "$Source\.agents"             "$Target\.agents"             @()
+  Done ".zcode/ (agents+skills+commands) + .agents/agents (kanonische Profile)"
+}
 if ($Platform -eq "dsh") {
   # .dsh/skills = dsh-skill-filesystem Prio-100-Root (verifiziert via Live-Test);
   # .agents/skills = Prio-200-Fallback + Cross-Harness
@@ -263,7 +270,7 @@ if ($Platform -eq "dsh") {
   Robo "$Source\.windsurf\workflows" "$Target\.windsurf\workflows"  @()
   Done ".dsh/skills (Prio 100) + .windsurf/workflows (Paste-Referenz)"
 }
-if ($Subagents) {
+if ($Subagents -and $Platform -ne "zcode") {
   Robo "$Source\.agents" "$Target\.agents" @()
   $profileMirror = switch ($Platform) {
     {$_ -in @("devin","both")} { "$Target\.devin\agents" }
@@ -285,7 +292,10 @@ Done "docs/ (5 Framework-Dateien + Dev-Chain-Template)"
 CopyFile "$Source\.gitattributes" "$Target\.gitattributes"
 CopyFile "$Source\scripts\validate-framework.ps1" "$Target\scripts\validate-framework.ps1"
 CopyFile "$Source\scripts\install-framework.ps1" "$Target\scripts\install-framework.ps1"
-Done ".gitattributes + scripts/ (inkl. install-framework.ps1 fuer -Repair im Ziel)"
+if (Test-Path "$Source\scripts\agent-system") {
+  Robo "$Source\scripts\agent-system" "$Target\scripts\agent-system" @()
+}
+Done ".gitattributes + scripts/ (inkl. install-framework.ps1 fuer -Repair im Ziel + agent-system-Baukasten)"
 
 # ---------- Schritt 2: Pfad-Substitution ----------
 
@@ -321,6 +331,7 @@ $wfPath = switch ($Platform) {
   "copilot" { ".github/prompts/" }
   "cline"   { ".cline/workflows/" }
   "claude"  { ".claude/commands/" }
+  "zcode"   { ".zcode/commands/" }
   default   { ".windsurf/workflows/" }
 }
 Substitute "$Target\agent-system\AGENTS.md" @{ [regex]::Escape(".windsurf/workflows/") = $wfPath }
@@ -347,12 +358,15 @@ $modeBlock = @"
 
 Subagent-First in Devin bei Profil-Match (``run_subagent``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``); der Multi-Chat-Workflow bleibt verbindlicher Fallback. Kommunikation läuft über Inbox/Outbox. Framework-Verbesserungen laufen über ``99_FrameworkVerbesserungen/``.
 "@
-$subagentCapable = ($Platform -in @("devin","both")) -and $Subagents
+$subagentCapable = ($Platform -in @("devin","both","zcode")) -and $Subagents
 if ($Platform -eq "dsh") {
   $modeBlock = $modeBlock -replace "Subagent-First in Devin bei Profil-Match \(``run_subagent``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``\); der Multi-Chat-Workflow bleibt verbindlicher Fallback\.", "Subagent-Spawn via dsh ``subagent``-Tool mit Rollen-AGENTS.md (Inbox-First, self-contained Prompts); der Multi-Chat-Workflow bleibt verbindlicher Fallback."
 }
-if (-not $subagentCapable -and $Platform -ne "dsh") {
-  $reason = if ($Platform -in @("devin","both")) { "deaktiviert (Opt-out)" } else { "nicht verfuegbar (run_subagent ist Devin-exklusiv; Profile ggf. als native Custom Agents nutzbar)" }
+if ($Platform -eq "zcode") {
+  $modeBlock = $modeBlock -replace "Subagent-First in Devin bei Profil-Match \(``run_subagent``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``\); der Multi-Chat-Workflow bleibt verbindlicher Fallback\.", "Subagent-First bei Profil-Match (ZCode: ``Agent``/``SendMessage``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``); der Multi-Chat-Workflow bleibt verbindlicher Fallback."
+}
+if (-not $subagentCapable -and $Platform -notin @("dsh","zcode")) {
+  $reason = if ($Platform -in @("devin","both")) { "deaktiviert (Opt-out)" } else { "nicht verfuegbar (run_subagent Devin / Agent-Spawn ZCode hier nicht verfuegbar; Profile ggf. als native Custom Agents nutzbar)" }
   $modeBlock = $modeBlock -replace "Subagent-First in Devin bei Profil-Match \(``run_subagent``, Inbox-First — Regeln: ``agent-system/subagent-orchestration-policy.md``\); der Multi-Chat-Workflow bleibt verbindlicher Fallback\.", "Subagent-Modus $reason — Multi-Chat-Workflow ist verbindlich."
 }
 

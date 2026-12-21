@@ -136,6 +136,28 @@ per eigener Freigabe (GCR).
   Registrierung agent-generierter Credentials im Credential-Register.
 - Preflight-Checkliste des Projekts ergänzen: „Live-Ops geplant? →
   Ops-Klasse + `Live-Ops-Freigabe`-Ticket-Feld prüfen, Whitelist einhalten".
+- **Paritäts-Pflicht vor Deploy-artigen Applies** (GCR-2026-12-14-088,
+  adaptiert): vor jedem Apply/Deploy-Ticket die Hash-Parität der
+  betroffenen Host-Artefakte gegen den Repo-Stand verifizieren
+  (z. B. SHA256-Tabelle ins Kommando-Log); Drift → Vorab-Healing statt
+  sichtbarem Apply-Fail.
+- **Evidenz-Ablage-Prinzip** (GCR-2026-12-14-090, adaptiert): Evidenz-
+  Artefakte (Screenshots, Logs, Hash-Listen) liegen nie in
+  Runner-/Tool-eigenen Output-Verzeichnissen, die je Lauf geleert werden
+  (z. B. `test-results/`) — deklariertes Evidenzverzeichnis nutzen.
+
+### Testobjekt-Sonderrechte und Freigabe-Token (GCR-2026-12-01-079 + GCR-2026-12-14-091, adaptiert)
+
+- Sonderrechte an Testobjekten (CRUD, Residue-Cleanup, temporäre
+  Test-Mitgliedschaften) sind keine Blanko-Whitelist-Erweiterung — sie
+  werden je Ticket als **maschinenprüfbares Freigabe-Token** im
+  `Live-Ops-Freigabe`-Feld deklariert: `key: allowed(<scope>)`.
+- Temporäre Test-Mitgliedschaften an Gates nur in der
+  **geringst-privilegierten** Gruppe, mit deklarierter Absicht
+  (`purpose=gate-probe`) und **Rückbau im selben Ticket**; Residuum
+  wird im TaskResult nachgewiesen.
+- Tokens gelten nur innerhalb des benannten Scopes — ein Scope-Überschritt
+  ist ein Freigabe-Verstoß, kein Interpretationsspielraum.
 
 ## Entfernen/Ändern von Services — Layer-Check
 

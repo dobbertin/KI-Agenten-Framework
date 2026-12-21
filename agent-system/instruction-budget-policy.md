@@ -10,20 +10,23 @@ Ziel ist, dass Agenten effizient arbeiten und nicht durch übermäßig lange Reg
 
 Kurze Regeln sind bessere Regeln.
 
-Research über 2.500+ Repositories zeigt: AGENTS.md-Dateien über 150 Zeilen liefern diminishing returns und erhöhen Inference-Kosten um 20-23% ohne bessere Agent-Performance.
+Mess-Einheit ist **Bytes** (`wc -c`), nicht Zeilen: Zeilen-Limits sind belegt unterlaufbar (viele kurze Zeilen ≈ kleiner Kontextkosten-Anteil); Bytes messen den tatsächlichen Kontext- und Kosteneffekt. (Umstellung per GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-12-21-097a.)
 
 ## Limits
 
 | Dateityp | Ziel | Harte Grenze |
 |---|---|---|
-| Root `AGENTS.md` | ≤ 150 Zeilen | 180 Zeilen |
-| agentenspezifische `AGENTS.md` | ≤ 150 Zeilen | 180 Zeilen |
-| Windsurf Workflows | < 12.000 Zeichen | 15.000 Zeichen |
-| Skills `SKILL.md` | ≤ 120 Zeilen | 150 Zeilen |
-| Policies | so kurz wie möglich, vollständig | 200 Zeilen |
-| Registry/Index-Dateien (z.B. `agent-registry.md`) | so kurz wie möglich, vollständig | 200 Zeilen |
+| Root `AGENTS.md` | ≤ 6.000 Bytes | 7.500 Bytes |
+| agentenspezifische `AGENTS.md` | ≤ 6.000 Bytes | 7.500 Bytes |
+| Skills `SKILL.md` | ≤ 6.000 Bytes | 7.500 Bytes |
+| Policies | ≤ 10.000 Bytes | 12.500 Bytes |
+| Registry/Index-Dateien (z.B. `agent-registry.md`) | ≤ 10.000 Bytes | 12.500 Bytes |
+| Workflows/Commands (`.windsurf/workflows/`, `.zcode/commands/`) | ≤ 12.000 Bytes | 15.000 Bytes |
+| Zeilenlänge (alle Dateitypen) | ≤ 200 Zeichen | 250 Zeichen |
 
-Messkonvention für alle Limit-Angaben: nicht-leere Zeilen (`Measure-Object -Line`).
+Messkonvention: Dateigröße in Bytes inkl. Frontmatter (`wc -c`); Zeilenlängen-Maximum je Datei zusätzlich. Skript-Anbindung: `scripts/agent-system/lint-agent-system.sh` prüft beide Werte (§Zeichen-Budgets).
+
+Skill-Ressourcen-Dateien (Supporting-Files im Skill-Ordner, lazy geladen): einzeln ≤ 10.000 Bytes als Orientierungswert — weich, keine harte Grenze wie `SKILL.md`; bei Überschreitung Auslagerungs-/Split-Disposition dokumentieren (GCR-2026-11-23-051).
 
 Skill-Ressourcen-Dateien (Supporting-Files im Skill-Ordner, lazy geladen): einzeln ≤ 200 nicht-leere Zeilen als Orientierungswert — weich, keine harte Grenze wie `SKILL.md`; bei Überschreitung Auslagerungs-/Split-Disposition dokumentieren (GCR-2026-11-23-051).
 
@@ -85,7 +88,7 @@ Auslagerungsziele:
 
 ## Governance-Prüfung bei Überschreitung
 
-### AGENTS.md über 150 Zeilen
+### AGENTS.md über Ziel-Wert (6.000 Bytes)
 
 Der Governance Agent prüft:
 
@@ -93,18 +96,28 @@ Der Governance Agent prüft:
 - ob die Überschreitung gerechtfertigt ist
 - ob Konsistenzprobleme entstehen würden
 
-**Pflicht-Audit-Checkliste (ab 150 Zeilen):** Bei jeder Prüfung ab 150 Zeilen ist zwingend eine Auslagerungs-Kandidatenliste zu erstellen. Kandidaten: Tabellen >5 Zeilen, Prozeduren >5 Schritte, Code-/Beispiel-Blöcke, Detail-Duplikate zu Policies.
+**Pflicht-Audit-Checkliste (ab Ziel-Wert):** Bei jeder Prüfung ab Ziel-Überschreitung ist zwingend eine Auslagerungs-Kandidatenliste zu erstellen. Kandidaten: Tabellen >5 Zeilen, Prozeduren >5 Schritte, Code-/Beispiel-Blöcke, Detail-Duplikate zu Policies.
 
-### AGENTS.md ab 170 Zeilen (Auslagerungs-Sperre)
+### Warnbereich ab 90 % der harten Grenze (Auslagerungs-Sperre)
 
-Ab 170 Zeilen dürfen keine neuen Inhalte mehr inline ergänzt werden (Ausnahme: Boundaries, Identität). Jede Ergänzung erfordert eine gleichzeitige Auslagerung mit Netto ≤0 Zeilen.
+Im Warnbereich dürfen keine neuen Inhalte mehr inline ergänzt werden (Ausnahme: Boundaries, Identität). Jede Ergänzung erfordert eine gleichzeitige Auslagerung/Kürzung mit Netto ≤ 0 Bytes.
 
-### AGENTS.md über 180 Zeilen (harte Grenze)
+### Über harte Grenze (neue Dateien)
+
+Neue Dateien dürfen die harte Grenze nicht überschreiten:
 
 - Governance Change Request erstellen
 - Auslagerungsempfehlung verpflichtend dokumentieren
 - menschliche Entscheidung einholen
 - keine Umstrukturierung ohne Freigabe
+
+### Bestands-Toleranz (Overlimit-Bestand)
+
+Bestehende Dateien, die die harte Grenze bereits überschreiten (z. B. große Policies aus dem Bestand), werden **nicht sofort gekürzt**:
+
+- **Netto ≤ 0 Bytes je Touch:** jede Erweiterung einer überlimiten Bestandsdatei erfordert eine gleichzeitige Kürzung/Auslagerung derselben Datei
+- Die Aufhol-Kürzung läuft als eigene geplante Welle (kein Sofort-Zwang, kein automatischer Regelverlust)
+- `scripts/agent-system/lint-agent-system.sh` meldet Overlimit-Bestand als Warnung mit Ist-Wert — Governance entscheidet über Aufhol-Termine
 
 ## Verboten
 
@@ -122,7 +135,7 @@ Agenten dürfen nicht:
 Wenn ein neuer Agent erstellt wird:
 
 1. Agent-spezifische `AGENTS.md` unter `agent-system/agents/<name>/AGENTS.md` erstellen
-2. ≤ 150 Zeilen einhalten
+2. ≤ 6.000 Bytes einhalten
 3. Nur projekt-/framework-spezifische Regeln
 4. Verweise auf zentrale Policies statt Duplikation
 5. Governance Agent prüft vor Freigabe
@@ -133,9 +146,9 @@ Wenn ein Agent erweitert wird:
 
 1. Prüfen ob die neuen Regeln in eine bestehende Policy ausgelagert werden können
 2. AGENTS.md nur ergänzen wenn die Regel agentenspezifisch ist
-3. Nach Ergänzung: Zeilenzahl prüfen, ggf. auslagern
-4. Governance Agent prüft bei Überschreitung von 150 Zeilen
+3. Nach Ergänzung: Byte-Zahl prüfen (`wc -c` bzw. Lint-Skript), ggf. auslagern
+4. Governance Agent prüft bei Überschreitung des Ziel-Werts
 
 ## Abschlussregel
 
-Effizienz durch Kürze. Kürze durch klare Trennung von AGENTS.md, Policy, Workflow, Skill und Wiki. 150 Zeilen als Best Practice, 180 als harte Grenze.
+Effizienz durch Kürze. Kürze durch klare Trennung von AGENTS.md, Policy, Workflow, Skill und Wiki. Bytes statt Zeilen als Mess-Einheit; Bestands-Toleranz für Altbestand, Netto ≤ 0 je Touch.

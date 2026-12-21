@@ -8,6 +8,10 @@ Träger der ≥2-Belege-Eskalations-Schwelle und des Turnus-Reviews. Regelwerk: 
 
 Rechtsgrundlage: GCR-2026-10-27-008 (Accepted adapt 2026-10-27; adaptiert aus OWS-Live-Betrieb).
 
+## Archivierung (GCR-2026-12-21-010, adaptiert aus OWS GCR-2026-11-28-077)
+
+Gelöste/entschiedene Einträge wandern bei der nächsten Pflege-Rotation ins Monats-Archiv `improvement-backlog.archive-<YYYY-MM>.md` (neue Datei je Monat, chronologisch, getrackt + durchsuchbar; IB-ID-Referenzen bleiben über die Archiv-Datei auflösbar). Status-Fortschreibungen bis zum Abschluss bleiben in der aktiven Datei. **Die ≥2-Belege-Schwelle zählt über die Archiv-Grenze hinweg** (Belege in Archiv und aktiver Datei werden gemeinsam gezählt). Das Review-Log wird bei Rotation auf die letzten ~3 Einträge gekappt; der Vollbestand wandert mit ins Archiv.
+
 ## Wer schreibt
 
 **Alle Agenten dürfen Einträge anlegen und Belege ergänzen** — die Datei ist nicht Orchestrator-owned.
@@ -47,10 +51,10 @@ Pro Eintrag eine Tabelle mit den Pflichtfeldern:
 | Severity | low |
 | Beleg-Zähler | 1 (Quelle: Repo-Audit IMPL T-IMPL-001, GCR-2026-10-27-008, 2026-10-27) |
 | Session-Liste | 2026-10-27 |
-| Status | open |
+| Status | gelöst (2026-12-21: Zeichen-Budget-Umstellung GCR-2026-12-21-010 — beide Dateien 12.174 B / 10.453 B, unter neuer harter Grenze 12.500 B) |
 | Owner | offen (Governance-Disposition) |
 | Schwelle erreicht | nein |
-| Nächster Schritt | Auslagerungs-Kandidatenliste je Policy beim nächsten Governance-/Policy-Touch; kein Sofort-Umbau (Vermerk in `instruction-budget-policy.md` §Governance-Prüfung) |
+| Nächster Schritt | kein weiterer (gelöst durch Budget-Mess-Einheiten-Umstellung; ggf. Kürzung beim nächsten Policy-Touch unter Netto ≤ 0) |
 
 ## Review-Log
 
