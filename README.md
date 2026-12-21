@@ -8,6 +8,16 @@ Das Framework soll später in Greenfield- und Bestandsprojekten eingesetzt werde
 
 Es enthält die wiederverwendbaren Artefakte des Frameworks, nicht das operative LLM-Wiki.
 
+## Schnellstart — kopieren, loslegen
+
+Das Framework ist **kein Framework zum Einlernen — es ist zum Kopieren**:
+
+1. **Repo klonen** (oder ZIP laden): `git clone https://github.com/dobbertin/KI-Agenten-Framework`
+2. **Agent beauftragen:** „Installiere das KI-Agenten-Framework für mein Projekt" — der Agent führt `scripts/install-framework.ps1` aus (kopiert, passt Pfade an, erzeugt Projekt-Regeln). Alternativ `INSTALL.md` Schritt für Schritt.
+3. **Fertig** — die Agenten-Umgebung lädt die Regeln automatisch (AGENTS.md + Markdown, keine Vendor-Lock-ins).
+
+**Modelle nach der Installation prüfen:** Agent-Profile können ein `model:`-Pin tragen (z. B. `.zcode/agents/` — dort ist ein Einheits-Pin hinterlegt, der **umgebungsspezifisch** ist und auf Euer Agenten-Konto zeigen muss). Einmal prüfen, damit keine ungewollt teuren Modelle laufen: `agent-system/model-whitelist.md` (§ZCode-Harness) + `docs/platform-compatibility.md`.
+
 ## Architekturprinzip
 
 Dieses Projekt trennt strikt zwischen:
@@ -113,9 +123,11 @@ Detailstand: `docs/current-framework-status.md`. Repo-Check: `scripts/validate-f
 ## Lizenz
 
 Open Source unter **AGPL-3.0** (`LICENSE`) — frei nutzbar unter AGPL-Bedingungen.
+Die interne Nutzung ist auch in geschlossenen Unternehmensprojekten durch die
+AGPL vollständig abgedeckt — keine Lizenz erforderlich.
 
-Kommerzielle Nutzung außerhalb der AGPL-Bedingungen (insbesondere Einbau in
-eigene Produkte oder Nutzung ohne AGPL-Compliance) über separate Lizenz:
+Kommerzielle Lizenz für Szenarien außerhalb der AGPL-Bedingungen — Einbau in
+eigene Produkte oder Weitergabe ohne Copyleft-Pflichten — über separate Lizenz:
 siehe `COMMERCIAL-LICENSE.md` (ab 29 €/Monat Starter, 199 €/Monat Business —
 reine Abos, kein Lifetime-Angebot, kein Probe-Abo). B2B-Beschaffung per
 formellem Angebot + Rechnung auf Anfrage möglich (Details in

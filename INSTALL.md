@@ -124,6 +124,13 @@ brauchst sie gleich:
 > Orchestrator-Prompt enthält **T-INIT-002** (Harness-Verifikation bzw.
 > bei `generic` verbindliche Recherche + Adapterbau).
 > Details: `docs/platform-compatibility.md`.
+>
+> **Modell-Pins prüfen:** Agent-Profile können ein `model:`-Pin tragen
+> (z. B. `.zcode/agents/` mit einem Einheits-Pin). Der Pin ist
+> **umgebungsspezifisch** und muss auf Euer Agenten-Konto zeigen —
+> nach der Installation einmal prüfen/ersetzen, damit keine ungewollt
+> teuren Modelle laufen. Regeln: `agent-system/model-whitelist.md`
+> (§ZCode-Harness), `docs/platform-compatibility.md`.
 
 ---
 

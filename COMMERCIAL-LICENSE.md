@@ -3,10 +3,17 @@
 ## Modell: AGPL-3.0 Dual Licensing
 
 Das Framework ist Open Source unter **AGPL-3.0** (`LICENSE`). Kostenlos —
-für jeden, für immer, unter AGPL-Bedingungen. Wer AGPL-Konformität nicht
-wünscht (insbesondere **Einbau in ein eigenes Produkt** ohne Offenlegung
-des eigenen Quellcodes, oder **unternehmensinterne Nutzung ohne
-AGPL-Compliance**), erwirbt eine separate kommerzielle Lizenz.
+für jeden, für immer, unter AGPL-Bedingungen. **Die AGPL deckt auch die
+interne Nutzung in Unternehmen vollständig ab**: Wer das Framework in
+geschlossenen internen Projekten einsetzt, ändert oder erweitert, braucht
+dafür weder Quelloffenlegung noch eine kommerzielle Lizenz.
+
+Eine kommerzielle Lizenz ist nur für Szenarien nötig, die über die
+AGPL-Bedingungen hinausgehen — insbesondere **Weitergabe oder Einbau in
+ein eigenes Produkt** ohne Copyleft-Verpflichtung, **§13-Netzwerknutzung**
+(veränderte Version, mit der Nutzer remote interagieren), oder wenn
+formale B2B-Vertragskonditionen (Angebot, Rechnung, definierter Scope)
+gewünscht sind.
 
 ## Preisstaffel (flat, nicht pro Sitz)
 
@@ -51,16 +58,22 @@ Business 2.000 €/Jahr (entspricht 2 Monaten frei).
 
 **Muss ich die kommerzielle Lizenz kaufen, wenn ich das Framework nutze?**
 Nein — AGPL-3.0 ist kostenlos und für die meisten Open-Source- und
-Forschungsprojekte ausreichend. Eine kommerzielle Lizenz ist nur nötig,
-wenn die AGPL-Bedingungen nicht tragbar sind.
+Forschungsprojekte ausreichend. **Auch die interne Nutzung in
+Unternehmen ist durch AGPL vollständig abgedeckt** — geschlossene
+Projekte, veränderte Versionen, keine Veröffentlichung: alles erlaubt,
+ohne Lizenz. Eine kommerzielle Lizenz ist nur nötig, wenn die
+AGPL-Bedingungen nicht tragbar sind.
 
 **Wann ist die kommerzielle Lizenz nötig?**
 
-- Nutzung in einem **geschlossenen Unternehmensprojekt** ohne
-  AGPL-Quelloffenlegung (interner Betrieb ohne OSS-Veröffentlichung)
-- **Einbau in ein eigenes Produkt** (OEM/Weitervertrieb — AGPL würde die
-  Offenlegung des Gesamtprodukts erfordern)
-- Teams, die AGPL-Compliance intern nicht abbilden können oder wollen
+- **Einbau in ein eigenes Produkt oder Weitergabe** ohne
+  Copyleft-Verpflichtung (AGPL würde die Offenlegung des
+  Gesamtprodukts erfordern)
+- **§13-Netzwerknutzung**: eine veränderte Version, mit der Nutzer über
+  ein Netz interagieren — AGPL verlangt dann Quelloffenlegung; die
+  kommerzielle Lizenz ersetzt das
+- **Formale B2B-Konditionen**: Angebot, Rechnung, Vertrag mit definiertem
+  Scope — praktisch für die Beschaffung, aber keine rechtliche Pflicht
 
 **Was die kommerzielle Lizenz nicht ist:**
 

@@ -292,10 +292,12 @@ Done "docs/ (5 Framework-Dateien + Dev-Chain-Template)"
 CopyFile "$Source\.gitattributes" "$Target\.gitattributes"
 CopyFile "$Source\scripts\validate-framework.ps1" "$Target\scripts\validate-framework.ps1"
 CopyFile "$Source\scripts\install-framework.ps1" "$Target\scripts\install-framework.ps1"
+CopyFile "$Source\LICENSE" "$Target\LICENSE"
+CopyFile "$Source\COMMERCIAL-LICENSE.md" "$Target\COMMERCIAL-LICENSE.md"
 if (Test-Path "$Source\scripts\agent-system") {
   Robo "$Source\scripts\agent-system" "$Target\scripts\agent-system" @()
 }
-Done ".gitattributes + scripts/ (inkl. install-framework.ps1 fuer -Repair im Ziel + agent-system-Baukasten)"
+Done ".gitattributes + LICENSE/COMMERCIAL-LICENSE + scripts/ (inkl. install-framework.ps1 fuer -Repair im Ziel + agent-system-Baukasten)"
 
 # ---------- Schritt 2: Pfad-Substitution ----------
 
