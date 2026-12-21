@@ -32,5 +32,8 @@ agent-knowledge-wiki/
 # Backup files
 *.bak-*
 
+# Interne Betriebs-Notizen (nicht für die Öffentlichkeit)
+INTERNAL-*.md
+
 # Personal IDE workspace configs
 *.code-workspace

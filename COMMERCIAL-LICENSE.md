@@ -24,7 +24,7 @@ Alle Preise sind **Endpreise** gemäß § 19 UStG (Kleinunternehmerregelung — 
 - Kontakt: **Daniel Dobbertin** — daniel@it-consulting-dobbertin.de — it-consulting-dobbertin.de
 - Betreff: „Kommerzielle Lizenz KI-Agenten-Framework"
 - Bitte angeben: Unternehmen/Name, Einsatzszenario (Produkt-Einbau / interne Nutzung), gewünschter Starttermin.
-- Zahlung: **Rechnung per E-Mail, Überweisung** (Payment-Links via Stripe folgen später).
+- Zahlung: **Rechnung per E-Mail, Überweisung**; Online-Abo-Zahlung (Stripe) über die Produktseite folgt.
 
 ## Vertragsvorlage (Kurzfassung — je Lizenznehmer auszufüllen)
 
@@ -44,19 +44,3 @@ Das Modell ist bewusst auf Vertrauen gebaut — keine Key-Server, keine
 Copy-Protection. Die kommerzielle Lizenz wird als individueller Vertrag
 ausgestellt und ist die rechtsverbindliche Grundlage; dieses Dokument ist
 das Angebot, nicht der Vertrag.
-
-## Bezahl-/Betriebs-Hinweise für den Inhaber (kein Lizenztext)
-
-- **Bezahl-Seite:** Aktuell: Meldung per E-Mail, Abwicklung per Rechnung/Überweisung
-  (Kleinunternehmer — keine USt. ausgewiesen). Später: Stripe Payment Links
-  für Starter/Business + einfache Landing-Page; dann Impressum +
-  Datenschutzerklärung ergänzen (deutsche Pflichten bei kommerzieller
-  Webpräsenz).
-- **Aufbewahrung:** Rechnungen/Verträge 10 Jahre (GoBD/AO).
-- **Steuer/Gewerbe:** regelmäßige Lizenz-Einnahmen dem Finanzamt anzeigen
-  (Gewerblichkeit prüfen; Kleinunternehmerregelung §19 UStG kann relevant sein).
-- **CLA:** externe PRs nur mit obenstehender LICENSE-CLA-Regel annehmen —
-  bewahrt die Fähigkeit zur Dual-Lizenzierung.
-- **SPDX:** `AGPL-3.0-only` (bewusst „only", um später kontrolliert wechseln zu können).
-
-Stand: 2026-12-21 — AGPL-3.0 dual licensing beschlossen (Mensch-Entscheid). Veröffentlichung (Push + Repo public) = GitHub-Schreibaktion, Mensch-Freigabe.
