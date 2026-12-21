@@ -2,6 +2,15 @@
 
 ## Aktuelle Aufgabe
 
+**Stand 2026-12-21 (Session, 3. Block) — Kommerzielle Lizenz finalisiert + Stripe-Go-Live vorbereitet:**
+- **Mensch-Auftrag (Docker-Setup-Session, Devin):** Lizenz bereinigen, Repo public-ready, Direktkauf auf der Website (it-consulting-dobbertin.de).
+- **COMMERCIAL-LICENSE.md bereinigt** (`3b5c868`): interne Betriebsnotizen (Steuer/§19, GoBD, Stripe-Pläne) nach `INTERNAL-COMMERCIAL-OPS.md` (gitignored) ausgelagert — Datei enthält nur noch Angebot + Vertragsvorlage. CLA-Regel, SPDX `AGPL-3.0-only`, Preistaffel unverändert.
+- **Mensch-Entscheide (2026-12-21):** (a) **kein Trial** — AGPL-Version ist dauerhaft kostenlos, Probezeit war irreführend; Abo startet sofort, kündbar zum Periodenende. (b) **kein Support im Abo** — Lizenz = nur Nutzung + Updates während Laufzeit; Support/Beratung separat nach Aufwand/Kontingent. (c) **kein Lifetime-Angebot** (Variante C) — explizit kommuniziert.
+- **Umgesetzt:** `f23ab6a` — Probe-Zeile aus Preistabelle entfernt, Vertragsvorlage neue Klausel 5 „Umfang & Support" (Lizenz nur Nutzung+Updates, Support separat), Melden-Sektion Stripe-Self-Service. `89a5df3` — „Kein Lifetime-Angebot"-Notiz nach Preistabelle.
+- **Stripe (Sandbox + Live via MCP):** 3 Produkte (Starter 29 €/Mo+290 €/Jahr, Business 199 €/Mo+2.000 €/Jahr, Supporter 4,99 €/Mo+9,99 € einmalig), 6 Payment Links live (`buy.stripe.com/...` ohne `test_`), kein Trial, `card`-only, §19-UStG-Invoice-Footer + IBAN-Alternative, Customer Portal live konfiguriert (Kündigung at_period_end). Details + Link-IDs: `Docker-Setup/docs/handoff.md` Nachtrag 8.
+- **Website (andere Repo):** `products.ts` Live-URLs, AGB §11 Lizenz/Support/Lifetime-Klauseln, neue FAQs. Deploy steht aus.
+- **Offen:** Push (diese 3+1 Commits) → Repo public schalten = Mensch-Freigabe; Website-Deploy; Stripe-Dashboard-Rest (Public Details, Statement Descriptor, Invoice-Template, Payouts); erster echter Kauf → Lizenz-Fulfillment (Vertrag + Repo-Zugang).
+
 **Stand 2026-12-21 (Session) — OWS Sync-back Bundle 3 / GCR-010 umgesetzt (Working Tree):**
 - Mensch-Auftrag: „Übernimm die Verbesserungen" aus D:\Arbeit\Open Workspace Stack → GCR-2026-12-21-010 (volles generisches Delta seit GCR-009, projektspezifische Aktivdetails ausgeschlossen — Umfang wie GCR-008/009).
 - Triage via 3 read-only Explore-Spawns (GCR-075–086, ZCode-Harness GCR-082/083, GCR-087–097+Struktur) — 23 OWS-GCRs + Struktur-Disposition vollständig im GCR-Inventar.
