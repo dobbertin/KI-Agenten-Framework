@@ -1,34 +1,60 @@
 # Kommerzielle Lizenz — KI-Agenten-Framework
 
-## Angebot
+## Modell: AGPL-3.0 Dual Licensing
 
-| Nutzung | Preis |
-|---|---|
-| Privat, Ausbildung, Forschung, gemeinnützig, persönliche Projekte | **kostenlos** (PolyForm Noncommercial 1.0.0, siehe `LICENSE`) |
-| Kommerzielle Nutzung — insbesondere Einbau in ein eigenes Produkt oder Nutzung durch ein Unternehmen (auch intern) | **199 € / Monat**, Lizenz auf Anfrage |
+Das Framework ist Open Source unter **AGPL-3.0** (`LICENSE`). Kostenlos —
+für jeden, für immer, unter AGPL-Bedingungen. Wer AGPL-Konformität nicht
+wünscht (insbesondere **Einbau in ein eigenes Produkt** ohne Offenlegung
+des eigenen Quellcodes, oder **unternehmensinterne Nutzung ohne
+AGPL-Compliance**), erwirbt eine separate kommerzielle Lizenz.
+
+## Preisstaffel (flat, nicht pro Sitz)
+
+| Tier | Wer | Preis |
+|---|---|---|
+| **Starter** | Einzelentwickler, 1-Person-Firmen | **29 € / Monat** (oder 290 € / Jahr) |
+| **Business** | Unternehmen bis ~25 Personen | **199 € / Monat** (oder 2.000 € / Jahr — 2 Monate frei) |
+| **Enterprise / OEM** | Produkt-Einbau (Weitervertrieb im eigenen Produkt), >25 Personen, maßgeschneidert | auf Anfrage |
+| **Probe** | alle Tiers | **30 Tage kostenlos**, danach entscheidet man |
 
 ## Melden
 
 - Kontakt: `<E-MAIL-ADRESSE EINTRAGEN>`
 - Betreff: „Kommerzielle Lizenz KI-Agenten-Framework"
-- Bitte angeben: Unternehmen, Einsatzszenario (Produkt-Einbau / interne Nutzung), gewünschter Starttermin.
+- Bitte angeben: Unternehmen/Name, Einsatzszenario (Produkt-Einbau / interne Nutzung), gewünschter Starttermin.
+- Zahlung: Rechnung (Firmen) oder Payment-Link (Stripe/PayPal) — siehe Bezahl-Hinweise unten.
 
-## Charakter dieses Modells
+## Vertragsvorlage (Kurzfassung — je Lizenznehmer auszufüllen)
 
-Dieses Lizenzmodell ist **bewusst auf Vertrauen gebaut**: Es gibt keine technische
-Durchsetzungs-Mechanik (Key-Server, Copy-Protection o. Ä.). Wer das Framework
-kommerziell nutzt, meldet sich freiwillig. Die kommerzielle Lizenz wird als
-individueller Vertrag ausgestellt (Lizenznehmer, Zeitraum, Scope) und ist erst
-dann die rechtsverbindliche Grundlage — dieses Dokument ist das Angebot, nicht
-der Vertrag.
+1. **Parteien:** Lizenzgeber (<INHABER>) und Lizenznehmer (<Unternehmen/Name>).
+2. **Lizenziertes Werk:** KI-Agenten-Framework (Repository-Stand zum Vertragsschluss, einschließlich Updates während der Laufzeit).
+3. **Einräumung:** nicht-exklusive, nicht-übertragbare Nutzung außerhalb der AGPL-Bedingungen für den genannten Scope (internes Unternehmen / Produkt <Name>), laufzeitbezogen.
+4. **Laufzeit & Preis:** <Monat/Jahr ab Startdatum>, Tier <Starter/Business/Enterprise>, monatlich/jährlich, zahlbar im Voraus; Kündigung zum Ende der Laufzeit.
+5. **Keine Gewährleistung** (wie AGPL §15/16); Haftung auf Vorsatz/grobe Fahrlässigkeit beschränkt.
+6. **AGPL-Schranke:** Diese Lizenz ist eine Zusatz-Erlaubnis zur AGPL-3.0; die AGPL bleibt für alle anderen Nutzer unverändert.
+7. **Gerichtsstand/Recht:** <eintragen, z. B. Deutschland, Wohnsitzgericht>.
 
-## Hinweise
+Beaufsichtigung: vorgefertigte Exemplare aufbewahren; pro Kunde nur Parteien/Scope/Laufzeit/Preis eintragen.
 
-- Mit dieser Lizenz ist das Framework **kein „Open Source" im OSI-Sinne**, sondern
-  „source-available, frei für nicht-kommerzielle Nutzung" — diese Bezeichnung
-  bitte auch in README/Kommunikation verwenden.
-- Alternative mit stärkerem Copyleft-Druck für Firmen (Dual-Licensing wie
-  MongoDB/Qt: AGPL-3.0 für alle + bezahlte kommerzielle Ausnahme) ist als
-  Option dokumentiert — Entscheid bleibt beim Inhaber (Follow-up GCR-Kandidat,
-  License-Agent-Review vor Veröffentlichung empfohlen).
-- Stand: 2026-12-21 — Entwurf, nicht veröffentlicht (Veröffentlichung = GitHub-Schreibaktion, Mensch-Freigabe).
+## Vertrauens-Charakter
+
+Das Modell ist bewusst auf Vertrauen gebaut — keine Key-Server, keine
+Copy-Protection. Die kommerzielle Lizenz wird als individueller Vertrag
+ausgestellt und ist die rechtsverbindliche Grundlage; dieses Dokument ist
+das Angebot, nicht der Vertrag.
+
+## Bezahl-/Betriebs-Hinweise für den Inhaber (kein Lizenztext)
+
+- **Bezahl-Seite:** Minimal reicht — README-Sektion + E-Mail; später eine
+  einfache Landing-Page. Am schnellsten: **Stripe Payment Links** (kein
+  eigener Shop-Code) für Starter/Business + Rechnungsoption für Firmen.
+  Impressum + Datenschutzerklärung nicht vergessen (deutsche Pflichten bei
+  kommerzieller Webpräsenz).
+- **Aufbewahrung:** Rechnungen/Verträge 10 Jahre (GoBD/AO).
+- **Steuer/Gewerbe:** regelmäßige Lizenz-Einnahmen dem Finanzamt anzeigen
+  (Gewerblichkeit prüfen; Kleinunternehmerregelung §19 UStG kann relevant sein).
+- **CLA:** externe PRs nur mit obenstehender LICENSE-CLA-Regel annehmen —
+  bewahrt die Fähigkeit zur Dual-Lizenzierung.
+- **SPDX:** `AGPL-3.0-only` (bewusst „only", um später kontrolliert wechseln zu können).
+
+Stand: 2026-12-21 — AGPL-3.0 dual licensing beschlossen (Mensch-Entscheid). Veröffentlichung (Push + Repo public) = GitHub-Schreibaktion, Mensch-Freigabe.
