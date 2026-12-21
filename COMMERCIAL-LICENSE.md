@@ -15,7 +15,6 @@ AGPL-Compliance**), erwirbt eine separate kommerzielle Lizenz.
 | **Starter** | Einzelentwickler, 1-Person-Firmen | **29 € / Monat** (oder 290 € / Jahr) |
 | **Business** | Unternehmen bis ~25 Personen | **199 € / Monat** (oder 2.000 € / Jahr — 2 Monate frei) |
 | **Enterprise / OEM** | Produkt-Einbau (Weitervertrieb im eigenen Produkt), >25 Personen, maßgeschneidert | auf Anfrage |
-| **Probe** | alle Tiers | **30 Tage kostenlos**, danach entscheidet man |
 
 Alle Preise sind **Endpreise** gemäß § 19 UStG (Kleinunternehmerregelung — keine USt. ausgewiesen).
 
@@ -23,8 +22,9 @@ Alle Preise sind **Endpreise** gemäß § 19 UStG (Kleinunternehmerregelung — 
 
 - Kontakt: **Daniel Dobbertin** — daniel@it-consulting-dobbertin.de — it-consulting-dobbertin.de
 - Betreff: „Kommerzielle Lizenz KI-Agenten-Framework"
-- Bitte angeben: Unternehmen/Name, Einsatzszenario (Produkt-Einbau / interne Nutzung), gewünschter Starttermin.
-- Zahlung: **Rechnung per E-Mail, Überweisung**; Online-Abo-Zahlung (Stripe) über die Produktseite folgt.
+- Self-Service: Starter/Business-Abos sind auch direkt über die Produktseite buchbar (Stripe); Enterprise/OEM läuft weiterhin über den Kontakt.
+- Zahlung: Stripe-Abo (Karte) oder Rechnung per E-Mail/Überweisung.
+- Hinweis: Das Abo umfasst nur die Lizenznutzung inkl. Updates während der Laufzeit — Support und Beratungsleistungen sind separat nach Aufwand buchbar.
 
 ## Vertragsvorlage (Kurzfassung — je Lizenznehmer auszufüllen)
 
@@ -32,9 +32,10 @@ Alle Preise sind **Endpreise** gemäß § 19 UStG (Kleinunternehmerregelung — 
 2. **Lizenziertes Werk:** KI-Agenten-Framework (Repository-Stand zum Vertragsschluss, einschließlich Updates während der Laufzeit).
 3. **Einräumung:** nicht-exklusive, nicht-übertragbare Nutzung außerhalb der AGPL-Bedingungen für den genannten Scope (internes Unternehmen / Produkt <Name>), laufzeitbezogen.
 4. **Laufzeit & Preis:** <Monat/Jahr ab Startdatum>, Tier <Starter/Business/Enterprise>, monatlich/jährlich, zahlbar im Voraus; Kündigung zum Ende der Laufzeit.
-5. **Keine Gewährleistung** (wie AGPL §15/16); Haftung auf Vorsatz/grobe Fahrlässigkeit beschränkt.
-6. **AGPL-Schranke:** Diese Lizenz ist eine Zusatz-Erlaubnis zur AGPL-3.0; die AGPL bleibt für alle anderen Nutzer unverändert.
-7. **Gerichtsstand/Recht:** <eintragen, z. B. Deutschland, Wohnsitzgericht>.
+5. **Umfang & Support:** Die Lizenz umfasst nur die Nutzung des Frameworks im vereinbarten Scope inkl. Updates während der Laufzeit. Support-, Wartungs- und Implementierungsleistungen sind nicht enthalten und werden separat nach Aufwand erbracht.
+6. **Keine Gewährleistung** (wie AGPL §15/16); Haftung auf Vorsatz/grobe Fahrlässigkeit beschränkt.
+7. **AGPL-Schranke:** Diese Lizenz ist eine Zusatz-Erlaubnis zur AGPL-3.0; die AGPL bleibt für alle anderen Nutzer unverändert.
+8. **Gerichtsstand/Recht:** <eintragen, z. B. Deutschland, Wohnsitzgericht>.
 
 Beaufsichtigung: vorgefertigte Exemplare aufbewahren; pro Kunde nur Parteien/Scope/Laufzeit/Preis eintragen.
 
