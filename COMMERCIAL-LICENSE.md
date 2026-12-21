@@ -18,6 +18,8 @@ AGPL-Compliance**), erwirbt eine separate kommerzielle Lizenz.
 
 Alle Preise sind **Endpreise** gemäß § 19 UStG (Kleinunternehmerregelung — keine USt. ausgewiesen).
 
+**Kein Lifetime-Angebot:** Die kommerzielle Lizenz ist ausschließlich als Abonnement erhältlich (monatlich oder jährlich). Einmalkäufe und unbefristete Lizenzen werden nicht angeboten — die Lizenzpreisgestaltung ist an die laufende Weiterentwicklung des Frameworks gekoppelt.
+
 ## Melden
 
 - Kontakt: **Daniel Dobbertin** — daniel@it-consulting-dobbertin.de — it-consulting-dobbertin.de
