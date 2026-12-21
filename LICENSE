@@ -15,7 +15,9 @@ siehe COMMERCIAL-LICENSE.md (ab 29/199 €/Monat, auf Anfrage).
 
 Beiträge (PRs) werden nur unter Annahme folgender Regel angenommen: Der
 Beitragende überträgt/erteilt das Recht, den Beitrag auch unter anderen
-Lizenzen (insbesondere kommerziell) zu vertreiben (CLA-Prinzip).
+Lizenzen (insbesondere kommerziell) zu vertreiben. Externe Beiträge
+erfordern einen DCO-Sign-off (`Signed-off-by:`-Zeile im Commit) gemäß
+CONTRIBUTING.md.
 
 Die vollständigen Bedingungen der AGPL-3.0 folgen im Originaltext:
 
