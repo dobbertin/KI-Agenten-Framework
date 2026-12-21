@@ -7,11 +7,13 @@ Dieses Framework steht unter der GNU Affero General Public License v3
 (AGPL-3.0-only). Es ist freie Software: Sie dürfen es nutzen, ändern und
 weitergeben unter den Bedingungen der AGPL-3.0 (Text unten).
 
-KOMMERZIELLE LIZENZ (Dual Licensing): Wer das Framework unter anderen als
-den AGPL-Bedingungen nutzen möchte — insbesondere den Einbau in ein
-eigenes Produkt oder die Nutzung in einem Unternehmen ohne AGPL-Konformität
-des eigenen Produkts — erwirbt eine separate kommerzielle Lizenz:
-siehe COMMERCIAL-LICENSE.md (ab 29/199 €/Monat, auf Anfrage).
+KOMMERZIELLE LIZENZ (Dual Licensing): Eine separate kommerzielle Lizenz
+ist nur erforderlich, wenn Sie das Framework außerhalb der AGPL-Bedingungen
+weitergeben, in ein eigenes Produkt einbauen oder eine veränderte Version
+über ein Netzwerk anbieten möchten, ohne den Quellcode offenzulegen.
+Die interne Nutzung — auch in geschlossenen Unternehmensprojekten — ist
+durch die AGPL abgedeckt.
+Details: siehe COMMERCIAL-LICENSE.md (ab 29/199 €/Monat, auf Anfrage).
 
 Beiträge (PRs) werden nur unter Annahme folgender Regel angenommen: Der
 Beitragende überträgt/erteilt das Recht, den Beitrag auch unter anderen
