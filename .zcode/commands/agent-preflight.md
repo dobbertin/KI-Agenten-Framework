@@ -55,7 +55,7 @@ Use before:
 
 8. If doing wiki work, verify the target is the Obsidian wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+install-specific — canonical source: `agent-system/runtime-context.md`
 
 9. Confirm whether human approval is required.
 10. If any check fails, stop and report.

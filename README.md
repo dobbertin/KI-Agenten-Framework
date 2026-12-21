@@ -31,9 +31,7 @@ Dieses Repository enthält:
 
 ## Obsidian LLM-Wiki
 
-Das kanonische LLM-Wiki liegt unter:
-
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+Das kanonische LLM-Wiki liegt unter einem **install-spezifischen Pfad**, der bei der Installation (`install-framework.ps1`, Frage „Obsidian-Wiki-Pfad") gewählt wird. Der Standard-Pfad des Quell-Frameworks ist in `agent-system/runtime-context.md` hinterlegt und wird dabei ersetzt — er ist kein Pflichtpfad.
 
 Dort liegen:
 
@@ -87,7 +85,7 @@ Verarbeitete Nachrichten müssen nach `archive/` verschoben werden. Blockierte N
 
 Beim Senden gilt das Delivery Model: Source-Outbox + Target-Inbox mit identischer Message ID. Source-Outbox bleibt als Sendenachweis erhalten.
 
-Mailbox-Ordner gehören zum Framework. Konkrete Nachrichten werden als Audit-Persistenz mit versioniert (Secret-Scan vor jedem Commit ist Pflicht).
+Mailbox-Ordner gehören zum Framework. Konkrete Nachrichten werden als Audit-Persistenz mit versioniert — Secret-Scan ist Pflicht: `bash scripts/agent-system/secret-scan.sh` (lokal) bzw. automatisch im CI-Workflow `framework-checks`.
 
 ## Menschliche Arbeitsabläufe
 
@@ -118,7 +116,9 @@ Open Source unter **AGPL-3.0** (`LICENSE`) — frei nutzbar unter AGPL-Bedingung
 
 Kommerzielle Nutzung außerhalb der AGPL-Bedingungen (insbesondere Einbau in
 eigene Produkte oder Nutzung ohne AGPL-Compliance) über separate Lizenz:
-siehe `COMMERCIAL-LICENSE.md` (ab 29 €/Monat Starter, 199 €/Monat Business,
-30 Tage Probe).
+siehe `COMMERCIAL-LICENSE.md` (ab 29 €/Monat Starter, 199 €/Monat Business —
+reine Abos, kein Lifetime-Angebot, kein Probe-Abo). B2B-Beschaffung per
+formellem Angebot + Rechnung auf Anfrage möglich (Details in
+`COMMERCIAL-LICENSE.md` §Beschaffung & Zahlung).
 
 Kontakt: Daniel Dobbertin — daniel@it-consulting-dobbertin.de — [it-consulting-dobbertin.de](https://it-consulting-dobbertin.de)

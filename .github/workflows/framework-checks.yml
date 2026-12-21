@@ -1,0 +1,33 @@
+name: framework-checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    # PowerShell-Validator nutzt Windows-Pfadsemantik (Backslash-Join-Paths)
+    # — laeuft deshalb auf windows-Runner.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Framework-Validator
+        shell: pwsh
+        run: ./scripts/validate-framework.ps1 -RepoRoot $env:GITHUB_WORKSPACE
+
+  agent-system:
+    # Bash-Checks (Lint, Profil-Sync, Secret-Scan) laufen auf Linux.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Agent-System-Lint
+        run: bash scripts/agent-system/lint-agent-system.sh
+
+      - name: Profil-Drift-Check
+        run: bash scripts/agent-system/sync-profiles.sh --check
+
+      - name: Secret-Scan
+        run: bash scripts/agent-system/secret-scan.sh

@@ -14,7 +14,7 @@ Das System trennt zwei Bereiche:
 
 Pfad:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+install-spezifisch — kanonische Quelle: `agent-system/runtime-context.md`
 
 Rolle:
 
@@ -211,7 +211,7 @@ No durable knowledge may remain only in chat.
 
 Agents must use `agent-system/knowledge-preservation-policy.md` and `agent-system/knowledge-routing.md` to route knowledge to the Obsidian LLM Wiki or create a handoff to the Knowledge Agent.
 
-The canonical wiki is `D:\Dokumente\Obsidian\KI-Agenten-Framework`.
+The canonical wiki path is defined in `agent-system/runtime-context.md` (install-specific).
 
 ## Agent Communication
 

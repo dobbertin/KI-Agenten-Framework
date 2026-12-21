@@ -61,7 +61,7 @@ Git immer: `git -C "D:\Arbeit\KI-Agenten-Framework" ...`. Wenn Git-Root nicht da
 
 ## Pflicht: Wissenssicherung
 
-Dauerhaftes Wissen bleibt nicht im Chat — nach jeder nicht-trivialen Aufgabe prüfen und sichern. Nur der Knowledge Agent ändert Obsidian direkt; andere empfehlen KnowledgeIngestRequests über den Orchestrator. Wiki: `D:\Dokumente\Obsidian\KI-Agenten-Framework`. Regeln: `agent-system/knowledge-preservation-policy.md` + `agent-system/knowledge-routing.md`.
+Dauerhaftes Wissen bleibt nicht im Chat — nach jeder nicht-trivialen Aufgabe prüfen und sichern. Nur der Knowledge Agent ändert Obsidian direkt; andere empfehlen KnowledgeIngestRequests über den Orchestrator. Wiki-Pfad: kanonisches Obsidian LLM-Wiki, Pfad in `agent-system/runtime-context.md` (install-spezifisch). Regeln: `agent-system/knowledge-preservation-policy.md` + `agent-system/knowledge-routing.md`.
 
 ## Pflicht: Agentenkommunikation
 

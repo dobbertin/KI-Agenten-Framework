@@ -13,7 +13,7 @@ Nutze diesen Skill, wenn dauerhaftes Wissen gesichert, abgefragt oder geprüft w
 
 Das kanonische Wiki liegt unter:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+install-spezifisch — kanonische Quelle: `agent-system/runtime-context.md`
 
 Aktive Wiki-Kopien dürfen nicht im IDE-Root erzeugt werden.
 

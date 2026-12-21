@@ -8,7 +8,7 @@ The KI-Agenten-Framework must not lose relevant knowledge in chat, transient out
 
 The canonical durable knowledge location is the Obsidian LLM Wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+install-spezifisch — kanonische Quelle: `agent-system/runtime-context.md`
 
 ## Core Rule
 

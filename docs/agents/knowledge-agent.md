@@ -10,7 +10,7 @@ Er stellt sicher, dass dauerhaft relevantes Wissen nicht im Chat oder in transie
 
 Pfad:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+install-spezifisch — kanonische Quelle: `agent-system/runtime-context.md`
 
 Dieses Wiki enthält:
 

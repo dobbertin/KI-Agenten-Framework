@@ -40,6 +40,11 @@ Path:
 
 `D:\Dokumente\Obsidian\KI-Agenten-Framework`
 
+Note: This is the source-framework default path on the maintainer's machine.
+`install-framework.ps1` substitutes it with the machine-specific wiki path
+during installation (question "Obsidian-Wiki-Pfad"; `keins` = no wiki).
+Other files reference this section instead of repeating the literal path.
+
 Purpose:
 
 - canonical LLM Wiki
@@ -89,7 +94,7 @@ URL:
 
 Visibility:
 
-Private
+Public
 
 ## Required Preflight
 

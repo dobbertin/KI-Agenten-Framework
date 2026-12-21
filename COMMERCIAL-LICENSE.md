@@ -28,6 +28,53 @@ Alle Preise sind **Endpreise** gemäß § 19 UStG (Kleinunternehmerregelung — 
 - Zahlung: Stripe-Abo (Karte) oder Rechnung per E-Mail/Überweisung.
 - Hinweis: Das Abo umfasst nur die Lizenznutzung inkl. Updates während der Laufzeit — Support und Beratungsleistungen sind separat nach Aufwand buchbar.
 
+## Beschaffung & Zahlung (B2B)
+
+Zwei Wege je nach Beschaffungsprozess:
+
+- **Self-Service:** Starter/Business direkt über die Produktseite
+  (it-consulting-dobbertin.de/produkte/ki-agenten-framework) — der
+  Stripe-Checkout erzeugt automatisch eine korrekte Rechnung
+  (Kleinunternehmer § 19 UStG). Ideal für Vorhaben mit Kartenzahlung.
+- **Formelles Angebot + Rechnung (B2B):** Für Unternehmen mit
+  klassischem Beschaffungsprozess (Angebot → Bestellung → Rechnung →
+  Überweisung) formlos per E-Mail an den Kontakt oben (Betreff wie in
+  „Melden"). Es wird ein formelles Angebot (PDF) mit Positionen, Preisen
+  und AGB-Verweis ausgestellt; nach Bestellung folgt die Rechnung —
+  Jahrespreis oder monatliches Äquivalent nach Absprache. Rechnungen
+  können auf Firmendaten und mit USt-ID-Vorgabe ausgestellt werden.
+
+Jahresäquivalente (siehe Preisstaffel): Starter 290 €/Jahr,
+Business 2.000 €/Jahr (entspricht 2 Monaten frei).
+
+## FAQ: AGPL oder kommerzielle Lizenz?
+
+**Muss ich die kommerzielle Lizenz kaufen, wenn ich das Framework nutze?**
+Nein — AGPL-3.0 ist kostenlos und für die meisten Open-Source- und
+Forschungsprojekte ausreichend. Eine kommerzielle Lizenz ist nur nötig,
+wenn die AGPL-Bedingungen nicht tragbar sind.
+
+**Wann ist die kommerzielle Lizenz nötig?**
+
+- Nutzung in einem **geschlossenen Unternehmensprojekt** ohne
+  AGPL-Quelloffenlegung (interner Betrieb ohne OSS-Veröffentlichung)
+- **Einbau in ein eigenes Produkt** (OEM/Weitervertrieb — AGPL würde die
+  Offenlegung des Gesamtprodukts erfordern)
+- Teams, die AGPL-Compliance intern nicht abbilden können oder wollen
+
+**Was die kommerzielle Lizenz nicht ist:**
+
+- **Support ist kein Lizenz-Trigger** — Support ist eine separate,
+  kostenpflichtige Dienstleistung und keine Voraussetzung für die Lizenz
+  (siehe „Umfang & Support" in der Vertragsvorlage).
+- **Updates sind kein Lizenz-Trigger** — sie sind während der
+  Abo-Laufzeit Bestandteil der Lizenz.
+- Test/Evaluation ist über AGPL abgedeckt und braucht keine Lizenz.
+
+**Kann ich später von AGPL auf kommerziell wechseln?**
+Ja — AGPL-Nutzung bleibt erlaubt; die kommerzielle Lizenz räumt
+zusätzlich die Nutzung außerhalb der AGPL-Bedingungen ein.
+
 ## Vertragsvorlage (Kurzfassung — je Lizenznehmer auszufüllen)
 
 1. **Parteien:** Lizenzgeber: Daniel Dobbertin (it-consulting-dobbertin.de) und Lizenznehmer (<Unternehmen/Name>).

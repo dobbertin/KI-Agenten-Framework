@@ -8,7 +8,7 @@ agent-system ist kein LLM-Wiki.
 
 Das kanonische LLM-Wiki liegt in Obsidian:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+install-spezifisch — kanonische Quelle: `agent-system/runtime-context.md`
 
 ## Inhalt
 

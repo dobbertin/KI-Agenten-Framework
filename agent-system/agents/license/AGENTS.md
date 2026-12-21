@@ -64,7 +64,7 @@ Entscheidungs-Klassifizierung: Ask-First-/Never-Einträge = ≥ D-MED/D-HIGH; nu
 
 ## Pflicht: Wissenssicherung
 
-Lizenz-Audit-Ergebnisse nach `agent-system/knowledge-preservation-policy.md`. Lizenz-Matrix als dauerhaftes Wissen → KnowledgeIngestRequest an Orchestrator (Wiki: `D:\Dokumente\Obsidian\KI-Agenten-Framework`).
+Lizenz-Audit-Ergebnisse nach `agent-system/knowledge-preservation-policy.md`. Lizenz-Matrix als dauerhaftes Wissen → KnowledgeIngestRequest an Orchestrator (Wiki-Pfad: `agent-system/runtime-context.md`).
 
 ## Pflicht: Agentenkommunikation
 

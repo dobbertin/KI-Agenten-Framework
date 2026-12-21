@@ -21,7 +21,7 @@ Das gilt für:
 
 Pfad:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+install-spezifisch — kanonische Quelle: `agent-system/runtime-context.md`
 
 ## Was andere Agenten dürfen
 

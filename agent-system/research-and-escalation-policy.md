@@ -38,9 +38,9 @@ If the question relates to durable project, domain, or agent knowledge, agents s
 
 Canonical Obsidian LLM Wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+install-spezifisch — kanonische Quelle: `agent-system/runtime-context.md`
 
-**Wiki-Lese-Regime (GCR-2026-11-26-062):** Lese-Zugriff auf das kanonische Wiki `D:\Dokumente\Obsidian\KI-Agenten-Framework` ist **allen Agenten erlaubt** (Chat-Agenten und `kiaf-`-Subagenten — `read`-Tool außerhalb Repo-Root verifiziert, Befund T-GOV-084) und bei durable-knowledge-/Entscheidungs-Fragen **Pflicht vor Mensch-Frage** (Wiki First).
+**Wiki-Lese-Regime (GCR-2026-11-26-062):** Lese-Zugriff auf das kanonische Wiki (Pfad in `agent-system/runtime-context.md`) ist **allen Agenten erlaubt** (Chat-Agenten und `kiaf-`-Subagenten — `read`-Tool außerhalb Repo-Root verifiziert, Befund T-GOV-084) und bei durable-knowledge-/Entscheidungs-Fragen **Pflicht vor Mensch-Frage** (Wiki First).
 
 Schreiben bleibt KA-exklusiv (`agent-system/obsidian-write-policy.md`).
 

@@ -46,7 +46,7 @@ Das Produkt-Repository enthält:
 
 Das kanonische LLM-Wiki liegt unter:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+install-spezifisch — kanonische Quelle: `agent-system/runtime-context.md`
 
 Nur der Knowledge Agent darf Obsidian direkt ändern.
 

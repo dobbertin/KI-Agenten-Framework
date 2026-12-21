@@ -14,7 +14,7 @@ Invocation:
 
 Canonical Obsidian LLM Wiki:
 
-`D:\Dokumente\Obsidian\KI-Agenten-Framework`
+install-specific — canonical source: `agent-system/runtime-context.md`
 
 ## When to use
 

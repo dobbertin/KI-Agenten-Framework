@@ -150,7 +150,7 @@ Nach jedem Onboarding prüfen ob Framework verbessert werden sollte. Über Gover
 
 ## Pflicht: Recherche und Eskalation
 
-Bei Unsicherheit: nicht raten — Wiki First: `D:\Dokumente\Obsidian\KI-Agenten-Framework` lesen (Lese-Regime + Selbst-Query-Vorgehen: `agent-system/research-and-escalation-policy.md` §Wiki-Lese-Regime, GCR-2026-11-26-062); Schreiben bleibt KA-exklusiv (KIR-Empfehlung über Orchestrator).
+Bei Unsicherheit: nicht raten — Wiki First: kanonisches Wiki lesen (Pfad in `agent-system/runtime-context.md`) (Lese-Regime + Selbst-Query-Vorgehen: `agent-system/research-and-escalation-policy.md` §Wiki-Lese-Regime, GCR-2026-11-26-062); Schreiben bleibt KA-exklusiv (KIR-Empfehlung über Orchestrator).
 
 ## Abschlussregel
 
