@@ -87,7 +87,7 @@ Verarbeitete Nachrichten müssen nach `archive/` verschoben werden. Blockierte N
 
 Beim Senden gilt das Delivery Model: Source-Outbox + Target-Inbox mit identischer Message ID. Source-Outbox bleibt als Sendenachweis erhalten.
 
-Mailbox-Ordner gehören zum Framework. Konkrete Nachrichten sind Runtime-Zustand und werden im Framework-Repo per `.gitignore` ausgeschlossen.
+Mailbox-Ordner gehören zum Framework. Konkrete Nachrichten werden als Audit-Persistenz mit versioniert (Secret-Scan vor jedem Commit ist Pflicht).
 
 ## Menschliche Arbeitsabläufe
 
@@ -101,13 +101,24 @@ Detail-Dokumentation: `docs/onboarding-greenfield.md`, `docs/onboarding-brownfie
 
 ## Aktueller Status
 
-- Root `AGENTS.md` ist vorhanden (Orchestrator immer aktiv).
-- `agent-system/` ist vorhanden (22 Rollen-/Mailboxordner, Policies, Templates).
-- 17 Subagent-Profil-Paare unter `.agents/agents/` + `.devin/agents/` (Devin-Modus, Opt-out dokumentierbar).
-- 25 Workflows + 6 Skills unter `.windsurf/` (plattformneutral dokumentiert, siehe `docs/platform-compatibility.md`).
+- Root `AGENTS.md` ist vorhanden (Orchestrator immer aktiv, Rollen-Weiche Subagent/Hauptchat).
+- `agent-system/` ist vorhanden (23 Rollen-/Mailboxordner inkl. marketing, Policies, Templates).
+- 18 Subagent-Profile als 3-Wege-Spiegel (`.agents/agents/` kanonisch + `.devin/agents/` + `.zcode/agents/` — Devin und ZCode gleichrangig; siehe `docs/platform-compatibility.md`).
+- 25 Workflows + 7 Skills (`.windsurf/`, Spiegel `.agents/skills/` + `.zcode/skills/`).
 - Versionierter Update-Mechanismus: `framework-updates/` + Update Agent.
 - Erstes Live-Projekt onboardet: Open Workspace Stack (seit 2026-07-12).
 - Wiki-Kopien wurden aus dem aktiven IDE-Root entfernt und archiviert.
 - Obsidian ist die kanonische Wissensquelle.
 
 Detailstand: `docs/current-framework-status.md`. Repo-Check: `scripts/validate-framework.ps1`.
+
+## Lizenz
+
+Open Source unter **AGPL-3.0** (`LICENSE`) — frei nutzbar unter AGPL-Bedingungen.
+
+Kommerzielle Nutzung außerhalb der AGPL-Bedingungen (insbesondere Einbau in
+eigene Produkte oder Nutzung ohne AGPL-Compliance) über separate Lizenz:
+siehe `COMMERCIAL-LICENSE.md` (ab 29 €/Monat Starter, 199 €/Monat Business,
+30 Tage Probe).
+
+Kontakt: Daniel Dobbertin — daniel@it-consulting-dobbertin.de — [it-consulting-dobbertin.de](https://it-consulting-dobbertin.de)

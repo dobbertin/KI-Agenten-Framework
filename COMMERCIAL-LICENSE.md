@@ -17,16 +17,18 @@ AGPL-Compliance**), erwirbt eine separate kommerzielle Lizenz.
 | **Enterprise / OEM** | Produkt-Einbau (Weitervertrieb im eigenen Produkt), >25 Personen, maßgeschneidert | auf Anfrage |
 | **Probe** | alle Tiers | **30 Tage kostenlos**, danach entscheidet man |
 
+Alle Preise sind **Endpreise** gemäß § 19 UStG (Kleinunternehmerregelung — keine USt. ausgewiesen).
+
 ## Melden
 
-- Kontakt: `<E-MAIL-ADRESSE EINTRAGEN>`
+- Kontakt: **Daniel Dobbertin** — daniel@it-consulting-dobbertin.de — it-consulting-dobbertin.de
 - Betreff: „Kommerzielle Lizenz KI-Agenten-Framework"
 - Bitte angeben: Unternehmen/Name, Einsatzszenario (Produkt-Einbau / interne Nutzung), gewünschter Starttermin.
-- Zahlung: Rechnung (Firmen) oder Payment-Link (Stripe/PayPal) — siehe Bezahl-Hinweise unten.
+- Zahlung: **Rechnung per E-Mail, Überweisung** (Payment-Links via Stripe folgen später).
 
 ## Vertragsvorlage (Kurzfassung — je Lizenznehmer auszufüllen)
 
-1. **Parteien:** Lizenzgeber (<INHABER>) und Lizenznehmer (<Unternehmen/Name>).
+1. **Parteien:** Lizenzgeber: Daniel Dobbertin (it-consulting-dobbertin.de) und Lizenznehmer (<Unternehmen/Name>).
 2. **Lizenziertes Werk:** KI-Agenten-Framework (Repository-Stand zum Vertragsschluss, einschließlich Updates während der Laufzeit).
 3. **Einräumung:** nicht-exklusive, nicht-übertragbare Nutzung außerhalb der AGPL-Bedingungen für den genannten Scope (internes Unternehmen / Produkt <Name>), laufzeitbezogen.
 4. **Laufzeit & Preis:** <Monat/Jahr ab Startdatum>, Tier <Starter/Business/Enterprise>, monatlich/jährlich, zahlbar im Voraus; Kündigung zum Ende der Laufzeit.
@@ -45,11 +47,11 @@ das Angebot, nicht der Vertrag.
 
 ## Bezahl-/Betriebs-Hinweise für den Inhaber (kein Lizenztext)
 
-- **Bezahl-Seite:** Minimal reicht — README-Sektion + E-Mail; später eine
-  einfache Landing-Page. Am schnellsten: **Stripe Payment Links** (kein
-  eigener Shop-Code) für Starter/Business + Rechnungsoption für Firmen.
-  Impressum + Datenschutzerklärung nicht vergessen (deutsche Pflichten bei
-  kommerzieller Webpräsenz).
+- **Bezahl-Seite:** Aktuell: Meldung per E-Mail, Abwicklung per Rechnung/Überweisung
+  (Kleinunternehmer — keine USt. ausgewiesen). Später: Stripe Payment Links
+  für Starter/Business + einfache Landing-Page; dann Impressum +
+  Datenschutzerklärung ergänzen (deutsche Pflichten bei kommerzieller
+  Webpräsenz).
 - **Aufbewahrung:** Rechnungen/Verträge 10 Jahre (GoBD/AO).
 - **Steuer/Gewerbe:** regelmäßige Lizenz-Einnahmen dem Finanzamt anzeigen
   (Gewerblichkeit prüfen; Kleinunternehmerregelung §19 UStG kann relevant sein).
